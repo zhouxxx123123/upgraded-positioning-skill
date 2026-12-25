@@ -1,0 +1,6072 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>升级定位 · 143 条术语全屏关系图</title>
+<style>
+:root{--ink:#192e32;--sub:#597075;--mint:#0c695b;--mist:#e5f3ef;--edge:#dce5e4;--paper:#fff;--bg:#f6f9f8;--blue:#236e96;--gold:#b26520;--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--side:clamp(360px,29vw,445px);--header:64px}
+*{box-sizing:border-box}html,body{height:100%;width:100%;padding:0;margin:0;overflow:hidden;overscroll-behavior:none}body{font:14px/1.5 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}body:fullscreen,html:fullscreen{background:var(--bg)}
+button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;background:none;cursor:pointer;padding:0;line-height:1.35}input:focus{outline:0}button:disabled{opacity:.34;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #197a70;outline-offset:2px}svg{display:block}h1,h2,h3,p{margin:0}svg.ico{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}button[hidden],[hidden]{display:none!important}
+#app{display:grid;height:100%;height:100dvh;grid-template-rows:var(--header) minmax(0,1fr)}
+header{display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--edge);background:#fff;padding:0 23px;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}.sig{height:34px;width:34px;background:var(--mint);color:white;border-radius:10px;display:grid;place-items:center}.sig svg{width:26px;height:26px}h1{font-size:20px;letter-spacing:.02em;font-weight:650}
+.filekind{font-size:15px;color:var(--sub);font-weight:500;padding-left:14px;border-left:1px solid #cfdad8;line-height:1.15}.totals{color:var(--sub);font-size:13px;word-spacing:2px}
+#finder{position:relative;margin-left:auto;width:min(27vw,310px);min-width:120px}
+#searchbox{display:flex;align-items:center;background:#f4f7f6;border:1px solid var(--edge);border-radius:10px;color:var(--sub);gap:8px;padding:0 10px;height:37px}
+#searchbox:focus-within{background:#fff;border-color:var(--mint);box-shadow:0 0 0 3px #eff6f3}
+input{background:none;width:100%;border:0;min-width:0;padding:0;color:var(--ink)}input::placeholder{color:#6c8081}
+kbd{font-size:12px;line-height:19px;font-family:inherit;min-width:19px;border:1px solid #dce5e3;text-align:center;border-radius:5px;color:#758587;background:white}
+#results{position:absolute;right:0;top:calc(100% + 8px);width:max(100%,350px);max-height:min(460px,75dvh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--edge);padding:6px;border-radius:13px;box-shadow:0 14px 45px #182f3921}
+#results button{display:grid;grid-template-columns:39px 1fr;text-align:left;width:100%;padding:9px 10px;border-radius:8px;line-height:1.5;align-items:start}
+#results button[aria-selected=true],#results button:hover{background:var(--mist);color:#084e42}
+#results small{display:block;font-size:12px;color:var(--sub)}
+#results .no{color:var(--sub);padding:15px}
+.code{color:var(--sub);font:12px/1.7 ui-monospace,Menlo,monospace;letter-spacing:0}
+.action,.square{height:34px;white-space:nowrap;font-size:13px;border-radius:7px;color:var(--sub);padding:0 10px}
+.square{width:32px;height:32px;flex:none;padding:0}
+button:hover:not(:disabled){background:#ecf3f1;color:var(--mint)}button:active:not(:disabled){background:#deebe7}
+#full{border:1px solid #d2dddc;height:36px;background:white;color:var(--ink);border-radius:8px;padding:0 13px}#full:hover{border-color:var(--mint);color:var(--mint)}
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--side);position:relative;min-height:0}main.closed{grid-template-columns:minmax(0,1fr)}main.closed aside{display:none}
+#work{min-width:0;position:relative;display:grid;grid-template-rows:56px minmax(0,1fr) 41px;background-color:#f7faf9;background-image:radial-gradient(#dfe8e5 .75px,transparent .85px);background-size:18px 18px}
+#tools,#foot{display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:1;padding:0 18px;min-width:0}
+#tools{align-items:flex-start;padding-top:14px}
+.bar{display:flex;align-items:center;background:white;border:1px solid #dce5e3;box-shadow:0 2px 5px #16372906;border-radius:10px;padding:3px;gap:1px;white-space:nowrap}
+.bar button{height:31px;font-size:13px;padding:0 11px;color:#435961}.bar button.square{width:30px;padding:0}.bar button[aria-pressed=true]{background:#165e53;color:#fff}.vr{height:16px;width:1px;margin:0 4px;background:var(--edge)}
+#scale{font-size:12px;min-width:42px;font-variant-numeric:tabular-nums;color:#364c51}
+#tools .spacer{margin-left:auto;display:flex;gap:7px}
+#sideOn{border:1px solid var(--edge);background:white;height:39px;color:var(--mint)}
+#stage{position:relative;overflow:hidden;isolation:isolate;min-height:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map{height:100%;width:100%;position:absolute;inset:0;overflow:hidden;touch-action:none}
+#stage.panning,#stage.panning *{cursor:grabbing!important}
+#map text{font-family:var(--font);pointer-events:none}
+#map .wires,#map .titles,#map .high{pointer-events:none;fill:none;stroke-linecap:round}
+#map .tag{cursor:pointer;outline:none}
+#map .tag rect{fill:transparent;stroke:none}
+#map .tag text{fill:#223e43}
+#map .tag .pin{stroke:white;stroke-width:.95}
+#map .tag.near rect{fill:#deedf5;stroke:#b8d8e9;stroke-width:.7}
+#map .tag.near.plan rect{fill:#fcf0dc;stroke:#ecd0a4}
+#map .tag.near text{font-weight:650;fill:#123d56}#map .tag.near.plan text{fill:#884715}
+#map .tag.away text{fill:#77888b}#map .tag.away .pin{opacity:.55}
+#map .tag.chosen rect{fill:#125e52;stroke:#125e52}#map .tag.chosen text{fill:white;font-weight:600}#map .tag.chosen .pin{fill:white;stroke:#125e52}
+#map .tag:focus-visible rect,#map .tag:hover rect,#map .tag.inspect rect{stroke:#125e52;stroke-width:1.65}
+#map .tag.local rect{fill:white;stroke:#cfdfdd;stroke-width:1}
+#map .tag.local text{fill:#244149}#map .tag.local .relation{fill:var(--blue)}
+#map .tag.local.plan .relation{fill:var(--gold)}
+#map .tag.local.plan rect{stroke:#e6ccae;stroke-dasharray:5 3}
+#map .tag.local:focus-visible rect,#map .tag.local:hover rect,#map .tag.local.inspect rect{fill:#e5f3ef;stroke:#125e52;stroke-width:2}
+#map .tag.local.chosen rect{fill:#125e52;stroke:none}#map .tag.local.chosen text{fill:white}
+#tip{position:absolute;z-index:4;max-width:min(335px,88%);padding:10px 13px;background:#132f32;color:white;border:1px solid #354d4d;box-shadow:0 6px 25px #0b232226;font-size:13px;line-height:1.55;border-radius:10px;pointer-events:none;overflow-wrap:anywhere}
+#tip small{display:block;font-size:12px;margin-top:3px;color:#c3dadb}
+#foot{font-size:12px;color:#5a7072;background:linear-gradient(transparent,#f7faf9);padding-bottom:5px}
+.lineKey{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lineKey:before{content:"";width:22px;border-top:2px solid var(--blue)}
+.lineKey.des:before{border-color:var(--gold);border-top-style:dashed}
+#legend{display:flex;gap:16px;align-items:center}
+#help{white-space:nowrap}
+#toast{position:absolute;z-index:8;left:50%;bottom:58px;transform:translateX(-50%);padding:10px 18px;background:#153735;color:white;border-radius:10px;box-shadow:0 3px 20px #09282620;font-size:13px;max-width:90%}
+aside{min-width:0;height:100%;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--edge);background:#fff;z-index:3;position:relative;overflow:hidden;--pad:21px;--gap:7px;--chips:13px;--chipH:31px;--sp:15px}
+#headbar{flex:none;display:flex;align-items:center;gap:3px;padding:13px calc(var(--pad) - 5px) 7px var(--pad);min-width:0}
+#headbar .topicName{margin-right:auto;display:flex;align-items:center;gap:7px;color:var(--sub);min-width:0;font-size:13px}
+#topic{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+#headbar .square{width:29px;height:29px}
+#body{padding:3px var(--pad) 13px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c1d2cf transparent;flex:1;min-height:0}
+#intro h2{font-size:24px;line-height:1.35;font-weight:650;letter-spacing:-.3px;word-break:break-word}
+#intro h2.long{font-size:20px}
+.meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub);margin:5px 0 9px;flex-wrap:wrap}
+#intro p{font-size:14px;line-height:1.62;color:#40555a}
+.linkish{font-size:12px;color:var(--mint);gap:3px}
+.linkish .ico{width:13px;height:13px}
+#intro .meta button{margin-left:auto}
+#segments{border-top:1px solid var(--edge);margin-top:var(--sp)}
+.pack h3{font-size:13px;display:flex;align-items:center;gap:7px;font-weight:600;margin:var(--sp) 0 8px}
+.pack h3 b{font-weight:500;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.pack .lineKey:before{width:15px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:stretch}
+.chip{height:var(--chipH);font-size:var(--chips);padding:0 10px;border-radius:7px;background:#f4f7f8;color:#2b4750;border:1px solid #e2eaec;max-width:100%;white-space:nowrap;transition:background .1s ease}
+.chip.primary{background:#edf5f6;border-color:#d7e7e6;color:#12594f;font-weight:500}
+.chip.idea{background:#fff8ef;border:1px dashed #e9cfaa;color:#8f541d}
+.chip[aria-pressed=true],.chip:hover:not(:disabled){background:#e6f2fa;color:#194f72;border:1px solid #4685a6}
+.chip.idea[aria-pressed=true],.chip.idea:hover:not(:disabled){background:#fcecd4;color:#8b5217;border-color:#c38236;border-style:dashed}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.answers .chip{height:auto;min-height:54px;padding:7px 4px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.answers small{font-size:12px;color:#526568;font-weight:400}
+.muted{font-size:12px;color:var(--sub)}
+#relBox{flex:none;margin:0 var(--pad) 18px;border-radius:12px;padding:13px 14px;background:#f3f7f9;border:1px solid #dce8ed;position:relative;max-height:40%;overflow-y:auto;scrollbar-width:thin}
+#relBox.design{background:#fffbf4;border-color:#e8d5b9}
+#relBox p{font-size:13px;color:#364f56;line-height:1.57;margin:7px 0 10px}
+#relBox .pair{font-size:14px;line-height:1.45;font-weight:550}
+#relBox .type{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;color:var(--sub);font-size:12px;margin-bottom:6px}
+#relBox .type .linkish{margin-left:auto}
+#relBox .destination{justify-content:flex-start;max-width:100%;font-size:13px;color:var(--mint);font-weight:550}
+#relBox .destination span{min-width:0;text-align:left}
+#relBox .destination .ico{width:15px;height:15px}
+#relBox .pinlabel{font-size:12px;color:var(--sub)}
+aside[data-size="1"],aside[data-size="2"],aside[data-size="3"]{--sp:10px;--gap:5px;--chipH:28px;--pad:17px}
+aside:not([data-size="0"]) #headbar{padding-top:9px;padding-bottom:4px}
+aside:not([data-size="0"]) #relBox{padding:9px 11px;margin-bottom:12px}
+aside:not([data-size="0"]) #relBox p{margin:4px 0 6px;line-height:1.45}
+aside:not([data-size="0"]) .pack h3{margin-bottom:6px}
+aside:not([data-size="0"]) .answers .chip{min-height:45px;padding:4px}
+aside:not([data-size="0"]) .meta{margin:3px 0 6px}
+aside:not([data-size="0"]) #intro p{line-height:1.48}
+aside:not([data-size="0"]) .chip{padding-inline:8px}
+aside[data-size="2"],aside[data-size="3"]{--sp:8px;--gap:4px;--chips:12px;--chipH:26px;--pad:14px}
+aside:is([data-size="2"],[data-size="3"]) .chip{padding-inline:6px}
+aside:is([data-size="2"],[data-size="3"]) #intro h2{font-size:20px}
+aside:is([data-size="2"],[data-size="3"]) #intro p{font-size:13px}
+aside[data-size="3"] #intro p{display:none}
+aside[data-size="3"] #relBox p{font-size:12px}
+aside[data-size="3"] .pack{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:7px}
+aside[data-size="3"] .pack h3{font-size:12px;margin:2px 5px 2px 0;gap:4px;line-height:1.3}
+aside[data-size="3"] .pack h3 .muted{display:none}
+aside[data-size="3"] .pack .chips{display:contents}
+aside[data-size="3"] .pack .answers{width:100%}
+aside[data-size="3"] .chip{padding-inline:5px}
+aside[data-size="3"] #body{padding-bottom:6px}
+aside[data-size="3"] #relBox{padding:7px 10px;margin-bottom:8px}
+aside[data-size="3"] #relBox .pair{font-size:13px}
+aside[data-size="3"] #relBox .destination{font-size:12px}
+#app.immersive{--header:0px}
+#app.immersive header{position:fixed;z-index:11;top:auto;bottom:3px;right:12px;background:none;padding:0;border:0}
+#app.immersive header>*:not(#full){display:none}
+#app.immersive #full{height:28px;font-size:12px;background:#fff}
+#app.immersive main{grid-row:2}
+#app.immersive #foot{padding-right:130px}
+#app.immersive #help{display:none}
+#app.immersive #relBox{margin-bottom:36px}
+#app.immersive aside:not([data-size="0"]) #relBox{margin-bottom:36px}
+#app.immersive #legend span:not(.lineKey){display:none}
+@media(max-width:1150px){#legend span:not(.lineKey){display:none}}
+#themes{margin-top:14px;display:grid;gap:2px}
+#themes button{justify-content:flex-start;padding:8px 10px;gap:10px;border-radius:7px;font-size:14px;text-align:left;min-height:33px}
+#themes button .count{margin-left:auto;font-size:12px;color:var(--sub)}
+#themes button b{font:12px ui-monospace,Menlo,monospace;color:var(--sub);font-weight:400}
+#themes button:hover{background:#ecf6f2}
+.hint{font-size:13px;line-height:1.65;padding:12px 14px;border-radius:9px;background:#f4f8f7;color:#48625e;margin-top:15px}
+dialog{padding:0;background:white;position:fixed;max-width:min(640px,94vw);max-height:86dvh;width:620px;overflow:hidden;border:1px solid var(--edge);border-radius:16px;box-shadow:0 22px 95px #0b30352e;color:var(--ink)}
+dialog::backdrop{background:#112b3452}
+#readHead{padding:16px 18px 16px 22px;display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge)}
+#readHead h2{font-size:17px}
+#readBody{max-height:calc(86dvh - 93px);overflow:auto;padding:4px 23px 20px}
+#readBody h3{font-size:15px;margin:16px 0 4px}
+#readBody p{font-size:14px;line-height:1.75;color:#344d50;margin:6px 0}
+#readBody .source{color:#486d6d;font-size:12px;display:block;margin:16px 0 3px}
+@media(max-width:1199px){.totals{display:none}#tools,#foot{padding-inline:12px}#help{font-size:11px}}
+@media(max-width:995px){:root{--side:334px;--header:56px}#help,.filekind{display:none}#tools .bar .toolname{display:none}.action{padding:0 7px}#tools .bar button{padding:0 7px}#tools .bar .square{padding:0;width:27px}header{padding:0 13px;gap:9px}.brand{gap:8px}h1{font-size:18px}#finder{width:260px}aside{--pad:15px}}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}aside{position:absolute;right:0;top:0;width:min(365px,calc(100% - 26px));box-shadow:-12px 0 34px #1b343c12}#work{grid-template-rows:53px minmax(0,1fr) 39px}
+#work #tools{padding:9px 9px 0;gap:5px}#tools .spacer{gap:5px}#tools .bar button{font-size:12px}#foot{justify-content:center}
+#tools #sideOn{padding:0 7px}#tools .bar{padding:3px 2px}
+#tools #focus,#tools #focusRule,#legend span:not(.lineKey){display:none}
+#tools #sideOn span{display:none}
+#full{padding:0 8px}
+#finder{width:min(260px,42vw)}
+#results{position:fixed;top:52px;right:10px;left:10px;width:auto}}
+@media(max-width:550px){.sig{display:none}#full span,#finder kbd,#tools #fit span{display:none}#full{width:35px}h1{font-size:16px}.brand{gap:0}header{padding:0 10px}#finder{width:auto;flex:1}#finder input{font-size:14px}#tools .bar button .ico.modeIcon{display:none}
+#tools .bar button{padding:0 6px}#tools .bar button.square{width:25px}#scale{min-width:35px;font-size:11px}#tools .vr{margin:0 2px}#tools .spacer{margin-left:0}#legend{gap:12px}#foot{font-size:11px}
+#tools #sideOn{width:30px}#tools #zoom .ico{width:14px}#tools #fit{padding:0 4px}}
+@media(max-width:360px){#tools .bar button{padding:0 4px}#tools .bar button.square{width:21px}#tools #sideOn{width:26px}#tools #fit{padding:0 3px}#tools #zoom .vr{margin:0}#tools #scale{min-width:32px}#stage{min-width:0}}
+@media(max-height:660px){:root{--header:49px}#work{grid-template-rows:46px minmax(0,1fr) 33px}#tools{padding-top:6px}#foot{padding-bottom:1px}.sig{height:30px;width:30px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand"><div class="sig"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m6 7 6 5 6-7m-6 7 6 6M6 7v11l6-6"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="12" r="1.5"/></svg></div><h1>升级定位</h1></div>
+ <span class="filekind">术语关系图</span><span class="totals">143 个术语 · 529 条关联</span>
+ <div id="finder">
+  <div id="searchbox"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="text" role="combobox" id="search" placeholder="查术语或编号" aria-label="查术语或编号" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false" aria-autocomplete="list"><kbd>/</kbd></div>
+  <div id="results" role="listbox" hidden></div>
+ </div>
+ <button id="full" title="进入全屏" aria-label="进入全屏"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><span>全屏</span></button>
+</header>
+<main id="main">
+ <div id="work">
+  <div id="tools">
+   <div class="bar" aria-label="切换视图">
+    <button id="all" class="action" aria-pressed="true"><svg class="ico modeIcon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5 7 12 12M8 20l8-16M3 12h18"/></svg>总图</button>
+    <button id="local" class="action" aria-pressed="false"><svg class="ico modeIcon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5m0-7v14m0-14h5m-5 14h5"/></svg>只看关联</button>
+   </div>
+   <div class="spacer">
+    <div class="bar" id="zoom">
+     <button class="square" id="focus" title="定位到所选词条" aria-label="定位到所选词条"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button><span class="vr" id="focusRule"></span>
+     <button class="square" id="less" title="缩小（-）" aria-label="缩小（-）"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="scale" style="text-align:center">100%</output><button class="square" id="more" title="放大（+）" aria-label="放大（+）"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><span class="vr"></span>
+     <button class="action" id="fit" title="完整显示当前图（0）" aria-label="完整显示当前图"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg><span class="toolname">适应窗口</span></button>
+    </div>
+    <button id="sideOn" class="action" title="打开右侧详情" aria-label="打开右侧详情" hidden><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M14 4v16"/></svg><span>详情</span></button>
+   </div>
+  </div>
+  <div id="stage" tabindex="0" role="group" aria-label="术语关系图。滚轮或双指缩放，拖动平移。选中术语后在右侧阅读关联。">
+   <svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="143 个术语"><g id="world"></g></svg>
+   <div id="tip" hidden></div>
+  </div>
+  <div id="foot"><div id="legend"></div><span id="help">滚轮缩放　拖动平移　点击术语看详情</span></div>
+  <div id="toast" role="status" hidden></div>
+ </div>
+ <aside id="right" aria-label="术语详情" data-size="0">
+  <div id="headbar">
+   <div class="topicName"><i id="bead" class="dot"></i><span id="topic"></span></div>
+   <button class="square" id="previous" title="上一个术语" aria-label="上一个术语"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="square" id="next" title="下一个术语" aria-label="下一个术语"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><span class="vr"></span><button class="square" id="hideRight" title="收起详情" aria-label="收起详情"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M14 4v16"/></svg></button>
+  </div>
+  <div id="body"><div id="intro" aria-live="polite"></div><div id="segments"></div></div>
+  <section id="relBox" aria-label="所选关联解释"></section>
+ </aside>
+</main>
+</div>
+<dialog id="read" aria-labelledby="readTitle"><div id="readHead"><h2 id="readTitle"></h2><button class="square" id="readClose" title="关闭出处" aria-label="关闭出处"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="readBody"></div></dialog>
+<script>
+'use strict';
+const icons={"logo":"<path d=\"m6 7 6 5 6-7m-6 7 6 6M6 7v11l6-6\"/><circle cx=\"6\" cy=\"7\" r=\"2\"/><circle cx=\"18\" cy=\"5\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>","search":"<circle cx=\"10\" cy=\"10\" r=\"6.5\"/><path d=\"m15 15 6 6\"/>","graph":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m5 7 12 12M8 20l8-16M3 12h18\"/>","branch":"<circle cx=\"5\" cy=\"12\" r=\"2\"/><circle cx=\"19\" cy=\"5\" r=\"2\"/><circle cx=\"19\" cy=\"19\" r=\"2\"/><path d=\"M7 12h5m0-7v14m0-14h5m-5 14h5\"/>","fullscreen":"<path d=\"M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6\"/>","small":"<path d=\"M3 9h6V3M15 3v6h6M21 15h-6v6M9 21v-6H3\"/>","plus":"<path d=\"M5 12h14M12 5v14\"/>","minus":"<path d=\"M5 12h14\"/>","center":"<circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 1v4m0 14v4M1 12h4m14 0h4\"/>","close":"<path d=\"M5 5l14 14M5 19 19 5\"/>","prev":"<path d=\"m15 5-7 7 7 7\"/>","next":"<path d=\"m9 5 7 7-7 7\"/>","arrow":"<path d=\"M3 12h18m-7-7 7 7-7 7\"/>","fit":"<path d=\"M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5\"/><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\"/>","side":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M14 4v16\"/>","book":"<path d=\"M12 6C8 3 4 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3 0-6-1-10 2Zm0 0v14\"/>"};
+
+const names = ["全部主题","顾客选择与价值","心智与外部思维","品类结构与分化","品牌定位与竞争特性","信任状与配称","商业模式与交易","渠道与导购","命名与广告传播","品牌阶段与竞争行动","企业战略与品牌组合","理论边界"];
+const terms = {
+ "1": [
+  "品牌（核心经营成果）",
+  "存在于顾客心智中、左右顾客选择的核心经营成果，能调动各方资源重建有形资产。",
+  1,
+  "g01",
+  "概念"
+ ],
+ "2": [
+  "产品主义（爆品战略）",
+  "作者主张真正的产品主义既要有极致产品，也要会做品牌宣传、建立品牌认知。",
+  1,
+  "g02",
+  "判断"
+ ],
+ "3": [
+  "心智预售",
+  "顾客在出门、看见商品或打开应用前就已经选定了品牌，实际付款可以发生在后面。",
+  1,
+  "g03",
+  "概念"
+ ],
+ "4": [
+  "指名购买",
+  "顾客对品牌指名道姓的购买行为，是心智预售的结果与可观察表现。",
+  1,
+  "g04",
+  "概念"
+ ],
+ "5": [
+  "品牌租值（超额利润）",
+  "心智预售与指名购买降低交易费用后形成的超额利润，经济学称品牌租值。",
+  6,
+  "g05",
+  "概念"
+ ],
+ "6": [
+  "消费品（天图定义）",
+  "用自主品牌左右个人消费者选择的产品和服务。",
+  1,
+  "g06",
+  "概念"
+ ],
+ "7": [
+  "顾客价值配方",
+  "顾客价值由产品价值和品牌价值组成，二者各有两个来源。",
+  1,
+  "g07",
+  "框架"
+ ],
+ "8": [
+  "内在价值",
+  "不因他人看法改变、由产品自身物理特性决定的价值，一人世界也存在。",
+  1,
+  "g08",
+  "概念"
+ ],
+ "9": [
+  "外在价值",
+  "因他人看法而改变的产品价值，只在多人世界存在。",
+  1,
+  "g09",
+  "概念"
+ ],
+ "10": [
+  "保障价值",
+  "品牌在购买环节而且只在购买环节提供的安全感与降低决策风险的价值。",
+  1,
+  "g10",
+  "概念"
+ ],
+ "11": [
+  "彰显价值",
+  "顾客消费品牌时在他人心目中产生的沟通性、社交性价值。",
+  1,
+  "g11",
+  "概念"
+ ],
+ "12": [
+  "认知大于事实",
+  "作者比较的是认知与事实对行为的影响，长期还须构建与定位一致的事实。",
+  11,
+  "g12",
+  "判断"
+ ],
+ "13": [
+  "心智战场",
+  "顾客心智中的认知竞争，是商业竞争的终极战场。",
+  2,
+  "g13",
+  "概念"
+ ],
+ "14": [
+  "三大物理战场（产品/渠道/媒介）",
+  "产品战场（生产/包装等，不含销售）、渠道战场（渠道档次与覆盖能见度）、媒介战场（广告/公关/报道）。",
+  2,
+  "g14",
+  "框架"
+ ],
+ "15": [
+  "竞争的基本单位是品牌",
+  "从顾客角度看，竞争的基本单位是品牌而非企业。",
+  10,
+  "g15",
+  "判断"
+ ],
+ "16": [
+  "战略二分法",
+  "企业战略由品牌战略组成。每个品牌的战略要同时说明定位和配称。",
+  10,
+  "g16",
+  "框架"
+ ],
+ "17": [
+  "企业战略",
+  "发现新品类和定位的机会，并用品牌战略去捕捉适当机会。一个机会=单品牌，多个通常多品牌。",
+  10,
+  "g17",
+  "概念"
+ ],
+ "18": [
+  "品牌战略",
+  "品牌战略=定位×配称。定位在心智战场，配称在物理战场。",
+  10,
+  "g18",
+  "概念"
+ ],
+ "19": [
+  "定位",
+  "存在于顾客心智中、能关联到品牌的一个概念（本质=品类+特性）。",
+  4,
+  "g19",
+  "概念"
+ ],
+ "20": [
+  "配称（fit）",
+  "驱动品牌去占据某个定位的全部运营活动，使品牌与定位形成双向关联。",
+  5,
+  "g20",
+  "概念"
+ ],
+ "21": [
+  "波特“定位” vs 心智定位",
+  "作者认为波特谈的是经营活动差异，本书谈的是顾客心里能与品牌关联的概念。",
+  4,
+  "g21",
+  "辨析"
+ ],
+ "22": [
+  "品牌是品类及其特性的代表",
+  "品牌就是占据了某个定位的名字，代表某个品类及其特性（定位=品类+特性）。",
+  4,
+  "g22",
+  "判断"
+ ],
+ "23": [
+  "品牌延伸",
+  "把同一品牌用在多个品类的产品上，以促进所有产品的销售。",
+  10,
+  "g23",
+  "概念"
+ ],
+ "24": [
+  "品牌形象论",
+  "用美好形象或价值主张支撑品牌的广告理论，常与品牌延伸伴生（如“海尔，真诚到永远”）。",
+  8,
+  "g24",
+  "概念"
+ ],
+ "25": [
+  "生活方式品牌",
+  "以某种生活方式为品牌诉求的做法。生活方式本身存在，但不是品类。",
+  4,
+  "g25",
+  "概念"
+ ],
+ "26": [
+  "注册商标 vs 品牌（心智注册）",
+  "用名字占据顾客心智中的定位称“心智注册”。在商标局注册只是取得注册商标。",
+  1,
+  "g26",
+  "辨析"
+ ],
+ "27": [
+  "品牌三问",
+  "顾客第一次听说陌生品牌时，通常想知道它是什么、有什么不同、凭什么相信。",
+  4,
+  "g27",
+  "框架"
+ ],
+ "28": [
+  "品类",
+  "顾客购买决策所涉及的最后一级商品分类，可关联品牌并在该分类上完成购买选择。也是顾客对满足需求手段的分类。",
+  3,
+  "g28",
+  "概念"
+ ],
+ "29": [
+  "抽象品类",
+  "顾客购买决策会涉及，但不是最后一级、不能据以完成购买选择，且通常关联不到品牌的分类（如电器、水果）。",
+  3,
+  "g29",
+  "概念"
+ ],
+ "30": [
+  "伪品类",
+  "顾客购买决策根本不涉及、只由业内人士或研究者使用的分类（如白电、厨电、分类信息网站）。",
+  3,
+  "g30",
+  "概念"
+ ],
+ "31": [
+  "认知隔离",
+  "差异化大到顾客把新产品视为不同品类，是新品类形成的标志。",
+  3,
+  "g31",
+  "概念"
+ ],
+ "32": [
+  "品类进化",
+  "同一品类持续改善，功能、稳定性、便利程度或性价比有所提高。",
+  3,
+  "g32",
+  "概念"
+ ],
+ "33": [
+  "品类分化",
+  "需求增长使个性化供应在经济上可行。差异大到顾客另作一类时，便有了新品类。",
+  3,
+  "g33",
+  "概念"
+ ],
+ "34": [
+  "品类不完全分化",
+  "同一品类在不同顾客心智中分化程度不同（如葡萄酒、酱香白酒）。",
+  3,
+  "g34",
+  "概念"
+ ],
+ "35": [
+  "品类衰亡与品牌生命力",
+  "现存品类有限且会像物种一样灭绝。品类消亡时品牌随之消亡，企业可用新品牌把握新品类。",
+  3,
+  "g35",
+  "判断"
+ ],
+ "36": [
+  "特性",
+  "品牌与竞争对手的区别，必须是顾客理解并认可的有意义的竞争性差异（定位中的定语）。",
+  4,
+  "g36",
+  "概念"
+ ],
+ "37": [
+  "顾客心智地图",
+  "用三个同心圆把品类、竞争品牌和各自占据的特性连起来，寻找空白或确认已有位置。",
+  4,
+  "g37",
+  "方法"
+ ],
+ "38": [
+  "广告考察法",
+  "考察各品牌广告宣传。若长期传达鲜明稳定的定位概念且有较大市场份额，可认为已占据该定位。",
+  4,
+  "g38",
+  "方法"
+ ],
+ "39": [
+  "物理特性",
+  "产品内在的功能性利益点（去屑、柔顺、营养等），差异化最丰富的来源。",
+  4,
+  "g39",
+  "概念"
+ ],
+ "40": [
+  "市场特性",
+  "能够左右顾客选择的市场表现（只做酸奶、卖得最好、源自法国等）。",
+  4,
+  "g40",
+  "概念"
+ ],
+ "41": [
+  "受青睐",
+  "被高势能人群或亚文化人群喜爱，能引发从众购买，是彰显价值主要来源。",
+  4,
+  "g41",
+  "概念"
+ ],
+ "42": [
+  "价位与价格定位",
+  "价位是品类价格区间中的位置。价格差异本身很难成为有效定位。",
+  4,
+  "g42",
+  "辨析"
+ ],
+ "43": [
+  "信任状",
+  "让品牌定位显得可信的事实，包括客观事实与顾客认知中的认知事实。",
+  5,
+  "g43",
+  "概念"
+ ],
+ "44": [
+  "认知事实",
+  "顾客当作事实的观念。它可以真实地影响选择，所说的内容是否属实仍要另查。",
+  5,
+  "g44",
+  "概念"
+ ],
+ "45": [
+  "三类信任状",
+  "按事实怎样建立来区分取信方式。三类可以有交集，合用时要能相互印证。",
+  5,
+  "g45",
+  "框架"
+ ],
+ "46": [
+  "市场特性 vs 信任状",
+  "市场特性回答“有何不同”，信任状回答“何以见得”。",
+  5,
+  "g46",
+  "辨析"
+ ],
+ "47": [
+  "界面级配称 / 非界面级配称",
+  "界面级是顾客接触点或能被顾客直接感知。非界面级是后台、内部管理、生产与供应链。",
+  5,
+  "g47",
+  "辨析"
+ ],
+ "48": [
+  "通用配称 / 专用配称",
+  "各竞争品牌通行做法是通用配称（基本功、参赛资格）。独特做法是专用配称。",
+  5,
+  "g48",
+  "辨析"
+ ],
+ "49": [
+  "独立配称 / 共用配称",
+  "只被一个品牌使用为独立配称。被多个品牌共用为共用配称。",
+  5,
+  "g49",
+  "辨析"
+ ],
+ "50": [
+  "配称外包原则",
+  "决定是否外包时，需要交叉看顾客能否直接感知，以及同行是不是普遍采用这种做法。",
+  5,
+  "g50",
+  "方法"
+ ],
+ "51": [
+  "商业模式",
+  "书中采用魏炜、朱武祥的定义，把商业模式理解为利益相关者之间的交易结构。",
+  6,
+  "g51",
+  "概念"
+ ],
+ "52": [
+  "交易结构",
+  "交易各方各自付出什么、得到什么、如何行动、如何处理意外情况等，不一定涉及现金。",
+  6,
+  "g52",
+  "概念"
+ ],
+ "53": [
+  "品牌商业模式",
+  "从品牌与利益相关者的交易出发，以九个要点展开配称，重点看品牌与顾客的交易。",
+  6,
+  "g53",
+  "框架"
+ ],
+ "54": [
+  "企业商业模式",
+  "从企业一侧看七类相关方，列清每一方怎样交易以及各品牌怎样协同。",
+  6,
+  "g54",
+  "框架"
+ ],
+ "55": [
+  "触达",
+  "品牌信息和产品本身如何接触到顾客，特别是潜在顾客。",
+  6,
+  "g55",
+  "概念"
+ ],
+ "56": [
+  "转化",
+  "让潜在顾客变成已有顾客（含分步转化与意向顾客）。",
+  6,
+  "g56",
+  "概念"
+ ],
+ "57": [
+  "锁定",
+  "让已有顾客持续购买和使用。",
+  6,
+  "g57",
+  "概念"
+ ],
+ "58": [
+  "扩增",
+  "让已有顾客或已经销售的产品为品牌带来新顾客。",
+  6,
+  "g58",
+  "概念"
+ ],
+ "59": [
+  "客户 vs 用户",
+  "客户是向企业付钱的一方，用户是使用企业产品的一方，两者都是“顾客”。",
+  6,
+  "g59",
+  "辨析"
+ ],
+ "60": [
+  "潜在顾客 vs 已有顾客",
+  "以是否已经发生交易为界。未交易的是潜在顾客，发生过交易的是已有顾客。",
+  6,
+  "g60",
+  "辨析"
+ ],
+ "61": [
+  "品类命名八字诀：有根",
+  "品类名应表明新品类来源、符合品类分化规律。“根”通常是抽象品类或老品类。",
+  8,
+  "g61",
+  "方法"
+ ],
+ "62": [
+  "品类命名八字诀：好感",
+  "几个候选名中选让顾客更有好感、更有价值感的名字。",
+  8,
+  "g62",
+  "方法"
+ ],
+ "63": [
+  "品类命名八字诀：直白",
+  "直指品类核心特性或形象化，不迂回曲折令人费解。",
+  8,
+  "g63",
+  "方法"
+ ],
+ "64": [
+  "品类命名八字诀：简短（简≠短）",
+  "传播负担越小越好，品类名应惜字如金。顾客会自动简化长名。",
+  8,
+  "g64",
+  "方法"
+ ],
+ "65": [
+  "品牌起名四要：品牌反应",
+  "品牌名看起来、听起来像一个品牌名，而不是通用名词。",
+  8,
+  "g65",
+  "方法"
+ ],
+ "66": [
+  "品牌起名四要：定位反应",
+  "顾客看到或听到名字就能猜到品类、特性或产生价值感。",
+  8,
+  "g66",
+  "方法"
+ ],
+ "67": [
+  "品牌起名四要：易于传播（听音知名）",
+  "让人听到就知道是哪几个字，减少不必要的解释、生僻字和难记的混合写法。",
+  8,
+  "g67",
+  "方法"
+ ],
+ "68": [
+  "品牌起名四要：避免混淆",
+  "不与众所周知的名字太相似，避免被当山寨。也避免与常用名词谐音造成误听。",
+  8,
+  "g68",
+  "方法"
+ ],
+ "69": [
+  "二语三性法则",
+  "从销售和顾客两种用语，以及可信性、竞争性、传染性三个要求评价广告语。",
+  8,
+  "g69",
+  "框架"
+ ],
+ "70": [
+  "销售用语",
+  "一线销售人员会使用、会自然演绎的话语。",
+  8,
+  "g70",
+  "概念"
+ ],
+ "71": [
+  "顾客用语",
+  "顾客转介绍品牌时会怎么说的用语习惯，弱化广告腔。",
+  8,
+  "g71",
+  "概念"
+ ],
+ "72": [
+  "可信性",
+  "广告的内容能否让顾客相信，可从表达是否具体、理由是否说得通、有没有证据入手。",
+  8,
+  "g72",
+  "概念"
+ ],
+ "73": [
+  "竞争性",
+  "广告能否争取竞争对手的顾客。发布后对手的反应是作者建议观察的信号之一。",
+  8,
+  "g73",
+  "概念"
+ ],
+ "74": [
+  "传染性",
+  "让广告具备侵入顾客大脑并促使顾客主动二次传播的能力。",
+  8,
+  "g74",
+  "概念"
+ ],
+ "75": [
+  "社交货币",
+  "能给传播者带来社交利益、提升社交地位的内容，即彰显价值。",
+  8,
+  "g75",
+  "概念"
+ ],
+ "76": [
+  "品类三界",
+  "按顾客要解决的购买问题，把品类分成产品、渠道和导购三界。",
+  3,
+  "g76",
+  "框架"
+ ],
+ "77": [
+  "产品品类 vs 渠道品类辨析",
+  "先看回答“买什么”还是“去哪买”，再看是否有明显生产性增值活动。",
+  3,
+  "g77",
+  "辨析"
+ ],
+ "78": [
+  "服务型产品品类",
+  "消费与生产不能或不能完全分离的产品品类（学校、医院、理发店、餐厅、电影院）。",
+  3,
+  "g78",
+  "概念"
+ ],
+ "79": [
+  "强势品类 / 弱势品类",
+  "能建立强势品牌的品类是强势品类，否则为弱势品类。关键看品类自身完成心智预售的能力。",
+  3,
+  "g79",
+  "辨析"
+ ],
+ "80": [
+  "新品类初期弱小 ≠ 弱势品类",
+  "新品类诞生初期同样弱小、难心智预售，但满足了现有品类未有效满足的需求，顾客迫切需要。",
+  3,
+  "g80",
+  "辨析"
+ ],
+ "81": [
+  "一阶渠道 vs 高阶渠道",
+  "一阶渠道直接销售各种产品品类。高阶渠道容纳其他一阶渠道，实现多层次聚合。",
+  7,
+  "g81",
+  "辨析"
+ ],
+ "82": [
+  "交易费用",
+  "按作者引述，张五常将交易费用定义为一人世界不可能存在的费用（原始文献待核查）。信息费用是交易费用的核心。",
+  6,
+  "g82",
+  "概念"
+ ],
+ "83": [
+  "渠道特性：便宜",
+  "同品牌、同产品在这家渠道买更便宜，不能只拿不同档次商品的标价来比。",
+  7,
+  "g83",
+  "概念"
+ ],
+ "84": [
+  "渠道特性：便利",
+  "降低直接价格之外的交易费用（通勤、计划采购决策、等待时间等）。",
+  7,
+  "g84",
+  "概念"
+ ],
+ "85": [
+  "渠道特性：特色",
+  "针对特定人群优化选品，降低其搜寻、质量判断与讨价还价费用，是渠道分化的最大来源。",
+  7,
+  "g85",
+  "概念"
+ ],
+ "86": [
+  "垂直渠道",
+  "针对某些抽象品类的重度消费者/挑剔人群，提供比其他渠道更丰富选择的渠道。",
+  7,
+  "g86",
+  "概念"
+ ],
+ "87": [
+  "产品品牌 vs 渠道品牌博弈",
+  "产销分离后，产品品牌与渠道品牌既合作实现分工之利，又争夺更大份额的分工之利。",
+  7,
+  "g87",
+  "辨析"
+ ],
+ "88": [
+  "导购品类 vs 普通媒体",
+  "导购品类处理信息、降低顾客选择的信息费用，是用户在选择困难时想到的品类。",
+  7,
+  "g88",
+  "辨析"
+ ],
+ "89": [
+  "导购特性：权威性",
+  "顾客是否信任导购结果。机构背书、开创者地位、已有认知和利益关系都会影响判断。",
+  7,
+  "g89",
+  "概念"
+ ],
+ "90": [
+  "导购特性：全面性",
+  "有效覆盖大多数顾客所期望的信息，减轻记忆负担与选择困难。",
+  7,
+  "g90",
+  "概念"
+ ],
+ "91": [
+  "导购特性：专业性",
+  "为顾客提供高质量信息与丰富有用的细节，甚至千人千面精准导购。",
+  7,
+  "g91",
+  "概念"
+ ],
+ "92": [
+  "导购转渠道陷阱",
+  "导购品牌从只处理信息转为做渠道（供应链、卖产品），风险极大的战略。",
+  7,
+  "g92",
+  "判断"
+ ],
+ "93": [
+  "品牌战略五阶段",
+  "原点、扩张、进攻、防御和撤退各有任务。品牌的进展会交叠，也可能略过一个明确阶段。",
+  9,
+  "g93",
+  "框架"
+ ],
+ "94": [
+  "原点期",
+  "品牌初创但尚未进入顾客心智的阶段，充满未经商业验证的假设（机会、资源能力、价值观）。",
+  9,
+  "g94",
+  "阶段"
+ ],
+ "95": [
+  "价值假设 vs 增长假设",
+  "价值假设问谁愿意为什么付钱，增长假设问怎样持续获得顾客、以什么成本获得。",
+  9,
+  "g95",
+  "辨析"
+ ],
+ "96": [
+  "MVP（最小化可行产品）",
+  "用少量投入取得能检验价值假设和增长假设的真实反馈。",
+  9,
+  "g96",
+  "方法"
+ ],
+ "97": [
+  "认知成果重于商业成果",
+  "原点期先取得足以修正关键假设的认识，防止因过早追求规模而放大错误。",
+  9,
+  "g97",
+  "判断"
+ ],
+ "98": [
+  "原点市场（原点顾客/原点区域/原点渠道）",
+  "最初验证品牌的顾客、区域和渠道要一起选择。",
+  9,
+  "g98",
+  "框架"
+ ],
+ "99": [
+  "品项",
+  "同一品类下因颜色、尺寸、材质、口味、配置、包装等不同的具体产品（源自零售业）。",
+  3,
+  "g99",
+  "概念"
+ ],
+ "100": [
+  "代表品项",
+  "在一个品类内，用来支撑品牌差异化认知的具体产品，例如餐厅的招牌菜。",
+  3,
+  "g100",
+  "概念"
+ ],
+ "101": [
+  "初认知挑战",
+  "让顾客从陌生走向理解和接纳。新品牌可能还要同时说明一个陌生的新品类。",
+  9,
+  "g101",
+  "概念"
+ ],
+ "102": [
+  "新品类首要物理特性 vs 市场特性",
+  "新品类初期应宣扬首要物理特性（王老吉“怕上火”），不宜宣称开创者/领导者等市场特性。",
+  9,
+  "g102",
+  "辨析"
+ ],
+ "103": [
+  "扩张期",
+  "将原点期的认识兑现为第一波商业成果，扩大规模，积累可信依据和后续投入所需的资源。",
+  9,
+  "g103",
+  "阶段"
+ ],
+ "104": [
+  "无争地带",
+  "领导品牌力量薄弱甚至空白的新区域、新渠道、新媒介。",
+  9,
+  "g104",
+  "概念"
+ ],
+ "105": [
+  "进攻期",
+  "与领导品牌正面争夺顾客。需提供更大价值，可能重新定位并调整产品。",
+  9,
+  "g105",
+  "阶段"
+ ],
+ "106": [
+  "固有弱点",
+  "与领导品牌占据的特性相冲突、因特性冲突而难以兼顾的弱点。",
+  9,
+  "g106",
+  "概念"
+ ],
+ "107": [
+  "局部优势",
+  "新品牌实力弱，只能集中资源与人力形成局部优势（部分顾客、代表品项、有限区域渠道媒介）。",
+  9,
+  "g107",
+  "概念"
+ ],
+ "108": [
+  "进攻期合理目标",
+  "尽可能争取领导品牌的份额，主导一个有价值的定位，无须把取代对方设为唯一目标。",
+  9,
+  "g108",
+  "判断"
+ ],
+ "109": [
+  "防御期",
+  "品牌主导某定位后成为领导者，需抵御后来者抢夺或挤压。",
+  9,
+  "g109",
+  "阶段"
+ ],
+ "110": [
+  "心智份额",
+  "常用无提示第一提及率衡量，即在自然询问中首先说出目标品牌的顾客比例。",
+  9,
+  "g110",
+  "概念"
+ ],
+ "111": [
+  "市场份额",
+  "可看销量、收入、利润三种份额。比较时要先确定品牌、品类和市场范围。",
+  9,
+  "g111",
+  "概念"
+ ],
+ "112": [
+  "主导定位",
+  "心智份额与市场份额都处于主导地位，即品牌主导某定位。",
+  9,
+  "g112",
+  "判断"
+ ],
+ "113": [
+  "自我攻击",
+  "识别品牌优势中的固有弱点，主动推出新品牌攻击自己。",
+  9,
+  "g113",
+  "方法"
+ ],
+ "114": [
+  "特性品类化",
+  "努力让品牌已经主导的一项特性成为新品类的首要特性。",
+  9,
+  "g114",
+  "方法"
+ ],
+ "115": [
+  "撤退期",
+  "预见品类不可逆衰退或定位价值消减，主动、有计划地从防御期转撤退期，最大化现金流折现价值。",
+  9,
+  "g115",
+  "阶段"
+ ],
+ "116": [
+  "右上角迁移",
+  "书中引用《创新者的窘境》的概念，说明撤退期如何将有限研发资源移向贡献最高的核心顾客。",
+  9,
+  "g116",
+  "方法"
+ ],
+ "117": [
+  "聚焦",
+  "协同使用全部资源来实现一个明确目标。",
+  10,
+  "g117",
+  "概念"
+ ],
+ "118": [
+  "认知聚焦",
+  "品牌必须主张一个独特而有价值的定位，并保持所有界面级配称信息一致指向定位。",
+  5,
+  "g118",
+  "方法"
+ ],
+ "119": [
+  "运营聚焦",
+  "消除无效或低效运营活动、加强高效运营活动。含“做减法”与“焦点加法”。",
+  5,
+  "g119",
+  "方法"
+ ],
+ "120": [
+  "焦点加法",
+  "把做减法释放的资源用于加强专用配称、提高竞争壁垒。",
+  5,
+  "g120",
+  "方法"
+ ],
+ "121": [
+  "规模经济 vs 范围经济",
+  "规模经济看单项增量能否降低平均成本，范围经济看多种商品合供是否比分开供应总成本低。",
+  5,
+  "g121",
+  "辨析"
+ ],
+ "122": [
+  "多品牌聚焦四方式",
+  "多品牌可以围绕一个品类、一个抽象品类或一个价值网协同。在特定条件下也可考虑主业加投资。",
+  10,
+  "g122",
+  "框架"
+ ],
+ "123": [
+  "价值网",
+  "众多相关上下游品类构成的商业生态。",
+  10,
+  "g123",
+  "概念"
+ ],
+ "124": [
+  "有限多元化（主业+投资）",
+  "超大型企业在单个价值网不足以利用积累资源时，以聚焦的主业和专业投资跨网发展。",
+  10,
+  "g124",
+  "方法"
+ ],
+ "125": [
+  "外部思维",
+  "根据信息接收者已知信息和所处状态来考虑信息的发送，以更有效实现发送者目的。",
+  2,
+  "g125",
+  "方法"
+ ],
+ "126": [
+  "关联认知",
+  "信息接收者心智中的概念和观念（同认知事实）。",
+  2,
+  "g126",
+  "概念"
+ ],
+ "127": [
+  "场景",
+  "接收者所处的状态/情境，决定其能关注、理解、相信与行动什么。",
+  2,
+  "g127",
+  "概念"
+ ],
+ "128": [
+  "知识的诅咒",
+  "知道某信息后，很难像不知道时一样思考。干扰外部思维的最大因素。",
+  2,
+  "g128",
+  "概念"
+ ],
+ "129": [
+  "广告的沟通对象",
+  "品牌传播主要面向潜在顾客，假定其品牌一无所知，最想知道品牌三问。",
+  8,
+  "g129",
+  "概念"
+ ],
+ "130": [
+  "六大心智规律（一限二求三法则）",
+  "作者把六组心智规律归纳为“一限二求三法则”，用于记忆和解释商业现象。",
+  2,
+  "g130",
+  "框架"
+ ],
+ "131": [
+  "容量有限",
+  "心智处理信息有成本，能记住的品牌和细节有限。",
+  2,
+  "g131",
+  "判断"
+ ],
+ "132": [
+  "追求安全",
+  "心智追求的第一类利益（人身/财产安全）。购买风险含虚假、伤害、买贵。",
+  2,
+  "g132",
+  "判断"
+ ],
+ "133": [
+  "追求地位",
+  "希望在社会关系中受到更多重视，获得更大的控制力。",
+  2,
+  "g133",
+  "判断"
+ ],
+ "134": [
+  "效率法则",
+  "资源约束下求最大收益，依赖心理捷径（易得性、代表性、流畅性、锚定、社会认同、权威、短缺、框架等）及分类、模式化、归因。",
+  2,
+  "g134",
+  "判断"
+ ],
+ "135": [
+  "合作法则",
+  "社会性动物进化出的强大本能，核心是互惠原理，另有承诺一致、喜好、道德本能、一报还一报、利他惩罚、参与分享等。",
+  2,
+  "g135",
+  "判断"
+ ],
+ "136": [
+  "学习法则",
+  "作者用学习倾向解释好奇、寻求认知自洽，以及已有认知形成后难以改变等现象。",
+  2,
+  "g136",
+  "判断"
+ ],
+ "137": [
+  "文化因子（meme）",
+  "文化中能够传播的观念和信念。作者借此解释群体认同和自发传播。",
+  2,
+  "g137",
+  "概念"
+ ],
+ "138": [
+  "品牌延伸：短期常有效 vs 长期多无效",
+  "熟悉的名字可能在短期带来安全感。随着信息增加，专家品牌可能更受信任，延伸也有例外。",
+  10,
+  "g138",
+  "判断"
+ ],
+ "139": [
+  "定位理论的能力边界",
+  "用正面清单、负面清单和两者之间的探索空间，区分定位理论能回答什么、何时需要其他专业。",
+  11,
+  "g139",
+  "框架"
+ ],
+ "140": [
+  "国家/城市定位 vs 人生定位",
+  "用定位理论做国家或城市整体定位是常见越界（需多个价值网，聚焦法则不适用）。人生定位可以做，但须把人生视为“特殊企业”，用战略二分法分人生战略与个人品牌战略。",
+  11,
+  "g140",
+  "辨析"
+ ],
+ "141": [
+  "互联网时代定位理论是否失效",
+  "定位理论的有效性源于心智规律。只要心智规律还有效，定位理论就有效。互联网只改变配称技术与沟通手段，竞争环境只改变定位/配称难度。",
+  11,
+  "g141",
+  "判断"
+ ],
+ "142": [
+  "多元思维模型",
+  "整合众多重要学科思维方式及主要成果的复合思维模式。定位理论吸收经济学、心理学、管理学、精益创业、商业模式、传播学、创新、进化论等。",
+  11,
+  "g142",
+  "框架"
+ ],
+ "143": [
+  "交易费用与信息费用",
+  "交易费用是现代经济学核心，信息费用又是交易费用核心。作者把交易费用分为信息费用与激励费用（产权费用）。",
+  6,
+  "g143",
+  "框架"
+ ]
+};
+const rels = [
+ [
+  1,
+  3,
+  "表现",
+  "原著",
+  "品牌左右选择，可以表现为顾客在见到商品前就想好了要买哪个牌子。",
+  "第1章 L183、第2章 L226"
+ ],
+ [
+  1,
+  13,
+  "适用",
+  "原著",
+  "品牌作为经营成果存在于顾客心中，竞争要看顾客的认知怎样变化。",
+  "第1章 L183、第4章 L396"
+ ],
+ [
+  1,
+  22,
+  "辨析",
+  "原著",
+  "同一个品牌，前者说它给企业留下什么，后者说顾客用这个名字记住什么。",
+  "第1章 L183、第6章 L554"
+ ],
+ [
+  1,
+  26,
+  "辨析",
+  "原著",
+  "商标登记保护名字。顾客会不会凭这个名字选择产品，还要看它有没有在心里占据位置。",
+  "第2章 L238、第6章 L608"
+ ],
+ [
+  1,
+  5,
+  "辨析",
+  "原著",
+  "品牌是影响选择的经营成果，租值是这份影响带来的特定财务成果。",
+  "第1章 L183、第2章 L238、L289"
+ ],
+ [
+  2,
+  1,
+  "支持",
+  "原著",
+  "只把产品做好还不够，顾客得知道好在哪里，才能形成相应的品牌认知。",
+  "第1章 L197、L205"
+ ],
+ [
+  2,
+  14,
+  "适用",
+  "设计",
+  "复查产品投入时，分别找出产品上做了什么、渠道如何展示、媒介如何把好处说清。",
+  "第1章 L205、第4章 L415、L439"
+ ],
+ [
+  2,
+  8,
+  "辨析",
+  "设计",
+  "先核对功能是否真的改善，再查顾客有没有听懂。两项证据分开收。",
+  "第1章 L205、第3章 L317"
+ ],
+ [
+  3,
+  4,
+  "表现",
+  "原著",
+  "先选定，再点名要买。不能把点名倒写成顾客预先决定的原因。",
+  "第2章 L226、L228"
+ ],
+ [
+  3,
+  56,
+  "适用",
+  "原著",
+  "分步转化时，先在心里选好可成为意向顾客，付款成交还在后面。",
+  "第11章 L990"
+ ],
+ [
+  3,
+  60,
+  "辨析",
+  "原著",
+  "心里已选定的人可以尚未交易。按交易经历划分，他仍属潜在顾客。",
+  "第2章 L226、第11章 L984、L990"
+ ],
+ [
+  3,
+  87,
+  "辨析",
+  "原著",
+  "若进店前只决定去哪家店，现场才随机选择产品，完成预售的是渠道品牌。",
+  "第2章 L236、第16章 L1507、L1509"
+ ],
+ [
+  3,
+  110,
+  "辨析",
+  "设计",
+  "无提示最先想到某牌，不足以说明上次购买之前已经选定它。需追问实际决策时间。",
+  "第2章 L226、第20章 L1890"
+ ],
+ [
+  4,
+  82,
+  "支持",
+  "原著",
+  "顾客主动点名，可减少品牌为争取货架和现场获客所付的费用。",
+  "第2章 L230、L238、L287"
+ ],
+ [
+  4,
+  87,
+  "适用",
+  "原著",
+  "顾客点名却遇到缺货，可能换店再找。这会影响门店是否愿意主动进货。",
+  "第2章 L230、L236、第16章 L1507"
+ ],
+ [
+  5,
+  82,
+  "支持",
+  "原著",
+  "指名购买节约交易费用，节约转成的超额利润才是这里说的品牌租值。",
+  "第2章 L238、L287、L289"
+ ],
+ [
+  5,
+  111,
+  "辨析",
+  "设计",
+  "利润份额问占品类利润多少，租值问超额利润来自哪里。两种数据不能互相替代。",
+  "第2章 L289、第20章 L1894"
+ ],
+ [
+  6,
+  1,
+  "适用",
+  "原著",
+  "天图在这里限定为依靠自主品牌左右个人消费者选择的产品和服务。",
+  "第2章 L276"
+ ],
+ [
+  6,
+  59,
+  "辨析",
+  "设计",
+  "最终有人使用，未必是他选的牌子。把付款者、使用者和决定品牌的人分别问清。",
+  "第2章 L276、L278、第11章 L1019、L1021"
+ ],
+ [
+  6,
+  79,
+  "辨析",
+  "设计",
+  "代工方可能受采购企业指名，但这与凭自主品牌影响个人选择是两项不同判断。",
+  "第2章 L278、第15章 L1413"
+ ],
+ [
+  7,
+  1,
+  "支持",
+  "原著",
+  "品牌被优先选择，要看它能创造多大的顾客价值，还要同顾客付出比较。",
+  "第3章 L299、L301、第24章 L2350"
+ ],
+ [
+  7,
+  8,
+  "组成",
+  "原著",
+  "产品价值的一部分由功能和性能决定，独自使用也成立。",
+  "第3章 L304、L315、L317"
+ ],
+ [
+  7,
+  9,
+  "组成",
+  "原著",
+  "产品价值也包含随他人看法改变的部分，特定场合下可能为负。",
+  "第3章 L304、L315、L319、L325"
+ ],
+ [
+  7,
+  10,
+  "组成",
+  "原著",
+  "品牌价值的一部分在购买时起作用，让顾客敢买、容易决定。",
+  "第3章 L304、L334、L336"
+ ],
+ [
+  7,
+  11,
+  "组成",
+  "原著",
+  "品牌价值的另一部分靠他人感知，在使用或赠送时传递信息。",
+  "第3章 L304、L334、L342、L348"
+ ],
+ [
+  7,
+  82,
+  "支持",
+  "原著",
+  "从经济角度看，一面创造产品价值，一面借品牌节约交易费用。",
+  "第3章 L376、L378、L380"
+ ],
+ [
+  7,
+  20,
+  "适用",
+  "设计",
+  "调整一项活动前，先指出它增加哪种价值或消除哪种负担，再核对是否支持定位。",
+  "第3章 L359、L367、第10章 L877"
+ ],
+ [
+  8,
+  9,
+  "辨析",
+  "原著",
+  "衣服能保暖属内在价值，穿给别人看带来的产品价值属外在价值。同件产品可兼有两者。",
+  "第3章 L317、L319、L323"
+ ],
+ [
+  8,
+  39,
+  "支持",
+  "原著",
+  "物理特性决定产品自身能提供的功能利益。把它用于竞争还要看顾客是否在意。",
+  "第3章 L317、第8章 L742"
+ ],
+ [
+  9,
+  11,
+  "辨析",
+  "设计",
+  "送礼时，礼物本身受怎样的评价与牌子传达何种心意要分开问。",
+  "第3章 L319、L342、L346"
+ ],
+ [
+  9,
+  133,
+  "支持",
+  "原著",
+  "产品给旁人留下的印象可以满足追求地位的需要，但外在价值也可能为负。",
+  "第23章 L2249"
+ ],
+ [
+  10,
+  11,
+  "辨析",
+  "原著",
+  "买时认牌子才放心，送人时借牌子让人知道用心。两个环节可以出现在同一单购买里。",
+  "第3章 L336、L342、L346"
+ ],
+ [
+  10,
+  143,
+  "支持",
+  "原著",
+  "保障价值节约企业和顾客之间的信息费用，尤其是购买时的质量鉴别成本。",
+  "第3章 L378、后记 L2421"
+ ],
+ [
+  10,
+  132,
+  "支持",
+  "原著",
+  "保障价值回应怕买贵、怕受伤、怕不达预期等安全顾虑。",
+  "第23章 L2231"
+ ],
+ [
+  10,
+  121,
+  "支持",
+  "原著",
+  "书中把决策成本下降、更多顾客优先选择与规模经济联系起来，须经过选择集中的环节。",
+  "第3章 L378"
+ ],
+ [
+  10,
+  45,
+  "支持",
+  "原著",
+  "能够兑现的承诺可降低顾客在购买时感到的风险。",
+  "第3章 L336、第9章 L803、L809、第23章 L2233"
+ ],
+ [
+  11,
+  143,
+  "支持",
+  "原著",
+  "彰显价值降低的是顾客同其他人沟通身份、品位或态度的信息费用。",
+  "第3章 L380、后记 L2421"
+ ],
+ [
+  11,
+  133,
+  "支持",
+  "原著",
+  "让别人感知身份和品位，是品牌回应地位需求的一种方式。",
+  "第3章 L342、第23章 L2249"
+ ],
+ [
+  11,
+  59,
+  "适用",
+  "设计",
+  "送礼人和使用者分开时，先问是谁借品牌表达重视、谁能看懂这层意思。",
+  "第3章 L346、第11章 L1019"
+ ],
+ [
+  12,
+  13,
+  "支持",
+  "原著",
+  "即使实物相同，顾客相信或不相信它是真的，购买行为也可能不同。",
+  "第4章 L396、第24章 L2378"
+ ],
+ [
+  12,
+  20,
+  "支持",
+  "原著",
+  "长期要用与定位一致的实际行动支撑认知，尤其是专用配称。",
+  "第24章 L2380、L2406"
+ ],
+ [
+  12,
+  44,
+  "辨析",
+  "设计",
+  "某个观念能影响行为，不说明它在客观上成立。用于证明对外主张时须另查事实。",
+  "第9章 L796、第24章 L2378、L2380"
+ ],
+ [
+  12,
+  57,
+  "适用",
+  "原著",
+  "初次选择受定位影响，后续是否复购更要看实际使用体验。",
+  "第22章 L2156、第24章 L2380"
+ ],
+ [
+  13,
+  15,
+  "支持",
+  "原著",
+  "从顾客的选择出发，顾客常记得竞争品牌，却未必知道背后的企业。",
+  "第5章 L483、L485、L489"
+ ],
+ [
+  13,
+  19,
+  "适用",
+  "原著",
+  "企业争取的心智位置，是能与品牌相联的具体概念。",
+  "第4章 L460、第5章 L516"
+ ],
+ [
+  14,
+  13,
+  "支持",
+  "原著",
+  "产品、渠道、媒介上的行动，通过顾客能认知的事实影响选择。",
+  "第4章 L402、L452"
+ ],
+ [
+  14,
+  20,
+  "归类",
+  "原著",
+  "为占据定位而安排的三个物理战场上的行动，都在配称的考察范围内。",
+  "第5章 L518、第24章 L2344"
+ ],
+ [
+  14,
+  47,
+  "适用",
+  "原著",
+  "生产过程通常在后台，产品、包装、渠道和广告可以直接传递信息。一个战场内可有不同接触方式。",
+  "第4章 L415、第10章 L886、L894"
+ ],
+ [
+  14,
+  55,
+  "支持",
+  "原著",
+  "品牌信息与产品靠媒介、渠道接触潜在顾客。接触到并不保证成交。",
+  "第4章 L439、第11章 L986"
+ ],
+ [
+  14,
+  53,
+  "适用",
+  "原著",
+  "产品战场包含生产而不含销售。展开品牌商业模式时，供应体系也把销售留给顾客交易环节。",
+  "第4章 L415、第11章 L980、L982"
+ ],
+ [
+  15,
+  16,
+  "支持",
+  "原著",
+  "既然顾客在品牌间选择，企业就要分清管理多个机会与经营一个品牌的任务。",
+  "第5章 L514、L540"
+ ],
+ [
+  15,
+  111,
+  "适用",
+  "原著",
+  "判断某个品牌的竞争地位时，收入须按品牌分品类，企业总收入会混入别的业务。",
+  "第5章 L485、第20章 L1896"
+ ],
+ [
+  16,
+  17,
+  "组成",
+  "原著",
+  "企业层负责发现和选择机会，可以安排一个或多个品牌。",
+  "第5章 L514"
+ ],
+ [
+  16,
+  18,
+  "组成",
+  "原著",
+  "品牌层是企业战略的基本单元，逐个说明品牌要占何处、靠什么占据。",
+  "第5章 L514、L516"
+ ],
+ [
+  16,
+  51,
+  "支持",
+  "原著",
+  "两层战略对应两层商业模式。跨品牌共享后台的安排需要回到企业层。",
+  "第11章 L961"
+ ],
+ [
+  17,
+  18,
+  "组成",
+  "原著",
+  "企业用品牌战略承接选中的机会，多个机会通常需要多个品牌。",
+  "第5章 L514"
+ ],
+ [
+  17,
+  23,
+  "辨析",
+  "设计",
+  "讨论增长时，把原品牌跨品类、新品牌另作定位分列，先看哪种做法会损害已有认知。",
+  "第5章 L525、L527、L529、第6章 L563、第24章 L2352"
+ ],
+ [
+  17,
+  122,
+  "适用",
+  "原著",
+  "经营多个品牌时，要说明它们围绕什么共同目标协同使用资源。",
+  "第21章 L2050、L2052、L2109"
+ ],
+ [
+  17,
+  54,
+  "适用",
+  "原著",
+  "企业商业模式把企业战略所需的交易和配称逐项展开。",
+  "第24章 L2348"
+ ],
+ [
+  17,
+  33,
+  "支持",
+  "原著",
+  "品类分化会产生新机会。绘制分化树有助于发现它们，不保证机会一定成立。",
+  "第7章 L671、L697"
+ ],
+ [
+  18,
+  19,
+  "组成",
+  "原著",
+  "定位指出要在顾客心里占据哪个概念。",
+  "第5章 L516、L540"
+ ],
+ [
+  18,
+  20,
+  "组成",
+  "原著",
+  "配称是让品牌占据该位置的运营活动。乘法强调两面缺一不可。",
+  "第5章 L516、L518、L540"
+ ],
+ [
+  18,
+  53,
+  "适用",
+  "原著",
+  "品牌商业模式可用来列出单个品牌落实定位所需的运营活动。",
+  "第11章 L968、L978、第24章 L2348"
+ ],
+ [
+  18,
+  118,
+  "组成",
+  "原著",
+  "从认知一面看，品牌主张和各接触点的信息要指向同一位置。",
+  "第21章 L2001、L2005、L2109"
+ ],
+ [
+  18,
+  119,
+  "组成",
+  "原著",
+  "从运营一面看，要重新分配资源，提高运营活动的效率。",
+  "第21章 L2011、L2109"
+ ],
+ [
+  19,
+  1,
+  "表现",
+  "原著",
+  "提起某个概念能联想到品牌，提起品牌也能想到相应概念，是书中所求的双向关联。",
+  "第5章 L516、L518"
+ ],
+ [
+  19,
+  28,
+  "组成",
+  "原著",
+  "品类是中心词，限定顾客在比较什么。说“最安全的轿车”时，中心词是轿车。",
+  "第6章 L548、L552"
+ ],
+ [
+  19,
+  36,
+  "组成",
+  "原著",
+  "特性是定语，说明同类品牌有何重要不同。即使只提品类，也可能隐含领导地位。",
+  "第6章 L548、L550"
+ ],
+ [
+  19,
+  20,
+  "支持",
+  "原著",
+  "定位给运营活动定方向，找到空白位置之后还得设计相应配称。",
+  "第5章 L518、第8章 L719"
+ ],
+ [
+  19,
+  48,
+  "支持",
+  "原著",
+  "有效定位通常能推导出专用配称。只做到行业通行做法，难以支撑独特定位。",
+  "第10章 L901"
+ ],
+ [
+  20,
+  47,
+  "归类",
+  "原著",
+  "第一种分法看顾客能否接触或直接感知，分为界面级与非界面级。",
+  "第10章 L884"
+ ],
+ [
+  20,
+  48,
+  "归类",
+  "原著",
+  "第二种分法看竞争者是否普遍采用，分为通用与专用。",
+  "第10章 L899"
+ ],
+ [
+  20,
+  49,
+  "归类",
+  "原著",
+  "第三种分法看企业内几个品牌在用，分为独立与共用。",
+  "第10章 L910"
+ ],
+ [
+  20,
+  51,
+  "适用",
+  "原著",
+  "商业模式给配称提供一级清单，再按交易方展开。",
+  "第11章 L961、第24章 L2348"
+ ],
+ [
+  21,
+  19,
+  "辨析",
+  "原著",
+  "按作者的解读，波特讨论经营活动的差异，本书的定位发生在顾客心中。",
+  "第5章 L502、L504、L516"
+ ],
+ [
+  21,
+  15,
+  "辨析",
+  "原著",
+  "作者还区分分析单位，前者以企业为单位，本书以品牌为单位。",
+  "第5章 L504、L508、L489"
+ ],
+ [
+  21,
+  14,
+  "辨析",
+  "原著",
+  "成本领先等经营差异发生在物理战场，不能仅凭这些差异认定顾客已有相应联想。",
+  "第5章 L504、L506"
+ ],
+ [
+  22,
+  19,
+  "支持",
+  "原著",
+  "品牌是占据定位的名字，定位是名字所代表的品类及其特性。",
+  "第6章 L548、L554、L606"
+ ],
+ [
+  22,
+  26,
+  "辨析",
+  "原著",
+  "用名字在顾客心中占据位置才叫心智注册，办理商标登记本身只取得法律保护。",
+  "第6章 L606、L608"
+ ],
+ [
+  22,
+  25,
+  "辨析",
+  "原著",
+  "生活方式可成为特性来源，单独说一种生活态度却没有回答属于哪个品类。",
+  "第6章 L595、L599、L601"
+ ],
+ [
+  23,
+  3,
+  "适用",
+  "原著",
+  "一名跨多类，轮流强调不同品类容易顾此失彼，回避品类又可能削弱心智预售。",
+  "第6章 L563、L565、L567"
+ ],
+ [
+  23,
+  49,
+  "适用",
+  "原著",
+  "评估能否沿用名字，要顾及品牌名这一关键界面，并看不损害定位时能否高效共用配称。",
+  "第10章 L886、L917、第16章 L1521"
+ ],
+ [
+  23,
+  79,
+  "适用",
+  "原著",
+  "缺专家品牌的弱势品类可能借强牌获得保障。目标品类弱仍不能单独证明适合延伸。",
+  "第15章 L1411、第16章 L1521、第23章 L2300"
+ ],
+ [
+  23,
+  118,
+  "辨析",
+  "设计",
+  "把各品类的宣传放在一起，检查加强一个联想时有没有冲淡另一个。",
+  "第6章 L565、L567、第21章 L2005"
+ ],
+ [
+  24,
+  23,
+  "适用",
+  "原著",
+  "当延伸使企业难以决定该宣传哪个品类时，容易转向笼统的形象诉求。",
+  "第6章 L574"
+ ],
+ [
+  24,
+  129,
+  "适用",
+  "原著",
+  "家喻户晓的领导品牌可借形象广告保持存在感，陌生品牌面对新客通常仍要说明卖什么。",
+  "第6章 L578、第22章 L2154"
+ ],
+ [
+  24,
+  27,
+  "辨析",
+  "原著",
+  "美好形象未必交代品类、差异和依据。评估陌生品牌广告时要看三问是否缺项。",
+  "第22章 L2154、L2156"
+ ],
+ [
+  25,
+  41,
+  "适用",
+  "原著",
+  "具体生活方式可变为“受某类人群喜爱”的特性，但须说清是哪个品类。",
+  "第6章 L599、L601"
+ ],
+ [
+  25,
+  28,
+  "辨析",
+  "原著",
+  "一种生活方式往往涉及多个品类，顾客不能仅凭它确定买哪类商品。",
+  "第6章 L595、L601"
+ ],
+ [
+  26,
+  19,
+  "辨析",
+  "原著",
+  "心智注册要求名称占据顾客心中的定位，法律注册解决的是商标保护。",
+  "第6章 L608"
+ ],
+ [
+  26,
+  65,
+  "辨析",
+  "设计",
+  "名字听起来像牌子、能依法登记、已经在心里占位，应分别核对。",
+  "第6章 L608、第13章 L1140"
+ ],
+ [
+  27,
+  28,
+  "回答",
+  "原著",
+  "第一问「你是什么？」由品类回答。问的是顾客把它当哪类东西买，不问品牌是谁。",
+  "第7章 L623、L625、L633"
+ ],
+ [
+  27,
+  36,
+  "回答",
+  "原著",
+  "第二问「有何不同？」由特性回答。差异要能被顾客理解、认可，还要对选择有意义。",
+  "第7章 L627、第8章 L710"
+ ],
+ [
+  27,
+  43,
+  "回答",
+  "原著",
+  "第三问「何以见得？」由信任状回答。要拿出支持所声称差异的依据。",
+  "第7章 L629、第9章 L794、L866"
+ ],
+ [
+  27,
+  19,
+  "支持",
+  "原著",
+  "前两问合起来明确定位，第三问的作用是让人相信这一定位。",
+  "第6章 L548、第7章 L625、L627、第8章 L786"
+ ],
+ [
+  27,
+  20,
+  "先后",
+  "原著",
+  "回答三问能找到可行位置。还要靠一系列运营活动，才有机会真正占据它。",
+  "第10章 L875、L877"
+ ],
+ [
+  27,
+  37,
+  "支持",
+  "原著",
+  "在既有品类答第二问，可先画出竞品各自占据的位置，寻找空白或确认已有差异。",
+  "第8章 L719、L721、L786"
+ ],
+ [
+  27,
+  69,
+  "先后",
+  "设计",
+  "评审陌生品牌广告时，建议先检查三问的信息缺口，再用二语三性检查表达。两轮判断各自保留。",
+  "第7章 L631、第14章 L1226、L1312"
+ ],
+ [
+  28,
+  29,
+  "辨析",
+  "原著",
+  "能在这一级选品牌、完成选择的才是品类。抽象品类会被想到，但还需往下分。",
+  "第7章 L642、L646、L648"
+ ],
+ [
+  28,
+  30,
+  "辨析",
+  "原著",
+  "真品类参与实际购买决策，伪品类只见于行业分类等内部用法。",
+  "第7章 L642、L652"
+ ],
+ [
+  28,
+  99,
+  "组成",
+  "原著",
+  "同一品类可有不同规格、口味和包装的品项，具体边界会随购买场景改变。",
+  "第18章 L1733、L1735"
+ ],
+ [
+  28,
+  76,
+  "归类",
+  "原著",
+  "按买什么、去哪买、如何选择，把品类分到产品、渠道、导购三界。",
+  "第15章 L1358、L1360、L1362、L1364"
+ ],
+ [
+  28,
+  36,
+  "支持",
+  "原著",
+  "先说清品类，顾客才知道怎样理解特性。同样叫“安全”，轿车和软件的侧重点不同。",
+  "第6章 L552、第8章 L710"
+ ],
+ [
+  28,
+  79,
+  "归类",
+  "原著",
+  "还可按能否建立强势品牌区分强弱。这与产品、渠道、导购的分法不同。",
+  "第15章 L1395、L1397"
+ ],
+ [
+  28,
+  143,
+  "支持",
+  "原著",
+  "顾客借分类迅速识别满足需求的手段，可以少花理解和选择的信息费用。",
+  "后记 L2423"
+ ],
+ [
+  29,
+  30,
+  "辨析",
+  "原著",
+  "抽象品类是顾客会用但用不到最后的词，伪品类在购买决策中根本用不到。",
+  "第7章 L646、L652"
+ ],
+ [
+  29,
+  33,
+  "适用",
+  "原著",
+  "原品类进一步分化后可能退到上一级，仍有名称却不能直接完成选择。",
+  "第7章 L689、第20章 L1947"
+ ],
+ [
+  29,
+  76,
+  "适用",
+  "原著",
+  "“水果”是抽象品类，加上销售场所成为“水果店”，可能是能选定卖家的渠道品类。",
+  "第7章 L650、第15章 L1362"
+ ],
+ [
+  29,
+  86,
+  "支持",
+  "原著",
+  "垂直渠道对准某个抽象品类，在其中为挑剔的顾客提供比普通渠道更深的选择。",
+  "第16章 L1483"
+ ],
+ [
+  29,
+  61,
+  "支持",
+  "原著",
+  "抽象品类可给新品类名提供熟悉的根。老品类同样能作根。",
+  "第12章 L1063"
+ ],
+ [
+  30,
+  90,
+  "辨析",
+  "原著",
+  "为追求全面而拼在一起的信息，如果顾客不按这类词选择，可能只是伪品类。",
+  "第17章 L1581"
+ ],
+ [
+  30,
+  61,
+  "辨析",
+  "设计",
+  "名字看起来有个词根，还要问顾客买东西时用不用这个分类，防止把行话当根。",
+  "第7章 L652、第12章 L1063"
+ ],
+ [
+  31,
+  28,
+  "表现",
+  "原著",
+  "顾客把新品看成另一类，才出现新品类成立的认知标志。",
+  "第7章 L677"
+ ],
+ [
+  31,
+  34,
+  "适用",
+  "原著",
+  "认知隔离可能只出现在部分顾客中。要分开看重度人群和更广人群。",
+  "第7章 L677、L689、L691"
+ ],
+ [
+  31,
+  99,
+  "辨析",
+  "设计",
+  "新规格单独列货号只说明品项有别，另问顾客是否已经把它当另一类买。",
+  "第7章 L677、第18章 L1733、L1735"
+ ],
+ [
+  32,
+  33,
+  "辨析",
+  "原著",
+  "进化让原品类更好用，分化产生新品类。需求扩大后个性化供应才可能经济可行。",
+  "第7章 L665、L671、L675、L677"
+ ],
+ [
+  32,
+  79,
+  "适用",
+  "原著",
+  "性能越来越好仍可能走向过剩。创新停滞、保障价值变弱时，强势品类也可能转弱。",
+  "第15章 L1420"
+ ],
+ [
+  32,
+  109,
+  "适用",
+  "原著",
+  "领导者可以持续创新，引领品类及特性进化，以加强防御。",
+  "第20章 L1906、L1908"
+ ],
+ [
+  33,
+  31,
+  "表现",
+  "原著",
+  "差异大到让顾客产生认知隔离，是分化产生新品类的标志。",
+  "第7章 L677"
+ ],
+ [
+  33,
+  34,
+  "归类",
+  "原著",
+  "分化的程度可因人而异，只在部分顾客中出现属于不完全分化。",
+  "第7章 L681、L689、L691"
+ ],
+ [
+  33,
+  36,
+  "支持",
+  "原著",
+  "新品类和其他品类竞争时，追溯分化依据有助于找到首要特性。",
+  "第8章 L714"
+ ],
+ [
+  33,
+  61,
+  "支持",
+  "原著",
+  "开创新品类先说明从哪里来，用老品类或抽象品类帮顾客理解新名称。",
+  "第12章 L1063、第18章 L1705"
+ ],
+ [
+  34,
+  80,
+  "辨析",
+  "设计",
+  "少数人已把它分出来、知道它的人还很少、难以建立强牌，是三种不同判断。",
+  "第7章 L691、第15章 L1418"
+ ],
+ [
+  34,
+  98,
+  "适用",
+  "设计",
+  "建议先找已经分得清、又最看重差异的人试验，再查这种区分能否推广。",
+  "第7章 L693、第18章 L1719"
+ ],
+ [
+  35,
+  17,
+  "适用",
+  "原著",
+  "品类消亡危及依附其上的品牌，企业仍可用新品牌承接新品类机会。",
+  "第5章 L533、第7章 L697"
+ ],
+ [
+  35,
+  115,
+  "适用",
+  "原著",
+  "预见品类不可逆衰退可准备撤退。即使品类仍在，原定位失去价值也可能触发撤退。",
+  "第20章 L1947、L1949、L1951"
+ ],
+ [
+  35,
+  33,
+  "辨析",
+  "原著",
+  "新品类可能取代老品类，也可能让老名称退为抽象品类。两条变化路径须区分。",
+  "第7章 L697、第20章 L1947"
+ ],
+ [
+  36,
+  39,
+  "归类",
+  "原著",
+  "从产品自身功能利益中找差异，包括直接感知到的和靠联想理解的利益。",
+  "第8章 L742、L786"
+ ],
+ [
+  36,
+  40,
+  "归类",
+  "原著",
+  "品牌身世或市场现状只要能影响选择，也可以成为竞争差异。",
+  "第8章 L757、L786"
+ ],
+ [
+  36,
+  43,
+  "支持",
+  "原著",
+  "特性说清差异后，须给顾客能相信这种差异的理由。",
+  "第9章 L794"
+ ],
+ [
+  36,
+  143,
+  "支持",
+  "原著",
+  "特性传递顾客看重的质量信息，市场特性提供的是间接线索。",
+  "后记 L2423"
+ ],
+ [
+  37,
+  28,
+  "组成",
+  "原著",
+  "心智地图内圈标出品牌所属品类，给竞争比较定范围。",
+  "第8章 L721"
+ ],
+ [
+  37,
+  1,
+  "组成",
+  "原著",
+  "中圈列自己和竞争品牌，不能只列出本企业生产的产品。",
+  "第8章 L721"
+ ],
+ [
+  37,
+  36,
+  "组成",
+  "原著",
+  "外圈标各品牌占据的特性，用线连回相应的名字。",
+  "第8章 L721"
+ ],
+ [
+  37,
+  19,
+  "适用",
+  "原著",
+  "在已有品类里，用地图找可能的空白位置，或核对本品牌已经占据什么。",
+  "第8章 L719、L721"
+ ],
+ [
+  37,
+  126,
+  "归类",
+  "原著",
+  "这张图整理的是顾客对品类、品牌与特性的既有联想，是关联认知的一部分。",
+  "第22章 L2143"
+ ],
+ [
+  38,
+  37,
+  "支持",
+  "原著",
+  "广告长期稳定传达鲜明诉求且品牌有较大份额时，可用来推测地图中的位置。",
+  "第8章 L729、L731"
+ ],
+ [
+  38,
+  111,
+  "适用",
+  "原著",
+  "广告考察还要看相应市场份额。用收入衡量时按品牌分品类，企业总收入会掩盖差异。",
+  "第8章 L729、第20章 L1896"
+ ],
+ [
+  38,
+  110,
+  "辨析",
+  "设计",
+  "把广告得出的占位推测同顾客无提示回答对照。公司反复说了什么，和顾客先想到什么要分开。",
+  "第8章 L729、第20章 L1890"
+ ],
+ [
+  38,
+  126,
+  "支持",
+  "原著",
+  "考察广告可以低成本了解心智地图。重大判断还可请专业机构调查。",
+  "第22章 L2141、L2143"
+ ],
+ [
+  39,
+  40,
+  "辨析",
+  "原著",
+  "“能去屑”描述作用，“卖得好”描述市场表现，证明两者需要的材料不同。",
+  "第8章 L742、L757、L786"
+ ],
+ [
+  39,
+  43,
+  "适用",
+  "原著",
+  "产品的功能、性能能被直接感知时，顾客可以通过产品本身验证这项利益。",
+  "第8章 L744、L746、第9章 L818、L822"
+ ],
+ [
+  39,
+  102,
+  "适用",
+  "原著",
+  "新品牌代言陌生新品类时，先把品类核心利益讲明白。",
+  "第8章 L714、第18章 L1707"
+ ],
+ [
+  40,
+  41,
+  "归类",
+  "原著",
+  "某个高势能或亚文化人群喜欢这个品牌，属于现状类市场特性。",
+  "第8章 L771、L779"
+ ],
+ [
+  40,
+  42,
+  "归类",
+  "原著",
+  "价位是现状类的一种。价格会变化，单凭价差很难形成稳定的产品定位。",
+  "第8章 L771、L781"
+ ],
+ [
+  40,
+  43,
+  "支持",
+  "原著",
+  "“热销”之类市场主张仍需证据，不能靠重复主张自证。",
+  "第9章 L794、L861"
+ ],
+ [
+  40,
+  112,
+  "辨析",
+  "设计",
+  "广告称“领先”时，另查它说的是局部、排名还是主导地位，不把宣传用语直接当判定。",
+  "第8章 L773、第20章 L1888、L1898"
+ ],
+ [
+  41,
+  11,
+  "支持",
+  "原著",
+  "选择某个群体喜爱的品牌，可以传递购买者的价值观、文化身份或品位。",
+  "第8章 L779"
+ ],
+ [
+  41,
+  42,
+  "适用",
+  "原著",
+  "高端、经济型等价差，可以尝试转成“受哪类人青睐”的价值差异。",
+  "第8章 L781"
+ ],
+ [
+  41,
+  98,
+  "辨析",
+  "设计",
+  "原点人群的选择可以帮助取信，但少数人试用还不能支持整个群体都喜爱的说法。",
+  "第8章 L779、第18章 L1719"
+ ],
+ [
+  42,
+  83,
+  "辨析",
+  "原著",
+  "产品的价差难以单独定位，渠道却可以把同品牌同产品卖得更便宜作为定位。",
+  "第8章 L781、第16章 L1471"
+ ],
+ [
+  42,
+  10,
+  "适用",
+  "原著",
+  "顾客担心买贵时，频繁打折可能削弱品牌在购买环节的保障价值。",
+  "第3章 L340"
+ ],
+ [
+  42,
+  94,
+  "适用",
+  "原著",
+  "原点期要降尝试门槛，可考虑小包装或试用装。随意降价容易改变原来的价位认知。",
+  "第18章 L1743"
+ ],
+ [
+  43,
+  19,
+  "支持",
+  "原著",
+  "让定位显得可信。证明要对准品牌实际主张的位置，而非只说明企业很有实力。",
+  "第9章 L794、L796、L848"
+ ],
+ [
+  43,
+  44,
+  "归类",
+  "原著",
+  "书中允许认知事实成为取信素材，但顾客当真与客观属实要分开，采用还有伦理边界。",
+  "第9章 L796、L830"
+ ],
+ [
+  43,
+  45,
+  "归类",
+  "原著",
+  "按事实怎样建立分成三类。各类可交叉，组合起来要相互一致。",
+  "第9章 L798、L848"
+ ],
+ [
+  43,
+  56,
+  "支持",
+  "原著",
+  "转化环节要把定位和信任状呈现出来，同时考虑产品、价格和渠道。",
+  "第11章 L992"
+ ],
+ [
+  43,
+  143,
+  "支持",
+  "原著",
+  "顾客借证据信息判断质量，可省下自行查明情况的信息费用。",
+  "后记 L2423"
+ ],
+ [
+  44,
+  45,
+  "适用",
+  "原著",
+  "顾客认为能自行验证的事有些只是既有观念，不能因此把它当作第三方客观证明。",
+  "第9章 L828、L830"
+ ],
+ [
+  45,
+  11,
+  "支持",
+  "原著",
+  "受到顾客认可的第三方背书，可能同时增加放心程度与展示给他人的价值。",
+  "第9章 L835、L839"
+ ],
+ [
+  45,
+  47,
+  "支持",
+  "原著",
+  "顾客可从产品、包装、门店等界面自行判断。界面也可能暴露承诺和现实的矛盾。",
+  "第9章 L818、L822、第10章 L886"
+ ],
+ [
+  45,
+  48,
+  "辨析",
+  "设计",
+  "承诺中的专用投资看违约要损失什么，专用配称看做法是否独特，不能只凭“专用”合并。",
+  "第9章 L809、L811、第10章 L899"
+ ],
+ [
+  45,
+  89,
+  "适用",
+  "设计",
+  "用导购榜单作第三方证明前，先查排名有没有受付费、利益冲突影响。",
+  "第9章 L835、第17章 L1563、L1567"
+ ],
+ [
+  46,
+  27,
+  "辨析",
+  "原著",
+  "第二问是主张，第三问是依据。用同一句“热销”回答两问会漏掉证据。",
+  "第7章 L627、L629、第9章 L861"
+ ],
+ [
+  46,
+  40,
+  "辨析",
+  "原著",
+  "在“热销”这个例子中，市场特性一侧是品牌用来影响选择的主张。",
+  "第9章 L861"
+ ],
+ [
+  46,
+  43,
+  "辨析",
+  "原著",
+  "另一侧是顾客据以判断的统计、排队等信息。只说热销没有给出证明。",
+  "第9章 L861"
+ ],
+ [
+  46,
+  45,
+  "适用",
+  "原著",
+  "排队可由顾客观察，权威统计可来自第三方，两条取信路径可以同时存在。",
+  "第9章 L818、L835、L861"
+ ],
+ [
+  46,
+  111,
+  "适用",
+  "设计",
+  "若“热销”具体写成份额领先，核对品牌、品类、地域、时段、比较对象和分母。单店订单只支持相应范围。",
+  "第9章 L861、第20章 L1896、L1900"
+ ],
+ [
+  47,
+  48,
+  "辨析",
+  "原著",
+  "顾客能否感知和同行是否都做是两问。顾客看得见的环节也可以是行业通行做法。",
+  "第10章 L884、L899、L927"
+ ],
+ [
+  47,
+  49,
+  "适用",
+  "原著",
+  "多品牌下，关键界面通常宜独立，后台尽量共用。界面级与独立并非同义。",
+  "第10章 L910、L917、L925"
+ ],
+ [
+  47,
+  50,
+  "适用",
+  "原著",
+  "从接触面看，后台专用若外包须保有控制力，界面通用则要考虑能否改成专用。",
+  "第10章 L927"
+ ],
+ [
+  47,
+  118,
+  "支持",
+  "原著",
+  "界面级配称都在向顾客传递信息，须查这些信号是否一致指向定位。",
+  "第10章 L888、第21章 L2005"
+ ],
+ [
+  47,
+  43,
+  "支持",
+  "原著",
+  "门店、产品等接触点可让顾客自行验证主张。例如开放后厨使原来在后台的过程变得可见。",
+  "第9章 L818、第10章 L894"
+ ],
+ [
+  47,
+  69,
+  "适用",
+  "设计",
+  "先找具体接触点。对广告语用二语三性，对其他接触点仍按它实际传达的内容检查。",
+  "第10章 L886、第12章 L1047、第14章 L1226"
+ ],
+ [
+  48,
+  49,
+  "辨析",
+  "设计",
+  "判断通用要比较不同竞争品牌，判断共用要看本企业几个品牌实际使用。通用活动未必已共用。",
+  "第10章 L899、L910"
+ ],
+ [
+  48,
+  50,
+  "适用",
+  "原著",
+  "从独特性看，非界面级通用通常可外包，界面级专用通常不宜外包。",
+  "第10章 L927"
+ ],
+ [
+  48,
+  120,
+  "支持",
+  "原著",
+  "释放出的资源优先用于加强专用配称，通用部分尽量节省或借分工完成。",
+  "第21章 L2037、L2043"
+ ],
+ [
+  48,
+  109,
+  "支持",
+  "原著",
+  "防御中持续加强独特做法，带动产品和特性进步，提高后来者追赶难度。",
+  "第20章 L1906"
+ ],
+ [
+  49,
+  121,
+  "支持",
+  "原著",
+  "多品牌共同使用某些经营资源，是书中所说的规模经济和范围经济的重要来源。",
+  "第10章 L910"
+ ],
+ [
+  49,
+  122,
+  "支持",
+  "原著",
+  "同品类或相近品类更便于共用后台，是多品牌优先考虑这些机会的原因之一。",
+  "第10章 L917、第21章 L2056、L2066"
+ ],
+ [
+  49,
+  54,
+  "适用",
+  "原著",
+  "企业整合多个品牌商业模式时，优先查哪些后台活动能一起做。",
+  "第11章 L961"
+ ],
+ [
+  50,
+  119,
+  "适用",
+  "原著",
+  "外包通用活动可为聚焦释放资源，不能把全部活动自行包办当成加强差异。",
+  "第21章 L2011、L2043"
+ ],
+ [
+  50,
+  54,
+  "适用",
+  "设计",
+  "若决定由员工改为供应商来做，继续核对交付、付款、异常责任和必须保留的控制。",
+  "第10章 L927、第11章 L1025、L1031"
+ ],
+ [
+  51,
+  52,
+  "组成",
+  "原著",
+  "书中采用的定义是利益相关者的交易结构，所交换的还可能是时间、信息和机会。",
+  "第11章 L957、L959"
+ ],
+ [
+  51,
+  53,
+  "归类",
+  "原著",
+  "品牌这一层看品牌与相关方的交易，重心是顾客。",
+  "第11章 L961、L966"
+ ],
+ [
+  51,
+  54,
+  "归类",
+  "原著",
+  "企业这一层把相关方扩展到竞争者、员工、供应商等七类。",
+  "第11章 L961、L1011"
+ ],
+ [
+  52,
+  47,
+  "辨析",
+  "原著",
+  "在商业模式视角，界面级对应品牌与顾客的交易，非界面级对应品牌与其他相关方的交易。",
+  "第11章 L961"
+ ],
+ [
+  52,
+  82,
+  "辨析",
+  "设计",
+  "先列双方交换什么、怎么做、意外谁管，再查为完成这些安排各自付了什么额外代价。",
+  "第11章 L959、第16章 L1465、后记 L2425"
+ ],
+ [
+  52,
+  56,
+  "支持",
+  "原著",
+  "试用、调整付款时间等交易安排，可以降低首次购买门槛。",
+  "第11章 L992、L994"
+ ],
+ [
+  52,
+  57,
+  "支持",
+  "原著",
+  "产品互补、积分和会员权益可以支持持续购买。产品本身的竞争力仍重要。",
+  "第11章 L998、L1000、L1002"
+ ],
+ [
+  52,
+  58,
+  "支持",
+  "原著",
+  "转介绍奖励是一条路，产品设计本身也可能让已售产品带来新顾客。",
+  "第11章 L1004、L1006"
+ ],
+ [
+  53,
+  54,
+  "组成",
+  "原著",
+  "品牌只概要交代供应体系，具体生产交易在企业层展开。多个品牌商业模式可在此整合。",
+  "第11章 L961、L982"
+ ],
+ [
+  53,
+  17,
+  "组成",
+  "原著",
+  "第一项是企业战略，交代利用哪个机会、用几个品牌、怎样共用配称。",
+  "第11章 L968、L976"
+ ],
+ [
+  53,
+  19,
+  "组成",
+  "原著",
+  "第二项品牌定位是设计起点。第三项产品及包装要按定位来定义。",
+  "第11章 L978、L980"
+ ],
+ [
+  53,
+  27,
+  "适用",
+  "原著",
+  "九要点中的品牌定位主要回答品牌三问，三问不能代替整张商业模式清单。",
+  "第11章 L968、L978"
+ ],
+ [
+  53,
+  20,
+  "支持",
+  "原著",
+  "九要点把配称展开，第四项供应体系只含生产所需交易，不把销售算进去。",
+  "第11章 L968、L982"
+ ],
+ [
+  53,
+  60,
+  "组成",
+  "原著",
+  "第五项顾客要区分已交易和未交易的人，后面的四个环节各有侧重。",
+  "第11章 L984"
+ ],
+ [
+  53,
+  55,
+  "组成",
+  "原著",
+  "第六项触达，安排产品和信息怎样接触顾客，尤其是潜在顾客。",
+  "第11章 L984、L986"
+ ],
+ [
+  53,
+  56,
+  "组成",
+  "原著",
+  "第七项转化，说明顾客怎样从意向走到成交，可以分步发生。",
+  "第11章 L984、L990"
+ ],
+ [
+  53,
+  57,
+  "组成",
+  "原著",
+  "第八项锁定，安排首次交易后顾客为什么会继续购买和使用。",
+  "第11章 L984、L998"
+ ],
+ [
+  53,
+  58,
+  "组成",
+  "原著",
+  "第九项扩增，安排已有顾客或已经售出的产品怎样带来新客。",
+  "第11章 L984、L1004"
+ ],
+ [
+  53,
+  82,
+  "支持",
+  "原著",
+  "从经济作用看，作者把全面降低交易费用作为品牌商业模式的着眼点。",
+  "后记 L2425"
+ ],
+ [
+  54,
+  59,
+  "组成",
+  "原著",
+  "企业相关方中的顾客既含付款客户，也含产品用户。两者分离时都要顾及。",
+  "第11章 L1011、L1019、L1021"
+ ],
+ [
+  54,
+  52,
+  "组成",
+  "原著",
+  "对各相关方分别列交付内容和方向，例如对员工是雇用，对供应商是采购，合作方还可能互换资源。",
+  "第11章 L1011、L1025、L1031、L1033"
+ ],
+ [
+  54,
+  142,
+  "适用",
+  "原著",
+  "股权、技术等具体安排需要相应专业知识。定位理论能提出协作事项，不能代替专业设计。",
+  "第11章 L1035、第24章 L2348"
+ ],
+ [
+  55,
+  56,
+  "先后",
+  "原著",
+  "分步获客中先让人接触，再争取意向和成交。投放没成交不能直接归咎于触达不足。",
+  "第11章 L986、L988、L990"
+ ],
+ [
+  55,
+  98,
+  "适用",
+  "原著",
+  "原点渠道要能准确接触原点顾客，才有助于降低获客成本并取得有效反馈。",
+  "第18章 L1725"
+ ],
+ [
+  55,
+  127,
+  "适用",
+  "设计",
+  "媒介碰到同一个人，还要问这一刻他关心什么。可比较上班与下班时收到同一信息的反应。",
+  "第11章 L986、第22章 L2147"
+ ],
+ [
+  56,
+  27,
+  "支持",
+  "原著",
+  "广告已触达目标人群但转化差时，书中案例回查了文案有没有回答品牌三问。",
+  "第11章 L988"
+ ],
+ [
+  56,
+  57,
+  "辨析",
+  "原著",
+  "新客优惠可能伤害老客信任。拉新时要同时查留住老客的代价。",
+  "第11章 L996、L998"
+ ],
+ [
+  56,
+  60,
+  "表现",
+  "原著",
+  "成交后才从潜在顾客变为已有顾客。产生购买意向只是中间一步。",
+  "第11章 L984、L990"
+ ],
+ [
+  56,
+  95,
+  "适用",
+  "设计",
+  "能否获得愿意付钱的顾客与能否低成本持续获得新客，要分别检验，不能只报成交总数。",
+  "第11章 L990、第18章 L1668"
+ ],
+ [
+  57,
+  58,
+  "辨析",
+  "原著",
+  "锁定看原有顾客是否留下，扩增看他们或产品是否带来新人，两种结果分开算。",
+  "第11章 L998、L1004"
+ ],
+ [
+  57,
+  60,
+  "适用",
+  "原著",
+  "锁定的对象是已有顾客，可看复购、留存和持续使用。",
+  "第11章 L984、L998"
+ ],
+ [
+  57,
+  95,
+  "适用",
+  "原著",
+  "黏着式增长检验老顾客能否买得更多。判断这种增长方式时需看持续购买。",
+  "第11章 L998、第18章 L1676"
+ ],
+ [
+  58,
+  55,
+  "支持",
+  "设计",
+  "老客分享或产品自带信息，可成为下一位潜在顾客的接触来源。还需单看是否成交。",
+  "第11章 L986、L1004、L1006"
+ ],
+ [
+  58,
+  95,
+  "适用",
+  "原著",
+  "老客带来新客对应病毒式增长假设。赠送次数多不等于已经带来新客。",
+  "第11章 L1004、第18章 L1676"
+ ],
+ [
+  59,
+  60,
+  "辨析",
+  "原著",
+  "付款或使用是角色，是否已交易是经历。收礼人和送礼人可能分居两个角色。",
+  "第11章 L984、L1019、L1021"
+ ],
+ [
+  59,
+  53,
+  "适用",
+  "原著",
+  "客户、用户分开时，两方都可以分别安排触达、转化、锁定、扩增。",
+  "第11章 L1021"
+ ],
+ [
+  60,
+  129,
+  "适用",
+  "原著",
+  "广告主要面向潜在顾客，老客的持续购买更多靠体验。彰显价值占主导时广告还有别的作用。",
+  "第11章 L984、第14章 L1312、L1314"
+ ],
+ [
+  61,
+  28,
+  "支持",
+  "原著",
+  "新名称可直接借老品类的名字，例如“智能手机”借“手机”对接已知需求。",
+  "第12章 L1063、L1065"
+ ],
+ [
+  61,
+  63,
+  "辨析",
+  "原著",
+  "有根回答从哪类来，直白回答新在哪里。两项可以同时通过一个品类名实现。",
+  "第12章 L1063、L1087、第18章 L1705"
+ ],
+ [
+  61,
+  79,
+  "辨析",
+  "设计",
+  "若有多个根，书中建议借顾客更多的品类。别据此把受众人数当作强弱品类的唯一标准。",
+  "第12章 L1073、第15章 L1397"
+ ],
+ [
+  61,
+  126,
+  "支持",
+  "原著",
+  "借顾客已知的品类解释新产品，利用了接收者已有的概念。",
+  "第12章 L1063、第22章 L2139"
+ ],
+ [
+  62,
+  63,
+  "辨析",
+  "设计",
+  "同批候选名分开问，听着有价值吗，听得出有什么用吗。好感和理解可以给出不同结果。",
+  "第12章 L1078、L1087"
+ ],
+ [
+  62,
+  101,
+  "支持",
+  "原著",
+  "给新品类取能引起好感的名字，有助于顾客在第一次接触时接受它。",
+  "第12章 L1078、第15章 L1418、第18章 L1705"
+ ],
+ [
+  62,
+  66,
+  "辨析",
+  "设计",
+  "品类名比较好感，品牌名还要防止让人猜错所属品类。两次筛选的对象不同。",
+  "第12章 L1078、第13章 L1157、L1169"
+ ],
+ [
+  63,
+  36,
+  "支持",
+  "原著",
+  "“防臭袜”把核心功能直接说出来，有助于顾客理解这类产品能解决什么问题。",
+  "第12章 L1087、L1093"
+ ],
+ [
+  63,
+  27,
+  "支持",
+  "设计",
+  "名字能回答“是什么”，也可能说出品类共同利益。另查它有没有交代本品牌的差异。",
+  "第7章 L625、L627、第12章 L1087"
+ ],
+ [
+  63,
+  64,
+  "辨析",
+  "设计",
+  "若删字丢了核心用途，虽然更短却未必更易懂。比较全称和简称后再定。",
+  "第12章 L1087、L1104"
+ ],
+ [
+  64,
+  67,
+  "辨析",
+  "设计",
+  "品类名和品牌名都怕传播费力。前者查是否易理解，后者再查听一遍能否说出是哪几个字。",
+  "第12章 L1104、L1106、第13章 L1176、L1182"
+ ],
+ [
+  64,
+  131,
+  "支持",
+  "设计",
+  "记录顾客怎样自然缩短长名字，查看简化时有没有丢掉关键区别。",
+  "第12章 L1098、L1102、第23章 L2223"
+ ],
+ [
+  64,
+  114,
+  "支持",
+  "原著",
+  "推动特性变成品类时，书中建议既保留完整说法，又考虑更易传播的简称。",
+  "第20章 L1936"
+ ],
+ [
+  65,
+  66,
+  "辨析",
+  "设计",
+  "先问听起来像不像一个牌子，再问能不能猜到卖什么、有什么价值。两题不合成一个分数。",
+  "第13章 L1140、L1157"
+ ],
+ [
+  65,
+  67,
+  "适用",
+  "原著",
+  "汉语单字名通常缺少品牌反应，缩写也可能让人认不出牌子。不能只追求字数少。",
+  "第13章 L1182、L1186"
+ ],
+ [
+  65,
+  101,
+  "支持",
+  "原著",
+  "一听像成熟的专家品牌，有助于新牌子克服最初的陌生感。",
+  "第13章 L1125、第18章 L1715"
+ ],
+ [
+  66,
+  19,
+  "支持",
+  "原著",
+  "顾客从名字猜到的位置要和实际定位相符，宁可猜不出也不要引到相反方向。",
+  "第13章 L1157、L1163、L1169"
+ ],
+ [
+  66,
+  28,
+  "适用",
+  "原著",
+  "通常要让顾客知道品牌属于哪类。品牌名本身特别容易猜出含义或接近品类名时，才可能省去明说。",
+  "第12章 L1113、L1115、第13章 L1157"
+ ],
+ [
+  66,
+  68,
+  "辨析",
+  "设计",
+  "猜错经营品类和把名称听成另一个熟悉名字是两种错误，检查时分别记录。",
+  "第13章 L1163、L1193、L1197"
+ ],
+ [
+  67,
+  58,
+  "支持",
+  "设计",
+  "如果推荐人总得解释是哪几个字，先检查名称给转介绍增加了多少麻烦。",
+  "第13章 L1176、L1180、第11章 L1004"
+ ],
+ [
+  67,
+  71,
+  "支持",
+  "原著",
+  "名字说起来省力，推荐的话也不必另翻成日常语言，两处都在减少传播负担。",
+  "第13章 L1176、第14章 L1248、L1250"
+ ],
+ [
+  68,
+  67,
+  "支持",
+  "设计",
+  "检查听音知名时专门问听成了什么。误听的人可能自以为懂了，根本不会追问。",
+  "第13章 L1176、L1197"
+ ],
+ [
+  68,
+  26,
+  "辨析",
+  "设计",
+  "听错、记错与商标注册是两种核对工作，登记结果不能用来证明顾客不会混淆。",
+  "第6章 L608、第13章 L1193、L1197"
+ ],
+ [
+  69,
+  70,
+  "组成",
+  "原著",
+  "第一种用语看一线销售能否直接使用或按同一意思自然讲解。",
+  "第14章 L1226、L1237"
+ ],
+ [
+  69,
+  71,
+  "组成",
+  "原著",
+  "第二种用语看顾客能否按自己的习惯把这句话推荐给别人。",
+  "第14章 L1226、L1246"
+ ],
+ [
+  69,
+  72,
+  "组成",
+  "原著",
+  "第一项看顾客凭什么信。具体表达、归因、信任状是三个着手点。",
+  "第14章 L1226、L1259"
+ ],
+ [
+  69,
+  73,
+  "组成",
+  "原著",
+  "第二项看能否争取对手的顾客。对手的实际反应须在发布后观察。",
+  "第14章 L1226、L1274"
+ ],
+ [
+  69,
+  74,
+  "组成",
+  "原著",
+  "第三项看能否让人主动再传。创意须顾及前四项，只有几个字的广告不必强求传染性。",
+  "第14章 L1226、L1285、L1308"
+ ],
+ [
+  69,
+  129,
+  "先后",
+  "设计",
+  "评广告语之前先定受众和任务。争取新客、提醒老客和维持彰显价值，检查重点可能不同。",
+  "第14章 L1312、L1314、第22章 L2154"
+ ],
+ [
+  70,
+  71,
+  "辨析",
+  "原著",
+  "销售站在卖方立场介绍，老客站在推荐者立场转述。同一句话可能只适合其中一方。",
+  "第14章 L1237、L1246、L1300、L1302"
+ ],
+ [
+  70,
+  19,
+  "表现",
+  "原著",
+  "能让一线愿意照着讲，作者视为广告语含有效定位的一项表现。",
+  "第14章 L1237"
+ ],
+ [
+  70,
+  72,
+  "辨析",
+  "原著",
+  "销售愿意说，顾客未必相信。还要看说法是否具体、理由是否成立。",
+  "第14章 L1257"
+ ],
+ [
+  71,
+  74,
+  "支持",
+  "原著",
+  "易于复述可减少传播负担，但能复述还不保证愿意主动传播。",
+  "第14章 L1248、L1285"
+ ],
+ [
+  71,
+  125,
+  "适用",
+  "设计",
+  "把自己习惯的广告腔改成对方真正会说的话，再找一句实际推荐用语作对照。",
+  "第14章 L1246、第22章 L2124"
+ ],
+ [
+  72,
+  43,
+  "支持",
+  "原著",
+  "广告可以借有说服力的信任状取信。字数有限时，优先选能证明这项主张的依据。",
+  "第14章 L1259、L1265、L1267"
+ ],
+ [
+  72,
+  126,
+  "适用",
+  "原著",
+  "归因要让顾客理解给出的理由，所说的因果联系要符合顾客已有的认识。",
+  "第14章 L1263、第22章 L2139"
+ ],
+ [
+  72,
+  45,
+  "支持",
+  "原著",
+  "文字外的媒介、代言和呈现也会影响可信感。权威机构的背书属于第三方证明。",
+  "第14章 L1267、L1269"
+ ],
+ [
+  72,
+  46,
+  "辨析",
+  "设计",
+  "说得具体可以增强可信感。若写销量数字，还要查实际统计，不能拿“用了数字”当证据。",
+  "第9章 L861、第14章 L1261"
+ ],
+ [
+  73,
+  56,
+  "表现",
+  "原著",
+  "竞争性看能否把对手的顾客转过来。没观察到反应时，还要排查对手是否迟钝等原因。",
+  "第14章 L1274"
+ ],
+ [
+  73,
+  105,
+  "辨析",
+  "设计",
+  "广告有竞争意图并不代表品牌已进入进攻期，另看是否正面争夺领导者的顾客。",
+  "第14章 L1274、第19章 L1821"
+ ],
+ [
+  74,
+  75,
+  "支持",
+  "原著",
+  "主动二次传播需要给转述者带来社交利益，仅仅引起注意还不够。",
+  "第14章 L1289、L1291"
+ ],
+ [
+  74,
+  127,
+  "支持",
+  "原著",
+  "经常出现的场景可充当提醒。例如过节、送礼时更容易想起相关话语。",
+  "第14章 L1289、L1293"
+ ],
+ [
+  74,
+  58,
+  "辨析",
+  "设计",
+  "主动转发是传播结果。另查它有没有带来新顾客，才谈得上扩增。",
+  "第14章 L1285、第11章 L1004"
+ ],
+ [
+  74,
+  136,
+  "支持",
+  "设计",
+  "可借好奇心设计悬念，再检查受众记住的是故事还是品牌的差异。",
+  "第14章 L1287、第23章 L2283、L2287"
+ ],
+ [
+  75,
+  11,
+  "归类",
+  "原著",
+  "传播者借转发显出品位、关心他人或见闻丰富，获得的是彰显价值。",
+  "第14章 L1291"
+ ],
+ [
+  75,
+  133,
+  "支持",
+  "原著",
+  "转发者可能从别人对自己的评价中获得地位上的好处。",
+  "第14章 L1291、第23章 L2249"
+ ],
+ [
+  76,
+  33,
+  "支持",
+  "原著",
+  "专业分工使生产、销售、帮助选择逐步分离，形成解释三界的另一条线索。",
+  "第15章 L1334、L1338、L1344、L1352"
+ ],
+ [
+  76,
+  77,
+  "回答",
+  "原著",
+  "产品品类回答“买什么”，渠道品类回答“去哪买”。界限不明再看生产性增值。",
+  "第15章 L1360、L1362、L1373"
+ ],
+ [
+  76,
+  78,
+  "归类",
+  "原著",
+  "服务型产品归产品一界。非实物产品还可能是生产与消费分开的无形产品。",
+  "第15章 L1382、L1384、L1435"
+ ],
+ [
+  76,
+  81,
+  "归类",
+  "原著",
+  "渠道一界还能按聚合方式分为直接售卖产品的一阶和容纳其他一阶渠道的高阶。",
+  "第15章 L1362、第16章 L1454"
+ ],
+ [
+  76,
+  88,
+  "回答",
+  "原著",
+  "导购品类回答“如何选择”。普通信息消费即使依赖媒体，也未必发生在做选择时。",
+  "第15章 L1364、第17章 L1552"
+ ],
+ [
+  76,
+  82,
+  "支持",
+  "原著",
+  "产品主要处理质量相关费用，渠道处理比价与便利，导购主要处理选择的信息费用。",
+  "后记 L2427"
+ ],
+ [
+  76,
+  121,
+  "适用",
+  "原著",
+  "产品品牌一般更重规模，渠道兼顾规模和范围，导购通常更重范围。具体业务还需看成本结构。",
+  "第21章 L2027"
+ ],
+ [
+  76,
+  27,
+  "辨析",
+  "设计",
+  "三界区分顾客在做哪类购买决定，三问检查陌生品牌该说明什么。两套问题不可按次序配对。",
+  "第7章 L625、L627、L629、第15章 L1356、L1364"
+ ],
+ [
+  77,
+  78,
+  "辨析",
+  "原著",
+  "影院虽卖票，仍通过放映创造观影体验，生产消费难分开，属于服务型产品。",
+  "第15章 L1375、L1384"
+ ],
+ [
+  77,
+  87,
+  "适用",
+  "设计",
+  "自产自销的品牌开了店未必成了渠道品牌，先辨角色，再谈产销分工中的博弈。",
+  "第15章 L1371、第16章 L1505"
+ ],
+ [
+  77,
+  81,
+  "先后",
+  "设计",
+  "判断它是不是渠道在前。若主要提供产品，就不因门店很多而称为高阶渠道。",
+  "第15章 L1373、第16章 L1454"
+ ],
+ [
+  78,
+  81,
+  "辨析",
+  "设计",
+  "把现场提供的服务与代售服务的渠道分开，再判断卖票平台如何聚合，不能因在线售票就改变服务属性。",
+  "第15章 L1384、第16章 L1449、L1454"
+ ],
+ [
+  78,
+  99,
+  "适用",
+  "原著",
+  "餐厅里的一道菜可作为服务整体中的品项，换到另一种购买场合可能单独成类。",
+  "第15章 L1384、第18章 L1735"
+ ],
+ [
+  79,
+  3,
+  "适用",
+  "原著",
+  "先看品类自身能否被预先选定，再看顾客是否需要专家品牌。能想到买某类货未必认牌。",
+  "第15章 L1399、L1401、L1403"
+ ],
+ [
+  79,
+  10,
+  "支持",
+  "原著",
+  "质量难辨或购买风险较高时，顾客更需要专家品牌提供保障。性能过剩时这种依赖可能减弱。",
+  "第15章 L1401、L1403、L1420"
+ ],
+ [
+  79,
+  11,
+  "支持",
+  "原著",
+  "私密消费和当众消费对彰显的需求不同，还应结合品类预售、价位、质量判断难度等条件来看。",
+  "第15章 L1401、L1403"
+ ],
+ [
+  79,
+  80,
+  "辨析",
+  "原著",
+  "新品类可能有迫切需求却还少有人知。初期弱小不足以断言难以建立强势品牌。",
+  "第15章 L1418"
+ ],
+ [
+  79,
+  87,
+  "适用",
+  "原著",
+  "弱势产品品类给渠道自有品牌留下机会。强势产品品类中与专家品牌竞争可能两败俱伤。",
+  "第15章 L1409、第16章 L1515、L1517"
+ ],
+ [
+  79,
+  59,
+  "辨析",
+  "设计",
+  "自动售货机要分别看购物人是否认渠道、运营商是否认设备品牌，不能拿一方代答另一方。",
+  "第16章 L1494、L1498、第11章 L1019"
+ ],
+ [
+  79,
+  33,
+  "适用",
+  "原著",
+  "原有品类可能因同质化转弱，颠覆性创新仍可能分化出较强的新品类。",
+  "第15章 L1420、L1426"
+ ],
+ [
+  80,
+  101,
+  "辨析",
+  "原著",
+  "新品类虽少有人知道，却可能回应迫切需求。好名字和核心利益能帮助顾客理解。",
+  "第15章 L1418、第18章 L1703、L1705"
+ ],
+ [
+  80,
+  61,
+  "支持",
+  "原著",
+  "好名字能帮助顾客接纳新品类，熟悉的根使顾客更容易理解它来自哪里。",
+  "第15章 L1418、第18章 L1705"
+ ],
+ [
+  81,
+  86,
+  "辨析",
+  "设计",
+  "一阶或高阶看容纳谁，垂直与否看在特定范围内选得多深。同一家书店可以分别回答这两问。",
+  "第16章 L1454、L1483"
+ ],
+ [
+  81,
+  87,
+  "适用",
+  "设计",
+  "做入驻决策时先分清谁卖货、谁集合商店，再查各方分别带来哪些顾客。",
+  "第16章 L1456、L1458、L1505、L1509"
+ ],
+ [
+  82,
+  83,
+  "支持",
+  "原著",
+  "让多数人在多数情形下买到同牌同品的低价，要求渠道降低自身成本。",
+  "第16章 L1465、L1469、L1471"
+ ],
+ [
+  82,
+  84,
+  "支持",
+  "原著",
+  "便利降低售价以外的费用，例如通勤、提前规划和等待的成本。",
+  "第16章 L1475"
+ ],
+ [
+  82,
+  85,
+  "支持",
+  "原著",
+  "按特定人群优化选品，可降低搜寻、判断质量和议价的成本。",
+  "第16章 L1481"
+ ],
+ [
+  82,
+  143,
+  "组成",
+  "原著",
+  "信息费用是交易费用的核心。作者设计商业模式时还分出激励费用，不把两者直接等同。",
+  "后记 L2417"
+ ],
+ [
+  83,
+  84,
+  "辨析",
+  "原著",
+  "顾客可以接受稍高的价格来换取少走路、少等待。比较售价和比较总付出是两件事。",
+  "第16章 L1469、L1475"
+ ],
+ [
+  83,
+  121,
+  "支持",
+  "原著",
+  "精简品项、提高单品采购量可获得成本优势，但削减过度也会损害一站购齐的价值。",
+  "第16章 L1469、第21章 L2021、L2025"
+ ],
+ [
+  83,
+  20,
+  "支持",
+  "原著",
+  "渠道要持续同品低价又能盈利，须用高效运营降低成本。",
+  "第16章 L1471"
+ ],
+ [
+  84,
+  85,
+  "辨析",
+  "原著",
+  "便利主要节省路程和时间，特色主要替特定人群筛选商品。两者都能推动渠道分化。",
+  "第16章 L1475、L1481、L1530"
+ ],
+ [
+  84,
+  121,
+  "支持",
+  "原著",
+  "能一站购齐是超市范围经济的体现，顾客因此少跑几个地方。",
+  "第21章 L2025"
+ ],
+ [
+  85,
+  86,
+  "归类",
+  "原著",
+  "垂直渠道是一种特色渠道，围绕一个抽象品类增加选择深度。",
+  "第16章 L1483"
+ ],
+ [
+  85,
+  41,
+  "辨析",
+  "设计",
+  "前者是渠道为某群人选货，后者是这群人确实喜欢某个品牌。服务对象不能直接当成偏好证据。",
+  "第16章 L1487、第8章 L779"
+ ],
+ [
+  86,
+  91,
+  "辨析",
+  "设计",
+  "垂直渠道突出可买商品的丰富度，垂直导购突出决策信息的深度。都聚焦一类人也要分开看。",
+  "第16章 L1483、第17章 L1591、L1593"
+ ],
+ [
+  87,
+  23,
+  "辨析",
+  "原著",
+  "渠道推出自有产品品牌与产品强牌跨品类延伸是两条路，前者还要看代工合作能力。",
+  "第16章 L1515、L1519、L1521"
+ ],
+ [
+  87,
+  121,
+  "适用",
+  "原著",
+  "比较两条供应路径时，要看单品规模和多品共用的成本效率，也要看是否破坏定位。",
+  "第16章 L1521"
+ ],
+ [
+  87,
+  92,
+  "辨析",
+  "原著",
+  "产品与渠道争分工收益，导购与渠道还担心对方控制流量。有竞争并不要求亲自接管对方业务。",
+  "第16章 L1505、第17章 L1600、L1608"
+ ],
+ [
+  88,
+  89,
+  "组成",
+  "原著",
+  "在导购一侧，权威性问顾客为何相信这份建议，可能依靠机构背书或开创者地位。",
+  "第17章 L1552、L1557、L1561"
+ ],
+ [
+  88,
+  90,
+  "组成",
+  "原著",
+  "导购的全面性看大多数顾客期待的信息是否覆盖，避免用户为挑选导购再犯难。",
+  "第17章 L1557、L1573"
+ ],
+ [
+  88,
+  91,
+  "组成",
+  "原著",
+  "导购的专业性看细节是否有用、是否能针对个人情况辅助选择。",
+  "第17章 L1557、L1587"
+ ],
+ [
+  88,
+  143,
+  "支持",
+  "原著",
+  "导购集中处理信息，主要节省顾客做选择的信息费用。单纯提供新闻未必有这个功能。",
+  "第17章 L1550、L1617"
+ ],
+ [
+  89,
+  91,
+  "辨析",
+  "原著",
+  "榜单具有公信力，评价标准仍可能过时。可信程度与信息质量要分别判断。",
+  "第17章 L1587"
+ ],
+ [
+  89,
+  52,
+  "适用",
+  "原著",
+  "向谁收费会改变利益关系。付费若直接左右排名，导购的中立性和可信度会受质疑。",
+  "第17章 L1563、L1567、L1569"
+ ],
+ [
+  90,
+  28,
+  "适用",
+  "原著",
+  "全面性受顾客认知里的品类边界限制，简单增加无关信息不能替代覆盖用户所需。",
+  "第17章 L1581"
+ ],
+ [
+  90,
+  91,
+  "辨析",
+  "原著",
+  "资源有限时，覆盖更多种类和深入加工每一类信息会争夺投入，垂直导购因而有空间。",
+  "第17章 L1589、L1591"
+ ],
+ [
+  91,
+  48,
+  "支持",
+  "原著",
+  "个性化导购越能提高信息的实用性，越有机会形成竞争者难模仿的专用配称。",
+  "第17章 L1595"
+ ],
+ [
+  92,
+  89,
+  "适用",
+  "原著",
+  "自己参与销售会使顾客怀疑推荐的中立性，进而削弱权威。",
+  "第17章 L1610"
+ ],
+ [
+  92,
+  91,
+  "适用",
+  "原著",
+  "处理供应链要用另一套资源和能力，转向卖货可能挤掉提升导购专业性的投入。",
+  "第17章 L1604、L1610"
+ ],
+ [
+  92,
+  52,
+  "适用",
+  "设计",
+  "先比较合作、参股和亲自销售分别改变了什么交易责任。参股也应另查利益冲突。",
+  "第17章 L1608、L1610、第11章 L959"
+ ],
+ [
+  93,
+  18,
+  "组成",
+  "原著",
+  "作者按品牌从初创到主导再到衰落的任务变化，把品牌战略分成五个阶段。",
+  "第18章 L1629、L1637、L1750"
+ ],
+ [
+  93,
+  94,
+  "组成",
+  "原著",
+  "第一段原点期，低成本试错，获得创建新品牌的关键认知。",
+  "第18章 L1629、L1637"
+ ],
+ [
+  93,
+  103,
+  "组成",
+  "原著",
+  "第二段扩张期，把已验证的认识变成第一波商业成果，暂避正面交锋。",
+  "第18章 L1629、L1637"
+ ],
+ [
+  93,
+  105,
+  "组成",
+  "原著",
+  "第三段进攻期，正面争取领导品牌的顾客。若进入差异足够大的新品类、同期无强敌且已充分领先，可能跳过明确的进攻期。",
+  "第18章 L1629、L1637、第19章 L1867"
+ ],
+ [
+  93,
+  109,
+  "组成",
+  "原著",
+  "第四段防御期，守住已经主导的定位，抵御别人抢夺或挤压。",
+  "第18章 L1629、L1637、第20章 L1886"
+ ],
+ [
+  93,
+  115,
+  "组成",
+  "原著",
+  "第五段撤退期，主动调整投入和资源去向，争取全生命周期的现金流价值。",
+  "第18章 L1629、L1637、第20章 L1951"
+ ],
+ [
+  93,
+  20,
+  "适用",
+  "原著",
+  "品牌阶段不同，配称要动态调整，有时甚至需要重新定位。",
+  "第24章 L2348"
+ ],
+ [
+  93,
+  143,
+  "适用",
+  "原著",
+  "各阶段都要处理交易费用。原点期还要降低创业者发现真实需求的信息费用。",
+  "后记 L2429"
+ ],
+ [
+  94,
+  95,
+  "适用",
+  "原著",
+  "起步要分别检验谁愿意为差异付钱、怎样获得顾客以及获客成本能否承担。",
+  "第18章 L1644、L1657、L1668"
+ ],
+ [
+  94,
+  97,
+  "适用",
+  "原著",
+  "先争取试错所得，推迟大笔固定投入。关键假设没过关，不能用规模掩盖问题。",
+  "第18章 L1682、L1684、L1690"
+ ],
+ [
+  94,
+  98,
+  "适用",
+  "原著",
+  "起步把原点市场拆成顾客、区域、渠道。只说先做哪座城还缺两项。",
+  "第18章 L1717"
+ ],
+ [
+  94,
+  100,
+  "支持",
+  "原著",
+  "创牌之初减少不必要的品项，做出可识别、能说清的代表品项，降低选择难度。",
+  "第18章 L1733、L1739"
+ ],
+ [
+  94,
+  101,
+  "适用",
+  "原著",
+  "即使进入已有品类，新品牌也要克服陌生感。开创新品类还要让顾客理解新类别。",
+  "第18章 L1703、L1715"
+ ],
+ [
+  94,
+  103,
+  "先后",
+  "原著",
+  "关键假设验证后才谈扩张。大量顾客主动来找是重要信号，原点期长短取决于积累。",
+  "第19章 L1762、L1764、L1872"
+ ],
+ [
+  94,
+  56,
+  "支持",
+  "原著",
+  "原点期降低试用门槛有助于转化，可用小包装、试用或已有信任状，不宜任意降价。",
+  "第18章 L1731、L1743、L1745"
+ ],
+ [
+  94,
+  14,
+  "适用",
+  "原著",
+  "假设验证前传播宜低调，作者更倾向公关，以减少过早引来非原点顾客和领导品牌警觉。",
+  "第18章 L1684、L1686"
+ ],
+ [
+  95,
+  18,
+  "组成",
+  "原著",
+  "价值假设大致对应定位，增长假设大致对应配称。这里保留作者的近似说法。",
+  "第5章 L516、第18章 L1668"
+ ],
+ [
+  95,
+  19,
+  "适用",
+  "原著",
+  "价值假设要检验定位设想有没有对应的顾客、真实需求和付费意愿。",
+  "第18章 L1668、L1699"
+ ],
+ [
+  95,
+  20,
+  "适用",
+  "原著",
+  "增长假设要检验获客办法及成本，比较黏着式、付费式、病毒式增长是否可行。",
+  "第18章 L1668、L1676"
+ ],
+ [
+  95,
+  7,
+  "辨析",
+  "设计",
+  "配方用来列可能的价值来源，假设还得靠目标顾客实际选择和付费情况来检验。",
+  "第3章 L299、L304、第18章 L1668"
+ ],
+ [
+  96,
+  95,
+  "支持",
+  "原著",
+  "一次小规模实验可同时收集两类证据。洗衣例里，肯为速度多付钱和哪个地点收衣效率高分别作答。",
+  "第18章 L1670、L1672、L1674"
+ ],
+ [
+  96,
+  97,
+  "支持",
+  "原著",
+  "小规模试验节省资源，让企业有更多机会修正假设。原点期优先看学到了什么。",
+  "第18章 L1666、L1672、L1682、L1684"
+ ],
+ [
+  96,
+  98,
+  "适用",
+  "设计",
+  "试验同时记录试的是谁、在哪里、怎样接触。换地点后结果不同，别直接归因于产品变化。",
+  "第18章 L1672、L1717、L1725"
+ ],
+ [
+  97,
+  103,
+  "辨析",
+  "原著",
+  "试错期优先求证，扩张才着重兑现商业成果。推迟放大与放弃商业结果含义不同。",
+  "第18章 L1684、第19章 L1770"
+ ],
+ [
+  98,
+  43,
+  "支持",
+  "原著",
+  "原点顾客的认可、区域表现和出现的渠道都可帮助取信。高势能顾客是优选条件。",
+  "第18章 L1719、L1721、L1725"
+ ],
+ [
+  98,
+  19,
+  "适用",
+  "原著",
+  "顾客会按初次遇见品牌的渠道判断其档次。定位已稳固后的渠道选择可能更宽。",
+  "第18章 L1725、L1727"
+ ],
+ [
+  98,
+  103,
+  "先后",
+  "原著",
+  "扩张时复制的是已验证的需求和触达、转化方式，不只是把相同门店再开一遍。",
+  "第19章 L1772"
+ ],
+ [
+  98,
+  104,
+  "辨析",
+  "设计",
+  "原点市场问从谁开始验证，无争地带问哪里能暂避强敌。地理位置可以相同，入选理由不同。",
+  "第18章 L1717、L1721、第19章 L1774"
+ ],
+ [
+  99,
+  100,
+  "归类",
+  "原著",
+  "承担品牌差异认知的具体产品叫代表品项。两家店即使菜单相近，也可以各有招牌。",
+  "第18章 L1733、L1737"
+ ],
+ [
+  99,
+  121,
+  "适用",
+  "原著",
+  "集中少数品项可能降低单项平均成本。顾客需要一站购齐时，要同时看减少品项的损失。",
+  "第21章 L2021、L2025、L2029"
+ ],
+ [
+  100,
+  36,
+  "支持",
+  "原著",
+  "代表品项让差异变得看得见、说得出，能帮助顾客记住品牌的不同。",
+  "第18章 L1737、L1739"
+ ],
+ [
+  100,
+  107,
+  "支持",
+  "原著",
+  "针对领导品牌的一部分顾客完善代表品项，有机会在局部形成产品优势。",
+  "第19章 L1853"
+ ],
+ [
+  100,
+  121,
+  "支持",
+  "原著",
+  "集中打造代表品项既可支持定位，也可能取得规模经济。",
+  "第21章 L2029"
+ ],
+ [
+  101,
+  61,
+  "支持",
+  "原著",
+  "新品类先借老品类或抽象品类命名，帮助顾客理解这种新东西从哪里来。",
+  "第18章 L1705"
+ ],
+ [
+  101,
+  63,
+  "支持",
+  "原著",
+  "直接点出新品类的核心利益，可以减少顾客第一次理解时的困难。",
+  "第18章 L1705"
+ ],
+ [
+  101,
+  43,
+  "支持",
+  "原著",
+  "新品牌带着顾客认可的背书亮相，有助于降低陌生感，但不能假定每个新品牌都具备这些资源。",
+  "第18章 L1715、L1745"
+ ],
+ [
+  102,
+  101,
+  "适用",
+  "原著",
+  "当新品类还陌生，首要任务是讲用途。此时自称领导者反而可能加深不安。",
+  "第18章 L1703、L1707、L1711"
+ ],
+ [
+  102,
+  40,
+  "先后",
+  "原著",
+  "竞争品牌涌现且构成威胁、顾客接受度已经较高后，才考虑改讲领导者或开创者等市场特性。",
+  "第18章 L1707、L1711"
+ ],
+ [
+  102,
+  43,
+  "先后",
+  "原著",
+  "若以后想讲开创或领先，竞争者出现前就应积累开创证据、权威统计等材料。",
+  "第18章 L1711"
+ ],
+ [
+  103,
+  104,
+  "适用",
+  "原著",
+  "先进入领导品牌薄弱或空白的区域、渠道、媒介，多个新品牌并起时也尽量避免提前决战。",
+  "第19章 L1768、L1774、L1782"
+ ],
+ [
+  103,
+  43,
+  "支持",
+  "原著",
+  "扩张要有秩序地积累可信依据，从一地到更大范围逐步取得相应的领先证据。",
+  "第19章 L1784、L1786、L1794"
+ ],
+ [
+  103,
+  40,
+  "适用",
+  "原著",
+  "销量和用户增长使市场表现改变时，才考虑转向受青睐、热销或特定口径的领先诉求。",
+  "第19章 L1788、L1792"
+ ],
+ [
+  103,
+  46,
+  "适用",
+  "原著",
+  "传播热销须同时呈现销量、门店或区域变化等证据，选择能支持当前主张的一项。",
+  "第19章 L1792、L1794、第9章 L861"
+ ],
+ [
+  103,
+  54,
+  "适用",
+  "原著",
+  "小试未必验证了规模生产。放大后要分别检查供应、人员管理、资金三处瓶颈及相关方安排。",
+  "第19章 L1798、L1802、L1804、L1808、L1810"
+ ],
+ [
+  103,
+  105,
+  "先后",
+  "原著",
+  "开始正面争夺领导品牌的顾客时步入进攻。反击可能提前到来，不必等无争地带全部占完。",
+  "第19章 L1821、L1823、L1874"
+ ],
+ [
+  103,
+  109,
+  "先后",
+  "原著",
+  "若开创或及时进入差异足够大的新品类，同期没有强大的竞争品类和领导品牌，且扩张中已充分领先，可直接转守。",
+  "第19章 L1867、第20章 L1886"
+ ],
+ [
+  104,
+  14,
+  "适用",
+  "原著",
+  "无争地带不限于新地区，领导品牌薄弱的新渠道、新媒介也值得找。",
+  "第19章 L1774"
+ ],
+ [
+  104,
+  107,
+  "辨析",
+  "设计",
+  "前者避开对方强处，后者靠集中资源在选定范围内胜出。对手少本身还不能证明我方有优势。",
+  "第19章 L1774、L1853"
+ ],
+ [
+  105,
+  106,
+  "适用",
+  "原著",
+  "优先寻找领导者保留强项就难以兼顾的地方，避开对方容易修正的一般缺点。",
+  "第19章 L1833、L1835、L1847"
+ ],
+ [
+  105,
+  107,
+  "支持",
+  "原著",
+  "进攻者实力有限，把人力和资源集中到少数顾客、产品或地域，先取得局部优势。",
+  "第19章 L1851、L1853"
+ ],
+ [
+  105,
+  108,
+  "适用",
+  "原著",
+  "设定挤压份额、主导有价值定位的目标。能否最终超越还取决于需求变化。",
+  "第19章 L1859、L1861、L1863"
+ ],
+ [
+  105,
+  98,
+  "适用",
+  "原著",
+  "为争取主流顾客而改变产品，可能先失去原点顾客，又未必赢得新顾客。",
+  "第19章 L1823、L1825"
+ ],
+ [
+  105,
+  19,
+  "适用",
+  "原著",
+  "可能要调整自己的定位，也可能要重新解释领导者的优势及代价。对领导者的描述必须符合顾客认知。",
+  "第19章 L1823、L1837"
+ ],
+ [
+  105,
+  109,
+  "先后",
+  "原著",
+  "主导一个定位之后转入防御，发动进攻本身不等于已取得主导地位。",
+  "第20章 L1980"
+ ],
+ [
+  106,
+  36,
+  "支持",
+  "原著",
+  "固有弱点源于两项特性难以兼顾，保留领导品牌的强项就很难消除相应弱点。",
+  "第19章 L1835、L1847"
+ ],
+ [
+  106,
+  42,
+  "辨析",
+  "原著",
+  "领导品牌定价较高通常不构成固有弱点。书中把结构性成本优势作为考虑价格战的特殊条件。",
+  "第19章 L1849"
+ ],
+ [
+  107,
+  117,
+  "支持",
+  "原著",
+  "把有限资源集中协同使用，才可能在选定范围内取得相对优势。",
+  "第19章 L1851、L1853"
+ ],
+ [
+  107,
+  14,
+  "先后",
+  "原著",
+  "真正取得局部胜利后，再通过公关和广告传播胜利的消息。",
+  "第19章 L1855、L1857"
+ ],
+ [
+  108,
+  111,
+  "适用",
+  "原著",
+  "进攻可以挤压领导者份额，不以必须全面超过对方为成败标准。",
+  "第19章 L1861"
+ ],
+ [
+  108,
+  112,
+  "适用",
+  "原著",
+  "目标可以是主导一个有价值的定位。主导某特性与成为整个品类第一是两个范围。",
+  "第19章 L1861、L1863"
+ ],
+ [
+  109,
+  113,
+  "适用",
+  "原著",
+  "领导者可主动推出自己的新品牌，抢在竞争者之前处理自身优势中的弱点。",
+  "第20章 L1916"
+ ],
+ [
+  109,
+  114,
+  "适用",
+  "原著",
+  "品类领导者可维护和做大品类，主导特性的品牌则可推动该特性品类化。",
+  "第20章 L1924、L1938"
+ ],
+ [
+  109,
+  99,
+  "适用",
+  "原著",
+  "错过创新首发时可以及时跟进，改进原有产品或推出新品项。",
+  "第20章 L1912"
+ ],
+ [
+  109,
+  115,
+  "先后",
+  "原著",
+  "预见品类不可逆下行或所主导的定位价值不可避免地消减时，应考虑主动撤退。",
+  "第20章 L1949、L1951"
+ ],
+ [
+  110,
+  112,
+  "支持",
+  "原著",
+  "心智一侧常看无提示第一提及率。问品类与问具体特性，可能得到不同的领先者。",
+  "第20章 L1888、L1890、L1892"
+ ],
+ [
+  111,
+  112,
+  "支持",
+  "原著",
+  "市场一侧先定范围，按品牌分品类看份额。绝对超过一半或相对超过最大对手两倍仅为参考。",
+  "第20章 L1888、L1894、L1896、L1898、L1900"
+ ],
+ [
+  110,
+  111,
+  "辨析",
+  "原著",
+  "顾客先想到谁和实际市场成交份额可以严重背离。作者将背离视为格局不稳的警讯。",
+  "第20章 L1888、L1902"
+ ],
+ [
+  111,
+  28,
+  "适用",
+  "原著",
+  "市场范围依品类而定，全球性品类不能任意缩小到有利于自己的地区。",
+  "第20章 L1896、L1900"
+ ],
+ [
+  112,
+  109,
+  "先后",
+  "原著",
+  "同一位置的心智份额与市场份额都主导，才有据判断已主导该位置、需要转入防御。",
+  "第20章 L1886、L1888、L1898"
+ ],
+ [
+  112,
+  36,
+  "适用",
+  "原著",
+  "品类与特性都可能成为主导对象。某一特性的第一提及率领先，不等于品类整体领先。",
+  "第20章 L1886、L1892"
+ ],
+ [
+  113,
+  106,
+  "适用",
+  "原著",
+  "自我攻击瞄准自家优势里的固有弱点，用另一个品牌承接原品牌难以兼顾的价值。",
+  "第20章 L1916、L1922"
+ ],
+ [
+  113,
+  23,
+  "辨析",
+  "设计",
+  "推出另一品牌攻击自己的弱点，与把原名用到另一品类是两种做法，先看名字和任务是否都独立。",
+  "第6章 L563、第20章 L1916"
+ ],
+ [
+  114,
+  28,
+  "支持",
+  "原著",
+  "竞争品牌持续跟进，才可能把重要特性推成新品类。仅换简称不足以证明已经成类。",
+  "第20章 L1934、L1936、L1938"
+ ],
+ [
+  114,
+  31,
+  "支持",
+  "原著",
+  "让代表品项同主打其他特性的产品明显区别开来，可加快认知隔离，竞争品牌跟进也很重要。",
+  "第20章 L1936、L1938"
+ ],
+ [
+  115,
+  99,
+  "适用",
+  "原著",
+  "需求减少时要保留和完善核心品项，逐步淘汰失去规模经济的长尾品项。",
+  "第20章 L1955、L1959、L1961"
+ ],
+ [
+  115,
+  116,
+  "适用",
+  "原著",
+  "仍要研发时，把有限投入移向贡献最高的核心顾客，避免继续加重性能过剩。",
+  "第20章 L1963"
+ ],
+ [
+  115,
+  17,
+  "适用",
+  "原著",
+  "旧牌撤退时，进替代品类、启用新牌或考虑出售旧牌是企业层面的资源选择。",
+  "第20章 L1965、L1971、L1975"
+ ],
+ [
+  116,
+  35,
+  "辨析",
+  "原著",
+  "迁向更专业的核心顾客可以服务有序撤退，不能据此断言整个品类会恢复增长。",
+  "第20章 L1957、L1963"
+ ],
+ [
+  117,
+  16,
+  "适用",
+  "原著",
+  "品牌战略与企业战略都有“协同使用全部资源实现单一目标”的要求，目标要分层说明。",
+  "第21章 L1994、L1996"
+ ],
+ [
+  117,
+  118,
+  "适用",
+  "原著",
+  "品牌在认知上的单一目标，是主张一个明确而有价值的位置。",
+  "第21章 L2001、L2005、L2109"
+ ],
+ [
+  117,
+  119,
+  "适用",
+  "原著",
+  "品牌在运营上既要消除低效活动，又要集中资源提高有效活动的产出。",
+  "第21章 L2011、L2015、L2109"
+ ],
+ [
+  117,
+  122,
+  "适用",
+  "原著",
+  "企业的单一目标可以由多个品牌共同实现，多品牌和聚焦可以并存。",
+  "第21章 L2050、L2052、L2109"
+ ],
+ [
+  118,
+  19,
+  "支持",
+  "原著",
+  "顾客每次接触品牌时，明示和暗示的信息都要指向同一个定位。",
+  "第21章 L2005"
+ ],
+ [
+  118,
+  119,
+  "辨析",
+  "原著",
+  "前者看信息是否一致，后者看资源是否有效。同一项活动可以分别检查两面。",
+  "第21章 L2005、L2011、L2109"
+ ],
+ [
+  118,
+  131,
+  "支持",
+  "原著",
+  "心智能记住的有限，所以应简化并重复一致的信息，不能因为内部人听腻了就换掉它。",
+  "第21章 L2005、第23章 L2223、L2227"
+ ],
+ [
+  119,
+  120,
+  "组成",
+  "原著",
+  "做减法释放资源，做焦点加法才说明节省下来的资源应投向什么。",
+  "第21章 L2011、L2037"
+ ],
+ [
+  119,
+  107,
+  "支持",
+  "原著",
+  "资源有限时，集中到部分区域、渠道或品项，争取相对于对手的局部优势。",
+  "第21章 L2015"
+ ],
+ [
+  119,
+  121,
+  "适用",
+  "原著",
+  "运营聚焦要兼顾单品规模和多品合供的成本，不能按销量末位机械删除商品。",
+  "第21章 L2017、L2019、L2021、L2025"
+ ],
+ [
+  120,
+  23,
+  "辨析",
+  "设计",
+  "看追加投入是在加强原定位的专用活动，还是把品牌用到另一品类。投入增加不等于在做焦点加法。",
+  "第21章 L2037、第6章 L563"
+ ],
+ [
+  120,
+  107,
+  "适用",
+  "设计",
+  "可先找具体战场，再判断节省下来的资源投到哪个专用活动，才有望形成局部优势。",
+  "第21章 L2037、第19章 L1853"
+ ],
+ [
+  121,
+  123,
+  "辨析",
+  "设计",
+  "多种产品合供省钱与上下游交易省钱是两种解释。分别算清成本，以免把协同收益重复相加。",
+  "第21章 L2021、L2086"
+ ],
+ [
+  122,
+  28,
+  "组成",
+  "原著",
+  "第一种围绕同一品类，让不同品牌分别主导重要特性。若品类正在衰退，优先找替代机会。",
+  "第21章 L2056、L2058"
+ ],
+ [
+  122,
+  29,
+  "组成",
+  "原著",
+  "第二种围绕抽象品类。当单一具体品类已不足以运用积累的资源时，可以考虑相近品类。",
+  "第21章 L2066"
+ ],
+ [
+  122,
+  123,
+  "组成",
+  "原著",
+  "第三种围绕一个价值网。创新催生新网络时机会较大，争做既有网络里所有业务风险很高。",
+  "第21章 L2074"
+ ],
+ [
+  122,
+  124,
+  "组成",
+  "原著",
+  "第四种是有限多元化。书中针对超大型企业，要求主业本身聚焦，投资本身专业。",
+  "第21章 L2092、L2100、L2109"
+ ],
+ [
+  122,
+  23,
+  "辨析",
+  "设计",
+  "企业用多个名字主导不同机会与让一个名字跨品类是两项选择，先核实计划用几个品牌。",
+  "第5章 L514、第6章 L563、第21章 L2056"
+ ],
+ [
+  123,
+  82,
+  "支持",
+  "原著",
+  "上下游品类间可共用的配称较少时，协同更多靠相互交易节约费用。",
+  "第21章 L2086"
+ ],
+ [
+  123,
+  49,
+  "适用",
+  "原著",
+  "不同抽象品类间共用活动往往少。作者举出大数据成为新共用配称的情形。",
+  "第21章 L2086、L2088"
+ ],
+ [
+  124,
+  123,
+  "适用",
+  "原著",
+  "只有放在单个价值网已不能充分利用超大型企业积累资源的语境里，才能理解这项跨网选择。",
+  "第21章 L2092、L2100"
+ ],
+ [
+  124,
+  17,
+  "适用",
+  "原著",
+  "企业仍要发现机会。除自己运营品牌，还可能用专业投资让创业者去把握机会。",
+  "第21章 L2100、L2102"
+ ],
+ [
+  125,
+  126,
+  "组成",
+  "原著",
+  "先问接收者已经知道什么，包括他心中已有的品类和特性。",
+  "第22章 L2124、L2139"
+ ],
+ [
+  125,
+  127,
+  "组成",
+  "原著",
+  "还要问他此刻处在什么状态，是否有条件关注、理解和行动。",
+  "第22章 L2124、L2145"
+ ],
+ [
+  125,
+  128,
+  "适用",
+  "原著",
+  "已知内部信息会让人高估顾客的理解。可以暂时只读文字本身，检查它到底交代了什么。",
+  "第22章 L2163、L2167"
+ ],
+ [
+  125,
+  129,
+  "适用",
+  "原著",
+  "传播主要面对尚不了解品牌的人，先从他们需要的信息出发。",
+  "第22章 L2154、L2156"
+ ],
+ [
+  125,
+  7,
+  "适用",
+  "原著",
+  "顾客价值配方从购买者的角度看品牌消除了什么担忧、传递了什么个人信息。",
+  "第22章 L2177"
+ ],
+ [
+  125,
+  27,
+  "适用",
+  "原著",
+  "品牌三问从初次接触陌生品牌的人出发，提取他最关心的信息。",
+  "第22章 L2177"
+ ],
+ [
+  125,
+  76,
+  "适用",
+  "原著",
+  "品类三界从买方要做的几项决定出发划界。",
+  "第22章 L2177"
+ ],
+ [
+  125,
+  69,
+  "适用",
+  "原著",
+  "二语三性从顾客如何理解广告来检查表达，不能只问写文案的人是否满意。",
+  "第22章 L2177"
+ ],
+ [
+  125,
+  61,
+  "适用",
+  "原著",
+  "从顾客角度检查品类名，首先看能否借已有概念听出来路。",
+  "第22章 L2177、第12章 L1063"
+ ],
+ [
+  125,
+  65,
+  "适用",
+  "原著",
+  "从顾客角度检查品牌名，先看人家会不会把它当成一个牌子。",
+  "第22章 L2177、第13章 L1140"
+ ],
+ [
+  126,
+  44,
+  "同义",
+  "原著",
+  "作者把关联认知与前面说的认知事实相对应。保留两个查找位置，不把同一观念算成两份证明。",
+  "第22章 L2139"
+ ],
+ [
+  126,
+  28,
+  "组成",
+  "原著",
+  "顾客掌握的品类概念可以帮助品牌接上已有需求。",
+  "第22章 L2139"
+ ],
+ [
+  126,
+  36,
+  "组成",
+  "原著",
+  "已有特性概念给说明差异提供起点，企业自己的行话未必能起作用。",
+  "第22章 L2139"
+ ],
+ [
+  127,
+  129,
+  "适用",
+  "原著",
+  "同是潜在顾客，上下班时对晚餐信息的注意程度也可能不同，投放时机要看场景。",
+  "第22章 L2147、L2154"
+ ],
+ [
+  127,
+  126,
+  "辨析",
+  "原著",
+  "接收者已经知道什么与他此刻方便做什么可以不同。懂得更新软件的人付款时也未必愿意更新。",
+  "第22章 L2139、L2145"
+ ],
+ [
+  128,
+  27,
+  "适用",
+  "设计",
+  "暂时拿掉企业内部背景，只读陌生顾客看到的字。检查他能否说出产品类别、差异和理由。",
+  "第22章 L2163、L2154"
+ ],
+ [
+  128,
+  71,
+  "适用",
+  "设计",
+  "把内部习惯用词交给顾客试着转述，找出必须另作解释的部分。",
+  "第22章 L2165、第14章 L1246"
+ ],
+ [
+  129,
+  27,
+  "适用",
+  "原著",
+  "对多数面向潜在顾客的广告，先假定对方不了解品牌，再回答三问。成熟领导品牌的提醒广告另看。",
+  "第14章 L1312、第22章 L2154"
+ ],
+ [
+  129,
+  55,
+  "适用",
+  "原著",
+  "广告在品牌商业模式里首先要接触潜在顾客。",
+  "第14章 L1312"
+ ],
+ [
+  129,
+  56,
+  "适用",
+  "原著",
+  "让潜在顾客向成交前进是另一项任务。见过广告不等于已经转化。",
+  "第14章 L1312、第22章 L2156"
+ ],
+ [
+  129,
+  11,
+  "适用",
+  "原著",
+  "以彰显价值为主的奢侈品牌，广告本身可构成品牌价值的一部分，已有顾客也会受到影响。",
+  "第14章 L1314"
+ ],
+ [
+  129,
+  57,
+  "辨析",
+  "原著",
+  "顾客买过之后，留客更多取决于体验、产品力和交易结构。重复广告很难代替这些工作。",
+  "第14章 L1312、第22章 L2156"
+ ],
+ [
+  130,
+  131,
+  "组成",
+  "原著",
+  "一限是心智容量有限，说明处理和记忆信息有成本。",
+  "第23章 L2209、L2211、L2219"
+ ],
+ [
+  130,
+  132,
+  "组成",
+  "原著",
+  "二求之一是追求安全，涉及人身和财产风险。",
+  "第23章 L2213、L2231"
+ ],
+ [
+  130,
+  133,
+  "组成",
+  "原著",
+  "二求之二是追求地位，涉及他人的重视与社会关系。",
+  "第23章 L2213、L2243"
+ ],
+ [
+  130,
+  134,
+  "组成",
+  "原著",
+  "三法则之一是效率法则，在资源受限时借心理捷径降低决策成本。",
+  "第23章 L2215、L2253"
+ ],
+ [
+  130,
+  135,
+  "组成",
+  "原著",
+  "三法则之二是合作法则，表现为互惠、遵守承诺等倾向。",
+  "第23章 L2215、L2265、L2267"
+ ],
+ [
+  130,
+  136,
+  "组成",
+  "原著",
+  "三法则之三是学习法则，好奇、寻求解释和抵抗认知冲突都是书中的表现。",
+  "第23章 L2215、L2279、L2283"
+ ],
+ [
+  130,
+  125,
+  "支持",
+  "原著",
+  "熟悉这些规律有助于从信息接收者的角度思考和练习。",
+  "第22章 L2179、L2186"
+ ],
+ [
+  130,
+  138,
+  "支持",
+  "原著",
+  "安全、效率和容量限制一起帮助解释，为什么品牌延伸的短期和长期表现可能不同。",
+  "第23章 L2294、L2296、L2300、L2327"
+ ],
+ [
+  131,
+  134,
+  "支持",
+  "原著",
+  "分类、只记少数例子和选择性遗忘，既与容量限制有关，也起到节省处理成本的作用。",
+  "第23章 L2257"
+ ],
+ [
+  131,
+  79,
+  "支持",
+  "原著",
+  "弱势品类数量很多，顾客不太可能为每一类都记住专家品牌，因而可能借其他品牌作保障。",
+  "第23章 L2300"
+ ],
+ [
+  132,
+  45,
+  "表现",
+  "原著",
+  "关注承诺、要求先试用等，是书中用来说明安全需求的购买行为。",
+  "第23章 L2233"
+ ],
+ [
+  132,
+  101,
+  "支持",
+  "原著",
+  "降低新品牌的尝试门槛，能回应顾客对陌生选择的不安。",
+  "第23章 L2233"
+ ],
+ [
+  132,
+  57,
+  "表现",
+  "原著",
+  "顾客反复选择熟悉品牌，可能是在降低风险。复购本身不能反推唯一原因。",
+  "第23章 L2233"
+ ],
+ [
+  133,
+  42,
+  "适用",
+  "原著",
+  "即使强调低价，也可以给出“实用主义者的选择”等身份含义，减少社交顾虑。",
+  "第23章 L2249"
+ ],
+ [
+  133,
+  74,
+  "支持",
+  "原著",
+  "愿意再传的内容能帮助传播者获得社会评价，社交货币是其中的作用环节。",
+  "第23章 L2249"
+ ],
+ [
+  134,
+  27,
+  "支持",
+  "原著",
+  "三问借分类、模式化和归因，帮助顾客用较少精力取得重要信息。",
+  "第23章 L2257"
+ ],
+ [
+  134,
+  20,
+  "适用",
+  "原著",
+  "依赖直觉的决策可能更受广告公关影响，需要仔细推理时还要考虑一线销售帮助。",
+  "第23章 L2261"
+ ],
+ [
+  134,
+  143,
+  "支持",
+  "原著",
+  "寻找全部信息代价高时，借判断捷径省下的信息搜集成本是作者的一种解释。",
+  "第23章 L2198、L2253"
+ ],
+ [
+  135,
+  57,
+  "适用",
+  "设计",
+  "设计会员价时问清差价条件是否公开后也能被接受，防止本想留客却让熟客感到吃亏。",
+  "第11章 L1002、第23章 L2273"
+ ],
+ [
+  135,
+  58,
+  "适用",
+  "设计",
+  "看顾客为什么愿意分享，也看不公平待遇是否会引发负面口碑。传播多未必就能拉新。",
+  "第11章 L1004、第23章 L2271、L2275"
+ ],
+ [
+  135,
+  56,
+  "适用",
+  "设计",
+  "设计新客优惠前，检查老顾客知道规则后是否仍认为公平。",
+  "第11章 L996、第23章 L2273"
+ ],
+ [
+  136,
+  98,
+  "适用",
+  "设计",
+  "尝试寻找愿意改变旧习惯的人。作者提及年轻人较常成为早期顾客，不据此设年龄门槛。",
+  "第23章 L2285、第18章 L1719"
+ ],
+ [
+  136,
+  36,
+  "支持",
+  "原著",
+  "好奇心使人留意新差异。能否把这种差异作为品牌特性，还取决于顾客是否认为它有意义。",
+  "第23章 L2283、L2287、第8章 L710"
+ ],
+ [
+  137,
+  126,
+  "支持",
+  "原著",
+  "品牌可利用人群已有的文化信念和共同观念，调动他们的关联认知。",
+  "第23章 L2320"
+ ],
+ [
+  137,
+  11,
+  "支持",
+  "原著",
+  "共享文化立场可以帮助人借品牌表达身份与认同。",
+  "第23章 L2320"
+ ],
+ [
+  137,
+  74,
+  "支持",
+  "原著",
+  "文化共识或冲突的张力可能促成自发传播。书中给出方向，未在此列出固定操作步骤。",
+  "第23章 L2320"
+ ],
+ [
+  138,
+  23,
+  "适用",
+  "原著",
+  "作者主张分开看品牌延伸的短期和长期表现，保留“常常”“往往”的限制。",
+  "第23章 L2296、L2300"
+ ],
+ [
+  138,
+  132,
+  "支持",
+  "原著",
+  "尚不认识专家品牌时，熟悉大牌让人放心。认识专家品牌后，安全需求也可能使选择反转。",
+  "第23章 L2296"
+ ],
+ [
+  138,
+  134,
+  "支持",
+  "原著",
+  "同一名字代表很多分类时难放进顾客的分类体系，长期稳定占位更难。",
+  "第23章 L2296"
+ ],
+ [
+  138,
+  143,
+  "支持",
+  "原著",
+  "随着时间推移，了解专家品牌的信息费用下降，早期熟悉度优势可能消退。",
+  "第23章 L2296"
+ ],
+ [
+  138,
+  79,
+  "适用",
+  "原著",
+  "长期仍有效的案例通常见于强势品牌进入弱势品类。它是常见情形，不能当作成功保证。",
+  "第23章 L2300"
+ ],
+ [
+  138,
+  87,
+  "辨析",
+  "原著",
+  "顾客靠渠道把关和靠延伸品牌放心是两种机制。渠道强不能证明产品品牌延伸成功。",
+  "第15章 L1409、L1411、第23章 L2300"
+ ],
+ [
+  139,
+  16,
+  "适用",
+  "原著",
+  "核心领域是品牌战略和企业战略。正面与负面清单之间保留可探索的范围。",
+  "第24章 L2337、L2339、L2344"
+ ],
+ [
+  139,
+  19,
+  "适用",
+  "原著",
+  "品牌层要定主导什么位置，企业层要选品类、抽象品类或价值网，不能把两个目标混为一个。",
+  "第24章 L2344"
+ ],
+ [
+  139,
+  20,
+  "适用",
+  "原著",
+  "理论能指导配称设计，展开到研发、股权和制度等具体问题时要借助相应学科。",
+  "第24章 L2344、L2348"
+ ],
+ [
+  139,
+  12,
+  "辨析",
+  "原著",
+  "“认知大于事实”只谈两者对行为的影响，长期仍须使事实和认知一致。",
+  "第24章 L2374、L2378、L2406"
+ ],
+ [
+  140,
+  139,
+  "辨析",
+  "原著",
+  "国家或城市整体定位越界，旅游品牌可单独讨论。人生仅在特殊企业类比下展开。",
+  "第24章 L2363、L2365、L2369"
+ ],
+ [
+  140,
+  16,
+  "适用",
+  "原著",
+  "在作者的人生类比中，先分人生战略和个人品牌战略，再讨论不同名字各自的定位。",
+  "第24章 L2369"
+ ],
+ [
+  140,
+  117,
+  "适用",
+  "原著",
+  "国家或城市天然要兼顾多个价值网，不能直接套用企业协同资源实现单一目标的要求。",
+  "第24章 L2363"
+ ],
+ [
+  140,
+  125,
+  "辨析",
+  "原著",
+  "可以借外部思维改善宣传用语，不能据此推出已能用定位理论制定整个城市的战略。",
+  "第24章 L2367"
+ ],
+ [
+  141,
+  130,
+  "适用",
+  "原著",
+  "作者把理论是否继续有效系于心智规律是否改变，不以互联网出现本身作为失效依据。",
+  "第24章 L2382、L2384"
+ ],
+ [
+  141,
+  20,
+  "辨析",
+  "原著",
+  "互联网改变的是配称技术和沟通手段，竞争环境会改变难度，二者与底层规律是否失效要分开。",
+  "第24章 L2382"
+ ],
+ [
+  142,
+  139,
+  "适用",
+  "设计",
+  "评审时把能用定位回答的问题和要交由其他学科回答的问题分列，避免一套理论包办经营。",
+  "第24章 L2348、L2389、L2406"
+ ],
+ [
+  142,
+  51,
+  "适用",
+  "原著",
+  "升级定位吸收了商业模式等学科的成果。列出经营活动后，某些细项还要借助其他专业。",
+  "第24章 L2348、L2389"
+ ],
+ [
+  143,
+  27,
+  "支持",
+  "原著",
+  "品类帮助分类，特性传递质量线索，信任状给出判断依据，三问从不同方面节省信息费用。",
+  "后记 L2423"
+ ],
+ [
+  143,
+  76,
+  "适用",
+  "原著",
+  "顾客的三个购买问题分别涉及不同的交易费用。导购尤其集中处理选择所需的信息费用。",
+  "后记 L2427"
+ ],
+ [
+  71,
+  58,
+  "支持",
+  "设计",
+  "建议把顾客原话与转介绍结果放在一起看。容易复述是条件之一，是否带来新客还要单查。",
+  "第14章 L1246、L1248、第11章 L1004"
+ ],
+ [
+  39,
+  2,
+  "辨析",
+  "设计",
+  "若把功能当作主打差异，比较顾客用过之后说得出的好处和宣传中强调的卖点，检查二者是否一致。",
+  "第8章 L742、第1章 L205、第8章 L710"
+ ],
+ [
+  4,
+  6,
+  "适用",
+  "设计",
+  "若个人确实点名要买，再核实被点的牌子归谁。代工方不应把别人的指名计入自己的成绩。",
+  "第2章 L228、L276、L278"
+ ],
+ [
+  3,
+  5,
+  "支持",
+  "原著",
+  "书中把预售和超额利润联系起来，中间经过顾客指名和获客费用节省。不能省略这两步。",
+  "第2章 L238、L287、L289"
+ ],
+ [
+  4,
+  56,
+  "辨析",
+  "设计",
+  "对照购买前的口头指名与最终订单。未付钱时可以已选定，但未必完成交易。",
+  "第2章 L228、第11章 L990"
+ ],
+ [
+  7,
+  2,
+  "辨析",
+  "设计",
+  "若只改善产品价值，再查买时是否更放心、用时能否传递信息，避免把全部顾客价值等同于产品表现。",
+  "第1章 L205、第3章 L304、L376"
+ ],
+ [
+  22,
+  24,
+  "辨析",
+  "原著",
+  "本书指出，塑造美好形象未必让顾客记住具体品类与差异，尤其容易被记到领导品牌名下。",
+  "第6章 L554、L574、L578、L606"
+ ],
+ [
+  11,
+  25,
+  "适用",
+  "原著",
+  "通过喜爱某种生活方式的人群表达身份，仍须把表达放回某类产品或服务。",
+  "第6章 L599、第8章 L779"
+ ],
+ [
+  8,
+  32,
+  "适用",
+  "设计",
+  "比较改良前后真正增添的功能价值。若品类已去功能化，性能继续上升也可能不再打动顾客。",
+  "第3章 L317、第7章 L665、第3章 L327"
+ ],
+ [
+  125,
+  62,
+  "适用",
+  "原著",
+  "品类名让谁觉得更有价值，要把接收者的反应放在命名者偏好之前。",
+  "第22章 L2177、第12章 L1078"
+ ],
+ [
+  125,
+  68,
+  "适用",
+  "原著",
+  "从听者角度看，名字过于接近名牌容易被当作仿冒，谐音又可能让人听错。",
+  "第22章 L2177、第13章 L1195、L1197"
+ ],
+ [
+  68,
+  1,
+  "支持",
+  "原著",
+  "要让顾客记住自己的牌子，应避免因与熟悉品牌过于相像而被当作仿冒。",
+  "第13章 L1193、L1195"
+ ],
+ [
+  38,
+  73,
+  "辨析",
+  "设计",
+  "考察竞品广告能提供占位线索，检验自己广告的竞争性另须观察发布后的反应。",
+  "第8章 L729、第14章 L1274"
+ ],
+ [
+  58,
+  75,
+  "适用",
+  "设计",
+  "设计转介绍时问推荐者能得到什么社交好处，不能把奖励金额直接叫作社交货币。",
+  "第11章 L1004、第14章 L1291"
+ ],
+ [
+  17,
+  93,
+  "辨析",
+  "设计",
+  "同一家企业可以一边撤出老品牌，一边试验新品。阶段要落到具体品牌，不能整家公司只填一项。",
+  "第5章 L514、第18章 L1629、第20章 L1975"
+ ],
+ [
+  108,
+  107,
+  "适用",
+  "设计",
+  "给每次局部胜利说明它帮助争夺哪个定位，避免把一个地区赢了写成全市场已主导。",
+  "第19章 L1853、L1861"
+ ],
+ [
+  113,
+  122,
+  "适用",
+  "设计",
+  "评估自我攻击时，把两个品牌各守什么特性写在一起，判断能否共同服务企业的同一品类目标。",
+  "第20章 L1916、第21章 L2056"
+ ],
+ [
+  116,
+  99,
+  "适用",
+  "原著",
+  "撤退期研发资源优先留给能满足核心顾客的品项，逐步缩减需求减弱的长尾品项。",
+  "第20章 L1959、L1963"
+ ],
+ [
+  116,
+  17,
+  "辨析",
+  "设计",
+  "旧品牌把研发转向专业核心客户，企业同时探索替代品类。两项工作的对象和时间尺度不同。",
+  "第20章 L1963、L1965"
+ ],
+ [
+  124,
+  117,
+  "适用",
+  "原著",
+  "有限多元化保留主业的聚焦要求。跨价值网的投资须有自己的专业性。",
+  "第21章 L2092、L2100"
+ ],
+ [
+  126,
+  128,
+  "辨析",
+  "设计",
+  "列出顾客已知信息时，标出哪些只是内部人觉得“大家都懂”，再用顾客自己的说法核对。",
+  "第22章 L2139、L2163"
+ ],
+ [
+  130,
+  137,
+  "辨析",
+  "原著",
+  "文化因子是本章在生物进化解释之外的补充，作者列举六条规律时没有把它算作第七条。",
+  "第23章 L2209、L2318、L2320、L2327"
+ ],
+ [
+  139,
+  141,
+  "辨析",
+  "设计",
+  "先分清是讨论理论适用于哪类任务，还是讨论传播技术变化会不会使原理失效。",
+  "第24章 L2339、L2382、L2406"
+ ],
+ [
+  141,
+  131,
+  "适用",
+  "原著",
+  "作者设想触及心智容量等底层条件的技术变化，未来可能影响规律的适用性。这是展望。",
+  "第24章 L2384"
+ ],
+ [
+  20,
+  142,
+  "适用",
+  "原著",
+  "经营活动都可纳入配称来审视，具体研发、制度和企业文化仍须其他专业参与。",
+  "第24章 L2348、L2389"
+ ],
+ [
+  15,
+  43,
+  "适用",
+  "原著",
+  "顾客通常只认品牌。知名企业在自己擅长的领域，也可能凭企业声望为旗下品牌背书。",
+  "第9章 L813"
+ ],
+ [
+  31,
+  100,
+  "支持",
+  "原著",
+  "代表品项若明显不同于主打其他特性的产品，有助于顾客更早把它看成另一类。",
+  "第20章 L1936"
+ ],
+ [
+  114,
+  100,
+  "支持",
+  "原著",
+  "领导者推动特性品类化，还可以在代表品项上做出与其他特性不同的鲜明表现。",
+  "第20章 L1936"
+ ],
+ [
+  109,
+  9,
+  "适用",
+  "原著",
+  "品类领导者可以提升整个品类在他人眼中的价值，或消除已有的负面印象。",
+  "第23章 L2249"
+ ],
+ [
+  109,
+  72,
+  "适用",
+  "原著",
+  "书中提到特别强的品类领导者可弱化品牌、宣传品类，以提高这类传播的可信性。",
+  "第20章 L1930"
+ ],
+ [
+  103,
+  41,
+  "适用",
+  "原著",
+  "市场表现不断提升时，品牌可以根据竞争需要考虑改讲受哪类人群青睐。",
+  "第19章 L1788"
+ ],
+ [
+  87,
+  10,
+  "支持",
+  "原著",
+  "顾客难以记住众多弱势品类的产品品牌时，可以依赖渠道品牌帮助把关。",
+  "第15章 L1409、第16章 L1515"
+ ],
+ [
+  115,
+  121,
+  "适用",
+  "原著",
+  "长尾需求缩小时，原有品项可能失去规模经济，这是撤退时重新审查产品线的理由。",
+  "第20章 L1959"
+ ],
+ [
+  20,
+  119,
+  "适用",
+  "原著",
+  "持续经营且没有生存危机时，优先调整本来在做的事。竞争需要、资源允许时也可增加关键投入。",
+  "第10章 L932、L940、第21章 L2011"
+ ],
+ [
+  69,
+  24,
+  "辨析",
+  "原著",
+  "只有形象口号时，要检查陌生顾客能否听出品牌能提供什么，书中用广告实例指出信息缺失。",
+  "第14章 L1310、L1312"
+ ],
+ [
+  117,
+  21,
+  "辨析",
+  "原著",
+  "作者认为波特的战略包含聚焦原则，但不因此就等同于心智定位。要同时看聚焦对象和竞争单位。",
+  "第5章 L506、第21章 L1994"
+ ],
+ [
+  19,
+  38,
+  "适用",
+  "设计",
+  "若位置来自广告推断，先记录诉求持续了多久、份额如何，再用顾客联想核对。",
+  "第5章 L516、第8章 L729"
+ ],
+ [
+  19,
+  140,
+  "适用",
+  "原著",
+  "明确品牌对象很重要。谈某地旅游品牌要占据的概念，与替整个地区确定唯一目标是两件事。",
+  "第24章 L2363、L2365"
+ ],
+ [
+  97,
+  95,
+  "适用",
+  "原著",
+  "创牌初期更有价值的是搞清两类假设是否成立，不能把未验证的增长速度当成认知成果。",
+  "第18章 L1668、L1682、L1684"
+ ],
+ [
+  94,
+  96,
+  "适用",
+  "原著",
+  "原点期先用小投入做能回答关键问题的试验，保留改正假设和再次试错的机会。",
+  "第18章 L1657、L1666、L1670、L1672"
+ ],
+ [
+  121,
+  85,
+  "适用",
+  "设计",
+  "计算精选少数货品节省多少成本时，也要检查是否破坏了目标人群期望的丰富选择。",
+  "第16章 L1481、第21章 L2025"
+ ],
+ [
+  44,
+  72,
+  "辨析",
+  "设计",
+  "说法符合顾客的既有观念，可能更容易被信任。若它声称具体功效，另找能验证功效的事实。",
+  "第9章 L796、L830、第14章 L1263"
+ ],
+ [
+  124,
+  142,
+  "适用",
+  "设计",
+  "分开评审主业与投资的专业能力，不能仅凭主业的定位经验认可投资能力。",
+  "第21章 L2100、第24章 L2389"
+ ],
+ [
+  4,
+  45,
+  "辨析",
+  "设计",
+  "若要拿点名购买作证，先限定能证明谁的什么行为。个别顾客点名不能证明全市场都热销。",
+  "第2章 L228、第9章 L818"
+ ]
+];
+const order = [[1,26,6,2,3,4,7,8,9,10,11],[13,14,125,126,127,128,130,131,132,133,134,135,136,137],[28,29,30,31,32,33,34,35,99,100,79,80,76,77,78],[25,21,22,19,27,37,38,36,39,40,41,42],[43,44,45,46,20,47,48,49,50,118,119,120,121],[51,52,53,54,59,60,55,56,57,58,5,82,143],[88,89,90,91,92,81,83,84,85,86,87],[61,62,63,64,65,66,67,68,24,129,69,70,71,72,73,74,75],[93,94,95,96,97,98,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116],[15,16,17,18,23,138,117,122,123,124],[139,140,141,12,142]];
+const notes = {"7":[376,"顾客价值 = 产品价值 + 品牌价值","产品价值　内在价值 ＋ 外在价值","品牌价值　保障价值 ＋ 彰显价值"],"14":[402,415,432,434,439,"产品战场　把产品做出来，包括生产与包装","渠道战场　在哪里卖、顾客能否看见","媒介战场　通过广告、公关等影响认知"],"16":[514,516,540,"企业战略 = 各品牌战略之和","品牌战略 = 定位 × 配称","乘法提醒经营者，定位和配称都不可轻视。"],"19":[516,548,552,"定位 = 品类 + 特性","“最安全的轿车”中，轿车是中心词，最安全是定语。"],"27":[625,627,629,875,"你是什么？　品类","有何不同？　特性","何以见得？　信任状"],"37":[721,"内圈　顾客用来选择的品类","中圈　本品牌与竞争品牌","外圈　每个名字所对应的定位或特性"],"39":[742,744,746,"直接感知　功能、性能、便捷性","间接联想　制造方法、所用标准、新一代"],"40":[761,771,"身世类　开创者、正宗、经典、有故事","现状类　领先、热销、专家、受青睐、价位"],"45":[798,809,811,818,835,"品牌可信承诺　说清承诺，还要有让顾客相信会兑现的专用投资","顾客自行验证　例如产品、包装、门店、能见度、购买与口碑","可信第三方证明　例如机构认证、专业评价、专家型顾客认可"],"50":[927,"非界面级 × 通用　通常可以外包","非界面级 × 专用　若外包须保留足够控制力","界面级 × 通用　检查能否转成专用做法","界面级 × 专用　通常不宜外包"],"53":[968,976,978,980,982,984,1042,"① 企业战略　② 品牌定位　③ 产品　④ 供应体系　⑤ 顾客","⑥ 触达　⑦ 转化　⑧ 锁定　⑨ 扩增","后四项展开品牌与顾客的交易。供应体系另在企业层细看。"],"54":[1042,"顾客、竞争者、员工、供应商","合作方、投资者、社会责任相关方"],"69":[1226,1285,1308,"二语　销售用语、顾客用语","三性　可信性、竞争性、传染性","前四项为创意提供前提。极短的广告不宜苛求传染性。"],"76":[1360,1362,1364,"买什么？　产品品类","去哪买？　渠道品类","如何选择？　导购品类"],"79":[1397,1399,1401,1403,1418,"先看能否建立强势品牌，从品类自身的心智预售能力查起。","即使会提前想到这一类，仍要看单价、频率、质量判断难度和社交需要怎样组合。","新品类还不出名，不能据此判为弱势。"],"93":[1629,1821,1867,1951,"原点期 → 扩张期 → 进攻期 → 防御期 → 撤退期","扩张与进攻可能交叠。特殊情形可以省去明确的进攻期，撤退取决于衰退能否逆转。"],"95":[1668,1676,"价值假设　谁需要、为何不同、多少顾客、愿付多少","增长假设　怎样获得新增、获客成本和顾客终生价值如何","增长方式　黏着式让老客多买，付费式花钱获新客，病毒式让老客带来新客"],"98":[1717,1719,1721,1725,"原点顾客　最看重差异，能容忍早期不足并有助形成正面口碑","原点区域　考虑顾客密度、竞争和当地能否助长信任","原点渠道　能接触精准顾客，初次亮相也要符合定位"],"103":[1768,1784,1790,1802,"三项任务　优先无争地带、有序扩张并升级信任状、传播热销信息","三类瓶颈　供应、管理、资金"],"105":[1833,1851,1855,1861,"找领导者优势里的固有弱点，集中资源形成局部优势，取得局部胜利后及时传播。","主导有价值的定位，不强求把原领导者完全取代。"],"109":[1980,"加强专用配称并持续创新。错过首发时及时跟进。","可用新品牌自我攻击。还要维护品类，或推动主导特性成为品类。"],"112":[1888,1898,1902,"心智份额主导 ＋ 市场份额主导，两面须同时看。","市场份额的绝对值和相对倍数只是参考。若两面严重背离，要警惕竞争格局不稳。"],"122":[2109,2092,2100,"① 主导一个品类　② 主导一个抽象品类","③ 主导一个价值网　④ 有限多元化，主业加投资","第四种有超大型企业和投资专业性的前提。"],"130":[2204,2327,"一限　容量有限","二求　追求安全、追求地位","三法则　效率法则、合作法则、学习法则"],"139":[2337,2339,2344,2348,2363,2365,"核心范围　品牌与企业两层的目标、配称设计","明显越界　国家或城市整体定位。特定旅游品牌另论。","边界带　两份清单之间尚待实践判断的地带。专业事项须与其他学科协作。"]};
+const children = {"7":[8,9,10,11],"16":[17,18],"17":[18],"18":[19,20],"19":[28,36],"20":[47,48,49],"27":[28,36,43],"28":[99,76,79],"33":[34],"36":[39,40],"37":[28,1,36],"40":[41,42],"43":[45],"51":[53,54],"53":[17,19,60,55,56,57,58],"54":[59,52],"69":[70,71,72,73,74],"76":[77,81,88],"85":[86],"88":[89,90,91],"93":[94,103,105,109,115],"99":[100],"119":[120],"122":[28,29,123,124],"125":[126,127],"130":[131,132,133,134,135,136]};
+const pairs = {"7":"四项价值","16":"两个层次","17":"品牌层面","18":"两大部分","19":"定位的构成","20":"三种分类","27":"三个答案","28":"品项和分类","33":"分化情形","36":"两类特性","37":"地图三层","40":"细看特性","43":"三类信任状","51":"两个层次","53":"九项中有独立词条的内容","54":"交易安排","69":"二语三性","76":"三类购买决定","85":"渠道分化","88":"三种导购特性","93":"五个阶段","99":"代表品项","119":"聚焦做法","122":"四种方式","125":"两条线索","130":"六条规律"};
+const seq = [1,4,9,3,7,5,10,11,2,8,6];
+const loc = {"1":"第1章〈品牌：企业的核心经营成果〉L175–183。","2":"第1章〈品牌：企业的核心经营成果〉L197–209。","3":"第2章〈品牌与心智预售〉L224–244。","4":"第2章〈品牌与心智预售〉L228–234。","5":"第2章〈本章小结〉（上级小节〈价值千万美元的教训〉）L285–289，引文 L289。","6":"第2章〈价值千万美元的教训〉L276。","7":"第3章〈顾客价值配方的构成〉L301–304、334、376（成本前提见 L299、443）。","8":"第3章〈顾客价值配方的构成〉L317。","9":"第3章〈顾客价值配方的构成〉L319–327。","10":"第3章〈顾客价值配方的构成〉L334–340。","11":"第3章〈顾客价值配方的构成〉L342–350。","12":"第4章 L396；第24章〈对定位理论的误解〉L2374–2378、L2406。","13":"第4章〈心智战场〉L392–404。","14":"第4章〈心智战场与物理战场〉L392–452。","15":"第5章〈竞争的基本单位是品牌〉L474–489。","16":"第5章〈战略二分法〉L492–516。","17":"第5章〈战略二分法〉L514。","18":"第5章〈战略二分法〉L516–540。","19":"第5章〈战略二分法〉L516。","20":"第5章 L518；第10章〈配称的三种分类〉L873–884。","21":"第5章〈战略二分法〉L502–508。","22":"第6章〈品牌是品类及其特性的代表〉及〈本章小结〉L546–606。","23":"第6章〈品牌延伸误区〉L557–568；第23章〈透析品牌延伸〉L2292–2300。","24":"第6章〈品牌形象论误区〉L572–590。","25":"第6章〈生活方式品牌误区〉L593–601。","26":"第6章〈本章小结〉L604–608。","27":"第7章〈品牌三问概述〉L621–633。","28":"第7章〈品类、抽象品类、伪品类〉L642–656。","29":"第7章〈品类、抽象品类、伪品类〉L646–650。","30":"第7章〈品类、抽象品类、伪品类〉L652–654；第17章 L1581。","31":"第7章〈品类的进化、分化与衰亡〉L675–677。","32":"第7章〈品类的进化、分化与衰亡〉L663–669。","33":"第7章〈品类的进化、分化与衰亡〉L671–679（标准不统一 L681）。","34":"第7章〈品类的进化、分化与衰亡〉L681–693。","35":"第7章〈品类的进化、分化与衰亡〉L695–701。","36":"第8章〈特性的定义〉L708–714。","37":"第8章〈顾客心智地图〉L717–729。","38":"第8章〈顾客心智地图〉L729–731。","39":"第8章〈物理特性〉L740–746。","40":"第8章〈市场特性〉L755–779。","41":"第8章〈市场特性〉L779。","42":"第8章〈市场特性〉L781。","43":"第9章〈信任状的定义〉L792–798。","44":"第9章〈信任状的定义〉L796–830。","45":"第9章〈信任状的定义〉L798–846。","46":"第9章〈市场特性与信任状的区别〉L859–861。","47":"第10章〈界面级配称与非界面级配称〉L882–894。","48":"第10章〈通用配称与专用配称〉L897–905。","49":"第10章〈独立配称与共用配称〉L908–925。","50":"第10章〈不同类型配称的操作要点〉L925–927；条件见 L932、940。","51":"第11章〈商业模式的定义〉L955–961。","52":"第11章〈商业模式的定义〉L959–961。","53":"第11章〈品牌商业模式〉L964–1006（供应体系定义 L982）。","54":"第11章〈企业商业模式〉L1009–1044（定义 L1011 与 f18 同源，不重复计证据。提示见 L1031–1037）。","55":"第11章〈品牌商业模式〉L984–988。","56":"第11章〈品牌商业模式〉L990–996。","57":"第11章〈品牌商业模式〉L998–1002。","58":"第11章〈品牌商业模式〉L1004–1006。","59":"第11章〈企业商业模式〉L1019–1021。","60":"第11章〈品牌商业模式〉L984。","61":"第12章〈有根〉L1058–1067（例外 L1115）。","62":"第12章〈好感〉L1076–1078。","63":"第12章〈直白〉L1085–1091。","64":"第12章〈简短〉L1096–1106。","65":"第13章〈品牌反应〉L1138–1152。","66":"第13章〈定位反应〉L1155–1169。","67":"第13章〈易于传播〉L1172–1186。","68":"第13章〈避免混淆〉L1191–1197。","69":"第14章〈概述〉L1213–1226。","70":"第14章〈销售用语〉L1235–1241。","71":"第14章〈顾客用语〉L1244–1252。","72":"第14章〈可信性〉L1255–1269。","73":"第14章〈竞争性〉L1272–1280。","74":"第14章〈传染性〉L1283–1293（80 分限定 L1308）。","75":"第14章〈传染性〉L1289–1293。","76":"第15章〈品类三界概述〉L1358–1364。","77":"第15章〈产品品类与渠道品类的辨析〉L1367–1377。","78":"第15章〈服务型产品品类〉L1380–1386。","79":"第15章〈强势品类与弱势品类〉L1393–1426。","80":"第15章〈品类生命周期与市场效率〉L1416–1420。","81":"第16章〈一阶渠道与高阶渠道〉L1452–1458。","82":"第16章〈渠道品类三大特性〉L1463–1465；后记 L2417–2419。","83":"第16章〈渠道品类三大特性〉L1467–1471。","84":"第16章〈渠道品类三大特性〉L1475。","85":"第16章〈渠道品类三大特性〉L1479–1487。","86":"第16章〈渠道品类三大特性〉L1483。","87":"第16章〈产品品牌与渠道品牌的博弈〉L1503–1521。","88":"第17章〈导购品类概述〉L1542–1552。","89":"第17章〈导购品类三大特性〉L1557–1567。","90":"第17章〈导购品类三大特性〉L1571–1581。","91":"第17章〈导购品类三大特性〉L1585–1595。","92":"第17章〈导购品牌与渠道品牌的博弈〉L1598–1610。","93":"第18章〈品牌战略五阶段概述〉L1627–1637。","94":"第18章〈品牌战略原点期的特征〉L1642–1657。","95":"第18章〈两大关键假设的验证〉L1664–1676。","96":"第18章〈两大关键假设的验证〉L1670。","97":"第18章〈两大关键假设的验证〉L1680–1686。","98":"第18章〈品牌战略原点期与定位理论〉L1717–1725（高势能偏好 L1719）。","99":"第18章〈品牌战略原点期与定位理论〉L1733。","100":"第18章〈品牌战略原点期与定位理论〉L1737–1739。","101":"第18章〈品牌战略原点期与定位理论〉L1701–1715。","102":"第18章〈品牌战略原点期与定位理论〉L1707–1711。","103":"第19章〈扩张期〉L1758–1814。","104":"第19章〈扩张期〉L1768–1782。","105":"第19章〈进攻期〉L1817–1823。","106":"第19章〈进攻期〉L1833–1849。","107":"第19章〈进攻期〉L1851–1855。","108":"第19章〈进攻期〉L1859–1861。","109":"第20章〈防御期〉L1882–1886。","110":"第20章〈防御期〉L1890。","111":"第20章〈防御期〉L1894–1900。","112":"第20章〈防御期〉L1888–1902。","113":"第20章〈防御期〉L1916–1922。","114":"第20章〈防御期〉L1924–1938。","115":"第20章〈撤退期〉L1943–1975（不可阻挡 L1957；柯达建议 L1963）。","116":"第20章〈撤退期〉L1963。","117":"第21章〈聚焦的含义〉L1988–1996。","118":"第21章〈品牌战略的聚焦〉L2003–2005。","119":"第21章〈品牌战略的聚焦〉L2009–2017。","120":"第21章〈品牌战略的聚焦〉L2035–2043。","121":"第21章〈品牌战略的聚焦〉L2021–2031。","122":"第21章〈企业战略的聚焦〉及〈本章小结〉L2048–2111（语境 L2092、L2100，四种方式汇总 L2109）。","123":"第21章〈企业战略的聚焦〉L2072–2088。","124":"第21章〈企业战略的聚焦〉L2090–2102。","125":"第22章〈什么是外部思维〉L2118–2124。","126":"第22章〈关联认知与场景〉L2137–2143。","127":"第22章〈关联认知与场景〉L2145–2147。","128":"第22章〈外部思维的练习〉L2161–2163。","129":"第22章〈外部思维与品牌传播〉L2152–2158；例外 L1314、L2154。","130":"第23章〈六大心智规律〉L2198–2209。","131":"第23章〈六大心智规律〉L2217–2225。","132":"第23章〈六大心智规律〉L2229–2239（损失厌恶 L2235；p215 待核查）。","133":"第23章〈六大心智规律〉L2241–2249。","134":"第23章〈六大心智规律〉L2251–2261。","135":"第23章〈六大心智规律〉L2263–2275。","136":"第23章〈六大心智规律〉L2277–2289。","137":"第23章〈文化因子的崛起〉L2316–2320。","138":"第23章〈透析品牌延伸〉L2292–2300；第15章 L1409–1413；第16章 L1519–1521。","139":"第24章〈能力边界〉L2333–2344。","140":"第24章〈负面清单〉L2359–2369。","141":"第24章〈对定位理论的误解〉L2382–2384。","142":"第24章〈多元思维模型〉L2387–2391。","143":"后记〈升级定位的经济解释〉L2409–2429（引述 L2417、多质 L2423）。"};
+const label = {"1":"品牌","2":"产品主义","3":"心智预售","4":"指名购买","5":"品牌租值","6":"消费品","7":"顾客价值配方","8":"内在价值","9":"外在价值","10":"保障价值","11":"彰显价值","12":"认知大于事实","13":"心智战场","14":"三大物理战场","15":"品牌是竞争单位","16":"战略二分法","17":"企业战略","18":"品牌战略","19":"定位","20":"配称","21":"两种定位之辨","22":"品牌代表什么","23":"品牌延伸","24":"品牌形象论","25":"生活方式品牌","26":"注册商标与品牌","27":"品牌三问","28":"品类","29":"抽象品类","30":"伪品类","31":"认知隔离","32":"品类进化","33":"品类分化","34":"不完全分化","35":"品类衰亡与品牌","36":"特性","37":"顾客心智地图","38":"广告考察法","39":"物理特性","40":"市场特性","41":"受青睐","42":"价位与价格定位","43":"信任状","44":"认知事实","45":"三类信任状","46":"特性与信任状","47":"界面级配称之辨","48":"通用与专用配称","49":"独立与共用配称","50":"配称外包原则","51":"商业模式","52":"交易结构","53":"品牌商业模式","54":"企业商业模式","55":"触达","56":"转化","57":"锁定","58":"扩增","59":"客户与用户","60":"潜在与已有顾客","61":"品类名要有根","62":"品类名有好感","63":"品类名要直白","64":"品类名要简短","65":"起名·品牌反应","66":"起名·定位反应","67":"起名·易于传播","68":"起名·避免混淆","69":"二语三性法则","70":"销售用语","71":"顾客用语","72":"可信性","73":"竞争性","74":"传染性","75":"社交货币","76":"品类三界","77":"产品与渠道品类","78":"服务型产品品类","79":"强弱品类","80":"初期弱小≠弱势","81":"一阶与高阶渠道","82":"交易费用","83":"渠道·便宜","84":"渠道·便利","85":"渠道·特色","86":"垂直渠道","87":"产品与渠道博弈","88":"导购与普通媒体","89":"导购·权威性","90":"导购·全面性","91":"导购·专业性","92":"导购转渠道陷阱","93":"品牌战略五阶段","94":"原点期","95":"价值与增长假设","96":"最小化可行产品","97":"认知与商业成果","98":"原点市场","99":"品项","100":"代表品项","101":"初认知挑战","102":"新品类首要特性","103":"扩张期","104":"无争地带","105":"进攻期","106":"固有弱点","107":"局部优势","108":"进攻期合理目标","109":"防御期","110":"心智份额","111":"市场份额","112":"主导定位","113":"自我攻击","114":"特性品类化","115":"撤退期","116":"右上角迁移","117":"聚焦","118":"认知聚焦","119":"运营聚焦","120":"焦点加法","121":"规模与范围经济","122":"多品牌聚焦","123":"价值网","124":"有限多元化","125":"外部思维","126":"关联认知","127":"场景","128":"知识的诅咒","129":"广告的沟通对象","130":"六大心智规律","131":"容量有限","132":"追求安全","133":"追求地位","134":"效率法则","135":"合作法则","136":"学习法则","137":"文化因子","138":"品牌延伸长短期","139":"定位理论的边界","140":"地域与人生定位","141":"互联网与定位","142":"多元思维模型","143":"交易与信息费用"};
+const quotes = {"183": "（公开版不收录原书段落，请按章节查阅原书。）", "197": "（公开版不收录原书段落，请按章节查阅原书。）", "205": "（公开版不收录原书段落，请按章节查阅原书。）", "226": "（公开版不收录原书段落，请按章节查阅原书。）", "228": "（公开版不收录原书段落，请按章节查阅原书。）", "230": "（公开版不收录原书段落，请按章节查阅原书。）", "236": "（公开版不收录原书段落，请按章节查阅原书。）", "238": "（公开版不收录原书段落，请按章节查阅原书。）", "276": "（公开版不收录原书段落，请按章节查阅原书。）", "278": "（公开版不收录原书段落，请按章节查阅原书。）", "287": "（公开版不收录原书段落，请按章节查阅原书。）", "289": "（公开版不收录原书段落，请按章节查阅原书。）", "299": "（公开版不收录原书段落，请按章节查阅原书。）", "301": "（公开版不收录原书段落，请按章节查阅原书。）", "304": "（公开版不收录原书段落，请按章节查阅原书。）", "315": "（公开版不收录原书段落，请按章节查阅原书。）", "317": "（公开版不收录原书段落，请按章节查阅原书。）", "319": "（公开版不收录原书段落，请按章节查阅原书。）", "323": "（公开版不收录原书段落，请按章节查阅原书。）", "325": "（公开版不收录原书段落，请按章节查阅原书。）", "327": "（公开版不收录原书段落，请按章节查阅原书。）", "334": "（公开版不收录原书段落，请按章节查阅原书。）", "336": "（公开版不收录原书段落，请按章节查阅原书。）", "340": "（公开版不收录原书段落，请按章节查阅原书。）", "342": "（公开版不收录原书段落，请按章节查阅原书。）", "346": "（公开版不收录原书段落，请按章节查阅原书。）", "348": "（公开版不收录原书段落，请按章节查阅原书。）", "359": "（公开版不收录原书段落，请按章节查阅原书。）", "367": "（公开版不收录原书段落，请按章节查阅原书。）", "376": "（公开版不收录原书段落，请按章节查阅原书。）", "378": "（公开版不收录原书段落，请按章节查阅原书。）", "380": "（公开版不收录原书段落，请按章节查阅原书。）", "396": "（公开版不收录原书段落，请按章节查阅原书。）", "402": "（公开版不收录原书段落，请按章节查阅原书。）", "415": "（公开版不收录原书段落，请按章节查阅原书。）", "439": "（公开版不收录原书段落，请按章节查阅原书。）", "452": "（公开版不收录原书段落，请按章节查阅原书。）", "460": "（公开版不收录原书段落，请按章节查阅原书。）", "483": "（公开版不收录原书段落，请按章节查阅原书。）", "485": "（公开版不收录原书段落，请按章节查阅原书。）", "489": "（公开版不收录原书段落，请按章节查阅原书。）", "502": "（公开版不收录原书段落，请按章节查阅原书。）", "504": "（公开版不收录原书段落，请按章节查阅原书。）", "506": "（公开版不收录原书段落，请按章节查阅原书。）", "508": "（公开版不收录原书段落，请按章节查阅原书。）", "514": "（公开版不收录原书段落，请按章节查阅原书。）", "516": "（公开版不收录原书段落，请按章节查阅原书。）", "518": "（公开版不收录原书段落，请按章节查阅原书。）", "525": "（公开版不收录原书段落，请按章节查阅原书。）", "527": "（公开版不收录原书段落，请按章节查阅原书。）", "529": "（公开版不收录原书段落，请按章节查阅原书。）", "533": "（公开版不收录原书段落，请按章节查阅原书。）", "540": "（公开版不收录原书段落，请按章节查阅原书。）", "548": "（公开版不收录原书段落，请按章节查阅原书。）", "550": "（公开版不收录原书段落，请按章节查阅原书。）", "552": "（公开版不收录原书段落，请按章节查阅原书。）", "554": "（公开版不收录原书段落，请按章节查阅原书。）", "563": "（公开版不收录原书段落，请按章节查阅原书。）", "565": "（公开版不收录原书段落，请按章节查阅原书。）", "567": "（公开版不收录原书段落，请按章节查阅原书。）", "574": "（公开版不收录原书段落，请按章节查阅原书。）", "578": "（公开版不收录原书段落，请按章节查阅原书。）", "595": "（公开版不收录原书段落，请按章节查阅原书。）", "599": "（公开版不收录原书段落，请按章节查阅原书。）", "601": "（公开版不收录原书段落，请按章节查阅原书。）", "606": "（公开版不收录原书段落，请按章节查阅原书。）", "608": "（公开版不收录原书段落，请按章节查阅原书。）", "623": "（公开版不收录原书段落，请按章节查阅原书。）", "625": "（公开版不收录原书段落，请按章节查阅原书。）", "627": "（公开版不收录原书段落，请按章节查阅原书。）", "629": "（公开版不收录原书段落，请按章节查阅原书。）", "631": "（公开版不收录原书段落，请按章节查阅原书。）", "633": "（公开版不收录原书段落，请按章节查阅原书。）", "642": "（公开版不收录原书段落，请按章节查阅原书。）", "646": "（公开版不收录原书段落，请按章节查阅原书。）", "648": "（公开版不收录原书段落，请按章节查阅原书。）", "650": "（公开版不收录原书段落，请按章节查阅原书。）", "652": "（公开版不收录原书段落，请按章节查阅原书。）", "665": "（公开版不收录原书段落，请按章节查阅原书。）", "671": "（公开版不收录原书段落，请按章节查阅原书。）", "675": "（公开版不收录原书段落，请按章节查阅原书。）", "677": "（公开版不收录原书段落，请按章节查阅原书。）", "681": "（公开版不收录原书段落，请按章节查阅原书。）", "689": "（公开版不收录原书段落，请按章节查阅原书。）", "691": "（公开版不收录原书段落，请按章节查阅原书。）", "693": "（公开版不收录原书段落，请按章节查阅原书。）", "697": "（公开版不收录原书段落，请按章节查阅原书。）", "710": "（公开版不收录原书段落，请按章节查阅原书。）", "714": "（公开版不收录原书段落，请按章节查阅原书。）", "719": "（公开版不收录原书段落，请按章节查阅原书。）", "721": "（公开版不收录原书段落，请按章节查阅原书。）", "729": "（公开版不收录原书段落，请按章节查阅原书。）", "731": "（公开版不收录原书段落，请按章节查阅原书。）", "742": "（公开版不收录原书段落，请按章节查阅原书。）", "744": "（公开版不收录原书段落，请按章节查阅原书。）", "746": "（公开版不收录原书段落，请按章节查阅原书。）", "757": "（公开版不收录原书段落，请按章节查阅原书。）", "771": "（公开版不收录原书段落，请按章节查阅原书。）", "773": "（公开版不收录原书段落，请按章节查阅原书。）", "779": "（公开版不收录原书段落，请按章节查阅原书。）", "781": "（公开版不收录原书段落，请按章节查阅原书。）", "786": "（公开版不收录原书段落，请按章节查阅原书。）", "794": "（公开版不收录原书段落，请按章节查阅原书。）", "796": "（公开版不收录原书段落，请按章节查阅原书。）", "798": "（公开版不收录原书段落，请按章节查阅原书。）", "803": "（公开版不收录原书段落，请按章节查阅原书。）", "809": "（公开版不收录原书段落，请按章节查阅原书。）", "811": "（公开版不收录原书段落，请按章节查阅原书。）", "813": "（公开版不收录原书段落，请按章节查阅原书。）", "818": "（公开版不收录原书段落，请按章节查阅原书。）", "822": "（公开版不收录原书段落，请按章节查阅原书。）", "828": "（公开版不收录原书段落，请按章节查阅原书。）", "830": "（公开版不收录原书段落，请按章节查阅原书。）", "835": "（公开版不收录原书段落，请按章节查阅原书。）", "839": "（公开版不收录原书段落，请按章节查阅原书。）", "848": "（公开版不收录原书段落，请按章节查阅原书。）", "861": "（公开版不收录原书段落，请按章节查阅原书。）", "866": "（公开版不收录原书段落，请按章节查阅原书。）", "875": "（公开版不收录原书段落，请按章节查阅原书。）", "877": "（公开版不收录原书段落，请按章节查阅原书。）", "884": "（公开版不收录原书段落，请按章节查阅原书。）", "886": "（公开版不收录原书段落，请按章节查阅原书。）", "888": "（公开版不收录原书段落，请按章节查阅原书。）", "894": "（公开版不收录原书段落，请按章节查阅原书。）", "899": "（公开版不收录原书段落，请按章节查阅原书。）", "901": "（公开版不收录原书段落，请按章节查阅原书。）", "910": "（公开版不收录原书段落，请按章节查阅原书。）", "917": "（公开版不收录原书段落，请按章节查阅原书。）", "925": "（公开版不收录原书段落，请按章节查阅原书。）", "927": "（公开版不收录原书段落，请按章节查阅原书。）", "932": "（公开版不收录原书段落，请按章节查阅原书。）", "940": "（公开版不收录原书段落，请按章节查阅原书。）", "957": "（公开版不收录原书段落，请按章节查阅原书。）", "959": "（公开版不收录原书段落，请按章节查阅原书。）", "961": "（公开版不收录原书段落，请按章节查阅原书。）", "966": "（公开版不收录原书段落，请按章节查阅原书。）", "968": "（公开版不收录原书段落，请按章节查阅原书。）", "976": "（公开版不收录原书段落，请按章节查阅原书。）", "978": "（公开版不收录原书段落，请按章节查阅原书。）", "980": "（公开版不收录原书段落，请按章节查阅原书。）", "982": "（公开版不收录原书段落，请按章节查阅原书。）", "984": "（公开版不收录原书段落，请按章节查阅原书。）", "986": "（公开版不收录原书段落，请按章节查阅原书。）", "988": "（公开版不收录原书段落，请按章节查阅原书。）", "990": "（公开版不收录原书段落，请按章节查阅原书。）", "992": "（公开版不收录原书段落，请按章节查阅原书。）", "994": "（公开版不收录原书段落，请按章节查阅原书。）", "996": "（公开版不收录原书段落，请按章节查阅原书。）", "998": "（公开版不收录原书段落，请按章节查阅原书。）", "1000": "（公开版不收录原书段落，请按章节查阅原书。）", "1002": "（公开版不收录原书段落，请按章节查阅原书。）", "1004": "（公开版不收录原书段落，请按章节查阅原书。）", "1006": "（公开版不收录原书段落，请按章节查阅原书。）", "1011": "（公开版不收录原书段落，请按章节查阅原书。）", "1019": "（公开版不收录原书段落，请按章节查阅原书。）", "1021": "（公开版不收录原书段落，请按章节查阅原书。）", "1025": "（公开版不收录原书段落，请按章节查阅原书。）", "1031": "（公开版不收录原书段落，请按章节查阅原书。）", "1033": "（公开版不收录原书段落，请按章节查阅原书。）", "1035": "（公开版不收录原书段落，请按章节查阅原书。）", "1047": "（公开版不收录原书段落，请按章节查阅原书。）", "1063": "（公开版不收录原书段落，请按章节查阅原书。）", "1065": "（公开版不收录原书段落，请按章节查阅原书。）", "1073": "（公开版不收录原书段落，请按章节查阅原书。）", "1078": "（公开版不收录原书段落，请按章节查阅原书。）", "1087": "（公开版不收录原书段落，请按章节查阅原书。）", "1093": "（公开版不收录原书段落，请按章节查阅原书。）", "1098": "（公开版不收录原书段落，请按章节查阅原书。）", "1102": "（公开版不收录原书段落，请按章节查阅原书。）", "1104": "（公开版不收录原书段落，请按章节查阅原书。）", "1106": "（公开版不收录原书段落，请按章节查阅原书。）", "1113": "（公开版不收录原书段落，请按章节查阅原书。）", "1115": "（公开版不收录原书段落，请按章节查阅原书。）", "1125": "（公开版不收录原书段落，请按章节查阅原书。）", "1140": "（公开版不收录原书段落，请按章节查阅原书。）", "1157": "（公开版不收录原书段落，请按章节查阅原书。）", "1163": "（公开版不收录原书段落，请按章节查阅原书。）", "1169": "（公开版不收录原书段落，请按章节查阅原书。）", "1176": "（公开版不收录原书段落，请按章节查阅原书。）", "1180": "（公开版不收录原书段落，请按章节查阅原书。）", "1182": "（公开版不收录原书段落，请按章节查阅原书。）", "1186": "（公开版不收录原书段落，请按章节查阅原书。）", "1193": "（公开版不收录原书段落，请按章节查阅原书。）", "1195": "（公开版不收录原书段落，请按章节查阅原书。）", "1197": "（公开版不收录原书段落，请按章节查阅原书。）", "1226": "（公开版不收录原书段落，请按章节查阅原书。）", "1237": "（公开版不收录原书段落，请按章节查阅原书。）", "1246": "（公开版不收录原书段落，请按章节查阅原书。）", "1248": "（公开版不收录原书段落，请按章节查阅原书。）", "1250": "（公开版不收录原书段落，请按章节查阅原书。）", "1257": "（公开版不收录原书段落，请按章节查阅原书。）", "1259": "（公开版不收录原书段落，请按章节查阅原书。）", "1261": "（公开版不收录原书段落，请按章节查阅原书。）", "1263": "（公开版不收录原书段落，请按章节查阅原书。）", "1265": "（公开版不收录原书段落，请按章节查阅原书。）", "1267": "（公开版不收录原书段落，请按章节查阅原书。）", "1269": "（公开版不收录原书段落，请按章节查阅原书。）", "1274": "（公开版不收录原书段落，请按章节查阅原书。）", "1285": "（公开版不收录原书段落，请按章节查阅原书。）", "1287": "（公开版不收录原书段落，请按章节查阅原书。）", "1289": "（公开版不收录原书段落，请按章节查阅原书。）", "1291": "（公开版不收录原书段落，请按章节查阅原书。）", "1293": "（公开版不收录原书段落，请按章节查阅原书。）", "1300": "（公开版不收录原书段落，请按章节查阅原书。）", "1302": "（公开版不收录原书段落，请按章节查阅原书。）", "1308": "（公开版不收录原书段落，请按章节查阅原书。）", "1310": "（公开版不收录原书段落，请按章节查阅原书。）", "1312": "（公开版不收录原书段落，请按章节查阅原书。）", "1314": "（公开版不收录原书段落，请按章节查阅原书。）", "1334": "（公开版不收录原书段落，请按章节查阅原书。）", "1338": "（公开版不收录原书段落，请按章节查阅原书。）", "1344": "（公开版不收录原书段落，请按章节查阅原书。）", "1352": "（公开版不收录原书段落，请按章节查阅原书。）", "1356": "（公开版不收录原书段落，请按章节查阅原书。）", "1358": "（公开版不收录原书段落，请按章节查阅原书。）", "1360": "（公开版不收录原书段落，请按章节查阅原书。）", "1362": "（公开版不收录原书段落，请按章节查阅原书。）", "1364": "（公开版不收录原书段落，请按章节查阅原书。）", "1371": "（公开版不收录原书段落，请按章节查阅原书。）", "1373": "（公开版不收录原书段落，请按章节查阅原书。）", "1375": "（公开版不收录原书段落，请按章节查阅原书。）", "1382": "（公开版不收录原书段落，请按章节查阅原书。）", "1384": "（公开版不收录原书段落，请按章节查阅原书。）", "1395": "（公开版不收录原书段落，请按章节查阅原书。）", "1397": "（公开版不收录原书段落，请按章节查阅原书。）", "1399": "（公开版不收录原书段落，请按章节查阅原书。）", "1401": "（公开版不收录原书段落，请按章节查阅原书。）", "1403": "（公开版不收录原书段落，请按章节查阅原书。）", "1409": "（公开版不收录原书段落，请按章节查阅原书。）", "1411": "（公开版不收录原书段落，请按章节查阅原书。）", "1413": "（公开版不收录原书段落，请按章节查阅原书。）", "1418": "（公开版不收录原书段落，请按章节查阅原书。）", "1420": "（公开版不收录原书段落，请按章节查阅原书。）", "1426": "（公开版不收录原书段落，请按章节查阅原书。）", "1435": "（公开版不收录原书段落，请按章节查阅原书。）", "1449": "（公开版不收录原书段落，请按章节查阅原书。）", "1454": "（公开版不收录原书段落，请按章节查阅原书。）", "1456": "（公开版不收录原书段落，请按章节查阅原书。）", "1458": "（公开版不收录原书段落，请按章节查阅原书。）", "1465": "（公开版不收录原书段落，请按章节查阅原书。）", "1469": "（公开版不收录原书段落，请按章节查阅原书。）", "1471": "（公开版不收录原书段落，请按章节查阅原书。）", "1475": "（公开版不收录原书段落，请按章节查阅原书。）", "1481": "（公开版不收录原书段落，请按章节查阅原书。）", "1483": "（公开版不收录原书段落，请按章节查阅原书。）", "1487": "（公开版不收录原书段落，请按章节查阅原书。）", "1494": "（公开版不收录原书段落，请按章节查阅原书。）", "1498": "（公开版不收录原书段落，请按章节查阅原书。）", "1505": "（公开版不收录原书段落，请按章节查阅原书。）", "1507": "（公开版不收录原书段落，请按章节查阅原书。）", "1509": "（公开版不收录原书段落，请按章节查阅原书。）", "1515": "（公开版不收录原书段落，请按章节查阅原书。）", "1517": "（公开版不收录原书段落，请按章节查阅原书。）", "1519": "（公开版不收录原书段落，请按章节查阅原书。）", "1521": "（公开版不收录原书段落，请按章节查阅原书。）", "1530": "（公开版不收录原书段落，请按章节查阅原书。）", "1550": "（公开版不收录原书段落，请按章节查阅原书。）", "1552": "（公开版不收录原书段落，请按章节查阅原书。）", "1557": "（公开版不收录原书段落，请按章节查阅原书。）", "1561": "（公开版不收录原书段落，请按章节查阅原书。）", "1563": "（公开版不收录原书段落，请按章节查阅原书。）", "1567": "（公开版不收录原书段落，请按章节查阅原书。）", "1569": "（公开版不收录原书段落，请按章节查阅原书。）", "1573": "（公开版不收录原书段落，请按章节查阅原书。）", "1581": "（公开版不收录原书段落，请按章节查阅原书。）", "1587": "（公开版不收录原书段落，请按章节查阅原书。）", "1589": "（公开版不收录原书段落，请按章节查阅原书。）", "1591": "（公开版不收录原书段落，请按章节查阅原书。）", "1593": "（公开版不收录原书段落，请按章节查阅原书。）", "1595": "（公开版不收录原书段落，请按章节查阅原书。）", "1600": "（公开版不收录原书段落，请按章节查阅原书。）", "1604": "（公开版不收录原书段落，请按章节查阅原书。）", "1608": "（公开版不收录原书段落，请按章节查阅原书。）", "1610": "（公开版不收录原书段落，请按章节查阅原书。）", "1617": "（公开版不收录原书段落，请按章节查阅原书。）", "1629": "（公开版不收录原书段落，请按章节查阅原书。）", "1637": "（公开版不收录原书段落，请按章节查阅原书。）", "1644": "（公开版不收录原书段落，请按章节查阅原书。）", "1657": "（公开版不收录原书段落，请按章节查阅原书。）", "1666": "（公开版不收录原书段落，请按章节查阅原书。）", "1668": "（公开版不收录原书段落，请按章节查阅原书。）", "1670": "（公开版不收录原书段落，请按章节查阅原书。）", "1672": "（公开版不收录原书段落，请按章节查阅原书。）", "1674": "（公开版不收录原书段落，请按章节查阅原书。）", "1676": "（公开版不收录原书段落，请按章节查阅原书。）", "1682": "（公开版不收录原书段落，请按章节查阅原书。）", "1684": "（公开版不收录原书段落，请按章节查阅原书。）", "1686": "（公开版不收录原书段落，请按章节查阅原书。）", "1690": "（公开版不收录原书段落，请按章节查阅原书。）", "1699": "（公开版不收录原书段落，请按章节查阅原书。）", "1703": "（公开版不收录原书段落，请按章节查阅原书。）", "1705": "（公开版不收录原书段落，请按章节查阅原书。）", "1707": "（公开版不收录原书段落，请按章节查阅原书。）", "1711": "（公开版不收录原书段落，请按章节查阅原书。）", "1715": "（公开版不收录原书段落，请按章节查阅原书。）", "1717": "（公开版不收录原书段落，请按章节查阅原书。）", "1719": "（公开版不收录原书段落，请按章节查阅原书。）", "1721": "（公开版不收录原书段落，请按章节查阅原书。）", "1725": "（公开版不收录原书段落，请按章节查阅原书。）", "1727": "（公开版不收录原书段落，请按章节查阅原书。）", "1731": "（公开版不收录原书段落，请按章节查阅原书。）", "1733": "（公开版不收录原书段落，请按章节查阅原书。）", "1735": "（公开版不收录原书段落，请按章节查阅原书。）", "1737": "（公开版不收录原书段落，请按章节查阅原书。）", "1739": "（公开版不收录原书段落，请按章节查阅原书。）", "1743": "（公开版不收录原书段落，请按章节查阅原书。）", "1745": "（公开版不收录原书段落，请按章节查阅原书。）", "1750": "（公开版不收录原书段落，请按章节查阅原书。）", "1762": "（公开版不收录原书段落，请按章节查阅原书。）", "1764": "（公开版不收录原书段落，请按章节查阅原书。）", "1768": "（公开版不收录原书段落，请按章节查阅原书。）", "1770": "（公开版不收录原书段落，请按章节查阅原书。）", "1772": "（公开版不收录原书段落，请按章节查阅原书。）", "1774": "（公开版不收录原书段落，请按章节查阅原书。）", "1782": "（公开版不收录原书段落，请按章节查阅原书。）", "1784": "（公开版不收录原书段落，请按章节查阅原书。）", "1786": "（公开版不收录原书段落，请按章节查阅原书。）", "1788": "（公开版不收录原书段落，请按章节查阅原书。）", "1792": "（公开版不收录原书段落，请按章节查阅原书。）", "1794": "（公开版不收录原书段落，请按章节查阅原书。）", "1798": "（公开版不收录原书段落，请按章节查阅原书。）", "1802": "（公开版不收录原书段落，请按章节查阅原书。）", "1804": "（公开版不收录原书段落，请按章节查阅原书。）", "1808": "（公开版不收录原书段落，请按章节查阅原书。）", "1810": "（公开版不收录原书段落，请按章节查阅原书。）", "1821": "（公开版不收录原书段落，请按章节查阅原书。）", "1823": "（公开版不收录原书段落，请按章节查阅原书。）", "1825": "（公开版不收录原书段落，请按章节查阅原书。）", "1833": "（公开版不收录原书段落，请按章节查阅原书。）", "1835": "（公开版不收录原书段落，请按章节查阅原书。）", "1837": "（公开版不收录原书段落，请按章节查阅原书。）", "1847": "（公开版不收录原书段落，请按章节查阅原书。）", "1849": "（公开版不收录原书段落，请按章节查阅原书。）", "1851": "（公开版不收录原书段落，请按章节查阅原书。）", "1853": "（公开版不收录原书段落，请按章节查阅原书。）", "1855": "（公开版不收录原书段落，请按章节查阅原书。）", "1857": "（公开版不收录原书段落，请按章节查阅原书。）", "1859": "（公开版不收录原书段落，请按章节查阅原书。）", "1861": "（公开版不收录原书段落，请按章节查阅原书。）", "1863": "（公开版不收录原书段落，请按章节查阅原书。）", "1867": "（公开版不收录原书段落，请按章节查阅原书。）", "1872": "（公开版不收录原书段落，请按章节查阅原书。）", "1874": "（公开版不收录原书段落，请按章节查阅原书。）", "1886": "（公开版不收录原书段落，请按章节查阅原书。）", "1888": "（公开版不收录原书段落，请按章节查阅原书。）", "1890": "（公开版不收录原书段落，请按章节查阅原书。）", "1892": "（公开版不收录原书段落，请按章节查阅原书。）", "1894": "（公开版不收录原书段落，请按章节查阅原书。）", "1896": "（公开版不收录原书段落，请按章节查阅原书。）", "1898": "（公开版不收录原书段落，请按章节查阅原书。）", "1900": "（公开版不收录原书段落，请按章节查阅原书。）", "1902": "（公开版不收录原书段落，请按章节查阅原书。）", "1906": "（公开版不收录原书段落，请按章节查阅原书。）", "1908": "（公开版不收录原书段落，请按章节查阅原书。）", "1912": "（公开版不收录原书段落，请按章节查阅原书。）", "1916": "（公开版不收录原书段落，请按章节查阅原书。）", "1922": "（公开版不收录原书段落，请按章节查阅原书。）", "1924": "（公开版不收录原书段落，请按章节查阅原书。）", "1930": "（公开版不收录原书段落，请按章节查阅原书。）", "1934": "（公开版不收录原书段落，请按章节查阅原书。）", "1936": "（公开版不收录原书段落，请按章节查阅原书。）", "1938": "（公开版不收录原书段落，请按章节查阅原书。）", "1947": "（公开版不收录原书段落，请按章节查阅原书。）", "1949": "（公开版不收录原书段落，请按章节查阅原书。）", "1951": "（公开版不收录原书段落，请按章节查阅原书。）", "1955": "（公开版不收录原书段落，请按章节查阅原书。）", "1957": "（公开版不收录原书段落，请按章节查阅原书。）", "1959": "（公开版不收录原书段落，请按章节查阅原书。）", "1961": "（公开版不收录原书段落，请按章节查阅原书。）", "1963": "（公开版不收录原书段落，请按章节查阅原书。）", "1965": "（公开版不收录原书段落，请按章节查阅原书。）", "1971": "（公开版不收录原书段落，请按章节查阅原书。）", "1975": "（公开版不收录原书段落，请按章节查阅原书。）", "1980": "（公开版不收录原书段落，请按章节查阅原书。）", "1994": "（公开版不收录原书段落，请按章节查阅原书。）", "1996": "（公开版不收录原书段落，请按章节查阅原书。）", "2001": "（公开版不收录原书段落，请按章节查阅原书。）", "2005": "（公开版不收录原书段落，请按章节查阅原书。）", "2011": "（公开版不收录原书段落，请按章节查阅原书。）", "2015": "（公开版不收录原书段落，请按章节查阅原书。）", "2017": "（公开版不收录原书段落，请按章节查阅原书。）", "2019": "（公开版不收录原书段落，请按章节查阅原书。）", "2021": "（公开版不收录原书段落，请按章节查阅原书。）", "2025": "（公开版不收录原书段落，请按章节查阅原书。）", "2027": "（公开版不收录原书段落，请按章节查阅原书。）", "2029": "（公开版不收录原书段落，请按章节查阅原书。）", "2037": "（公开版不收录原书段落，请按章节查阅原书。）", "2043": "（公开版不收录原书段落，请按章节查阅原书。）", "2050": "（公开版不收录原书段落，请按章节查阅原书。）", "2052": "（公开版不收录原书段落，请按章节查阅原书。）", "2056": "（公开版不收录原书段落，请按章节查阅原书。）", "2058": "（公开版不收录原书段落，请按章节查阅原书。）", "2066": "（公开版不收录原书段落，请按章节查阅原书。）", "2074": "（公开版不收录原书段落，请按章节查阅原书。）", "2086": "（公开版不收录原书段落，请按章节查阅原书。）", "2088": "（公开版不收录原书段落，请按章节查阅原书。）", "2092": "（公开版不收录原书段落，请按章节查阅原书。）", "2100": "（公开版不收录原书段落，请按章节查阅原书。）", "2102": "（公开版不收录原书段落，请按章节查阅原书。）", "2109": "（公开版不收录原书段落，请按章节查阅原书。）", "2124": "（公开版不收录原书段落，请按章节查阅原书。）", "2139": "（公开版不收录原书段落，请按章节查阅原书。）", "2141": "（公开版不收录原书段落，请按章节查阅原书。）", "2143": "（公开版不收录原书段落，请按章节查阅原书。）", "2145": "（公开版不收录原书段落，请按章节查阅原书。）", "2147": "（公开版不收录原书段落，请按章节查阅原书。）", "2154": "（公开版不收录原书段落，请按章节查阅原书。）", "2156": "（公开版不收录原书段落，请按章节查阅原书。）", "2163": "（公开版不收录原书段落，请按章节查阅原书。）", "2165": "（公开版不收录原书段落，请按章节查阅原书。）", "2167": "（公开版不收录原书段落，请按章节查阅原书。）", "2177": "（公开版不收录原书段落，请按章节查阅原书。）", "2179": "（公开版不收录原书段落，请按章节查阅原书。）", "2186": "（公开版不收录原书段落，请按章节查阅原书。）", "2198": "（公开版不收录原书段落，请按章节查阅原书。）", "2209": "（公开版不收录原书段落，请按章节查阅原书。）", "2211": "（公开版不收录原书段落，请按章节查阅原书。）", "2213": "（公开版不收录原书段落，请按章节查阅原书。）", "2215": "（公开版不收录原书段落，请按章节查阅原书。）", "2219": "（公开版不收录原书段落，请按章节查阅原书。）", "2223": "（公开版不收录原书段落，请按章节查阅原书。）", "2227": "（公开版不收录原书段落，请按章节查阅原书。）", "2231": "（公开版不收录原书段落，请按章节查阅原书。）", "2233": "（公开版不收录原书段落，请按章节查阅原书。）", "2243": "（公开版不收录原书段落，请按章节查阅原书。）", "2249": "（公开版不收录原书段落，请按章节查阅原书。）", "2253": "（公开版不收录原书段落，请按章节查阅原书。）", "2257": "（公开版不收录原书段落，请按章节查阅原书。）", "2261": "（公开版不收录原书段落，请按章节查阅原书。）", "2265": "（公开版不收录原书段落，请按章节查阅原书。）", "2267": "（公开版不收录原书段落，请按章节查阅原书。）", "2271": "（公开版不收录原书段落，请按章节查阅原书。）", "2273": "（公开版不收录原书段落，请按章节查阅原书。）", "2275": "（公开版不收录原书段落，请按章节查阅原书。）", "2279": "（公开版不收录原书段落，请按章节查阅原书。）", "2283": "（公开版不收录原书段落，请按章节查阅原书。）", "2285": "（公开版不收录原书段落，请按章节查阅原书。）", "2287": "（公开版不收录原书段落，请按章节查阅原书。）", "2294": "（公开版不收录原书段落，请按章节查阅原书。）", "2296": "（公开版不收录原书段落，请按章节查阅原书。）", "2300": "（公开版不收录原书段落，请按章节查阅原书。）", "2318": "（公开版不收录原书段落，请按章节查阅原书。）", "2320": "（公开版不收录原书段落，请按章节查阅原书。）", "2327": "（公开版不收录原书段落，请按章节查阅原书。）", "2337": "（公开版不收录原书段落，请按章节查阅原书。）", "2339": "（公开版不收录原书段落，请按章节查阅原书。）", "2344": "（公开版不收录原书段落，请按章节查阅原书。）", "2348": "（公开版不收录原书段落，请按章节查阅原书。）", "2350": "（公开版不收录原书段落，请按章节查阅原书。）", "2352": "（公开版不收录原书段落，请按章节查阅原书。）", "2363": "（公开版不收录原书段落，请按章节查阅原书。）", "2365": "（公开版不收录原书段落，请按章节查阅原书。）", "2367": "（公开版不收录原书段落，请按章节查阅原书。）", "2369": "（公开版不收录原书段落，请按章节查阅原书。）", "2374": "（公开版不收录原书段落，请按章节查阅原书。）", "2378": "（公开版不收录原书段落，请按章节查阅原书。）", "2380": "（公开版不收录原书段落，请按章节查阅原书。）", "2382": "（公开版不收录原书段落，请按章节查阅原书。）", "2384": "（公开版不收录原书段落，请按章节查阅原书。）", "2389": "（公开版不收录原书段落，请按章节查阅原书。）", "2406": "（公开版不收录原书段落，请按章节查阅原书。）", "2417": "（公开版不收录原书段落，请按章节查阅原书。）", "2421": "（公开版不收录原书段落，请按章节查阅原书。）", "2423": "（公开版不收录原书段落，请按章节查阅原书。）", "2425": "（公开版不收录原书段落，请按章节查阅原书。）", "2427": "（公开版不收录原书段落，请按章节查阅原书。）", "2429": "（公开版不收录原书段落，请按章节查阅原书。）"};
+const E=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icon=k=>'<svg viewBox="0 0 24 24" class="ico" aria-hidden="true">'+icons[k]+'</svg>';
+const short=n=>label[n], word=n=>terms[n][0], group=n=>terms[n][2], id=n=>terms[n][3];
+const colors=['','#137e76','#408369','#b26965','#2b6d95','#725993','#527c46','#277b93','#4c65a1','#835b89','#297a70','#a76544'];
+const allIds=Array.from({length:143},(_,i)=>i+1), peers=Array.from({length:144},()=>new Map());
+rels.forEach(([a,b],i)=>{peers[a].set(b,i);peers[b].set(a,i)});
+const ask={28:'你是什么？',36:'有何不同？',43:'何以见得？'};
+function parts(n){
+ const first=children[n]||[],natural=[],extra=[];
+ for(const [m,i] of peers[n]){if(!first.includes(m))(rels[i][3]==='原著'?natural:extra).push(m)}
+ return [first,natural,extra];
+}
+const slim=()=>window.matchMedia('(max-width:800px)').matches;
+let current=slim()?0:27, detail=0, mode='all', historyIds=current?[current]:[], at=historyIds.length-1;
+let temporary=0, fly=0, width=0,height=0,busy=false;
+const cameras={all:{k:1,x:0,y:0},local:{k:1,x:0,y:0}};
+const cam=()=>cameras[mode],world=E('world'),stage=E('stage'),svg=E('map'),card=E('right'),panel=E('body');
+let diagram, tags={},lines={},heat,wire,viewW,viewH,base,focusNodes={};
+const rp=x=>Math.round(x*100)/100,xy=p=>rp(p.x)+' '+rp(p.y),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function colorLink(i){return rels[i][3]==='设计'?'#bf752b':'#2b789e'}
+function pathMarkup(i,d,level,thick,dashed=rels[i][3]==='设计'){
+ return '<path data-line="'+i+'" stroke="'+colorLink(i)+'" stroke-width="'+thick+'" opacity="'+level+'" d="'+d+'"'+(dashed?' stroke-dasharray="5 4"':'')+'/>';
+}
+function shapeMap(w,h){
+ const PI=Math.PI;
+ const F=16,band=F*7+47, long=w>=h;
+ const ratio=clamp(w/h,.58,2.5);
+ const factor=(PI*Math.min(ratio,1)+2*Math.abs(ratio-1))/(143*19+11*14+2*PI*band);
+ const H=1/factor,W=ratio*H,cx=W/2,cy=H/2;
+ const r=Math.min(cx,cy)-band,straight=Math.abs(W-H);
+ const half=PI*r+straight,quadr=PI*r/2,whole=half*2;
+ function locate(s,offset=0){
+  s=(s+whole)%whole;
+  const left=s>=half;
+  if(left)s-=half;
+  let a,xx=cx,yy=cy;
+  if(long){
+   if(s<straight/2){a=-PI/2;xx=cx+s}
+   else if(s<straight/2+2*quadr){a=(s-straight/2)/r-PI/2;xx=W-cy}
+   else {a=PI/2;xx=cx+half-s}
+  }else{
+   if(s<quadr){a=s/r-PI/2;yy=cx}
+   else if(s<quadr+straight){a=0;yy=cx+s-quadr}
+   else{a=(s-quadr-straight)/r;yy=H-cx}
+  }
+  if(left){xx=W-xx;yy=H-yy;a+=PI}
+  let u=Math.cos(a),v=Math.sin(a);
+  return{x:xx+(r+offset)*u,y:yy+(r+offset)*v,u,v,angle:a*180/PI};
+ }
+ const nodes={},groups={},ordered=[];
+ for(const side of [0,1]){
+  const subset=side?seq.slice(5):seq.slice(0,5),num=subset.reduce((s,j)=>s+order[j-1].length,0);
+  const step=(half-14*subset.length)/num;
+  let cursor=side*half+7;
+  for(const j of subset){
+   const arr=order[j-1],end=cursor+arr.length*step;
+   groups[j]={from:cursor,to:end,c:(cursor+end)/2,side};
+   arr.forEach((n,i)=>{const s=cursor+(i+.5)*step;
+    nodes[n]={...locate(s),n,j,s,side,step};ordered.push(n);
+   });
+   cursor=end+14;
+  }
+ }
+ const at=(p,z)=>({x:p.x-p.u*z,y:p.y-p.v*z});
+ function wirePath(a,b){
+  const p=nodes[a],q=nodes[b],d=Math.abs(p.s-q.s),len=Math.min(d,whole-d);
+  if(p.j===q.j||len<108){
+   const depth=Math.min(len*.47+6,r*.77);
+   return 'M'+xy(p)+' C'+xy(at(p,depth))+' '+xy(at(q,depth))+' '+xy(q);
+  }
+  function station(t){
+   const mix=.53+.14*Math.min(1,len/half);
+   return locate(t.s*(1-mix)+groups[t.j].c*mix,-Math.min(r*.59,Math.max(25,Math.min(r*.34+len*.09,len*.41))));
+  }
+  const i=station(p),j=station(q),m={x:(i.x+j.x)/2,y:(i.y+j.y)/2},u=Math.min(r*.21,len*.2,82);
+  return 'M'+xy(p)+' C'+xy(at(p,u))+' '+xy(i)+' '+xy(m)+' S'+xy(at(q,u))+' '+xy(q);
+ }
+ function title(j){
+  const {from,to,c,side}=groups[j],mid=locate(c),span=to-from,depth=F*7+16;
+  const count=Math.ceil(span/5);
+  let d='';for(let i=0;i<=count;i++)d+=(i?'L':'M')+xy(locate(from+span*i/count,depth));
+  const text=Array.from(names[j]);
+  const pitch=Math.min(F*1.36,(span-4)/text.length);
+  const sign=Math.abs(mid.u)>.57?(side?-1:1):(mid.v<0?1:-1);
+  function calc(delta){
+   let s=c;
+   for(let k=0;k<30;k++){
+    const p=locate(s),gain=(Math.abs(p.u)>.999999||Math.abs(p.v)>.999999)?1:(r+depth+16)/r;
+    s+=delta/(30*Math.max(.73,gain*Math.max(Math.abs(p.u),Math.abs(p.v))));
+   }
+   return locate(s,depth+16);
+  }
+  let result='<g font-size="16.2" font-weight="600" fill="'+colors[j]+'" data-title="'+j+'"><path fill="none" stroke="'+colors[j]+'" d="'+d+'" stroke-width="3.5" stroke-linecap="round"/>';
+  text.forEach((ch,i)=>{const z=calc((i-(text.length-1)/2)*pitch*sign);result+='<text x="'+rp(z.x)+'" y="'+rp(z.y)+'">'+ch+'</text>'});
+  return result+'</g>';
+ }
+ function tag(n){
+  const t=nodes[n],s=short(n),dir=t.side?-1:1;
+  const vertical=Math.abs(t.u)<.49,tilt=vertical?(t.v<0?t.angle+90:t.angle-90):t.angle-(dir<0?180:0);
+  const depth=F*s.length+12,hh=rp(t.step-1.1);
+  const fh='<g class="tag" role="button" tabindex="0" data-id="'+n+'" aria-label="'+esc(id(n)+' '+word(n))+'" transform="translate('+xy(t)+') rotate('+rp(tilt)+')">';
+  let text,rect;
+  if(vertical){
+    const top=t.v<0?-depth:-5;
+    rect='<rect x="'+(-hh/2)+'" y="'+top+'" rx="4" width="'+hh+'" height="'+(depth+5)+'"/>';
+    text=Array.from(s).map((ch,i)=>'<text x="0" y="'+((t.v<0?-1:1)*(16+(t.v<0?s.length-i-1:i)*F))+'" text-anchor="middle">'+ch+'</text>').join('');
+  }else{
+    rect='<rect x="'+(dir<0?-depth:-5)+'" y="'+(-hh/2)+'" width="'+(depth+5)+'" height="'+hh+'" rx="4"/>';
+    text='<text x="'+(dir*8)+'" text-anchor="'+(dir>0?'start':'end')+'">'+esc(s)+'</text>';
+  }
+  return fh+rect+'<circle class="pin" fill="'+colors[t.j]+'" r="'+rp(Math.min(5,3.3+peers[n].size*.09))+'"/><g font-weight="'+(peers[n].size>=14?'600':'400')+'">'+text+'</g></g>';
+ }
+ const wireItems=rels.map(([a,b,,kind],i)=>{
+  const local=nodes[a].j===nodes[b].j,alt=kind==='设计';
+  return pathMarkup(i,wirePath(a,b),local?(alt?.55:.36):(alt?.33:.17),local?1.4:1.12);
+ });
+ const markup='<g class="wires">'+wireItems.join('')+'</g><g class="high"></g><g class="titles" text-anchor="middle" dominant-baseline="central">'+seq.map(title).join('')+'</g><g font-size="'+F+'" dominant-baseline="central">'+ordered.map(tag).join('')+'</g>';
+ return {W,H,nodes,markup,groups};
+}
+function compactBranch(n) {
+ const adj=parts(n).flat(), W=364, row=clamp((height*W/Math.max(1,width)-86)/adj.length,30,52),H=Math.ceil(87+row*adj.length);
+ const nodes={},edges=[],cards=[];
+ function add(m,x,y,w,h,center){
+  nodes[m]={n:m,x,y,j:group(m)};
+  const link=peers[n].get(m),design=!center&&rels[link][3]==='设计';
+  let svg='<g class="tag local'+(center?' chosen':design?' plan':'')+'" data-id="'+m+'" role="button" tabindex="0" aria-label="'+esc(id(m)+' '+word(m))+'" transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="8"/>';
+  if(center){
+   svg+='<text x="-138" font-weight="600" font-size="18">'+esc(short(m))+'</text><text font-size="13" text-anchor="end" x="135">'+adj.length+' 条关联</text>';
+  }else{
+   const [a,b,k,src]=rels[link];
+   const relation=k==='同义'?'↔':a===n?'→':'←';
+   const title=word(m).length>12?short(m):word(m);
+   svg+='<circle r="3.5" fill="'+colors[group(m)]+'" cx="-137"/><text font-size="'+(title.length>11?14:15)+'" x="-126">'+esc(title)+'</text>';
+   svg+='<text class="relation" text-anchor="end" x="137" font-size="13">'+relation+' '+k+' · '+src+'</text>';
+   const track=12+15*(adj.length-1-adj.indexOf(m))/Math.max(1,adj.length-1);
+   edges.push(pathMarkup(link,'M43 37 Q'+track+' 37 '+track+' 52 V'+(y-10)+' Q'+track+' '+y+' '+(x-w/2)+' '+y,.7,1.35));
+  }
+  cards.push(svg+'</g>');
+ }
+ add(n,198,37,309,53,true);
+ adj.forEach((m,i)=>add(m,198,rp(77+row*(i+.5)),309,rp(row-4.5),false));
+ return {W,H,nodes,markup:'<g class="wires">'+edges.join('')+'</g><g class="high"></g><g dominant-baseline="central">'+cards.join('')+'</g>'};
+}
+function shapeLocal(n){
+ if(width<640&&width<height*1.04)return compactBranch(n);
+ const adj=parts(n).flat(), pointList={},edges=[],cards=[];
+ const left=adj.slice(0,Math.ceil(adj.length/2)),right=adj.slice(left.length);
+ const H=Math.max(430,Math.max(left.length,right.length)*64+32),W=978;
+ const cx=W/2,cy=H/2;
+ function wrapWords(v,limit=13){
+  if(v.length<=limit)return [v];
+  let i=Math.ceil(v.length/2);
+  if('（(/'.includes(v[i-1]))i--;
+  if('）)/、'.includes(v[i]))i++;
+  return [v.slice(0,i),v.slice(i)];
+ }
+ function box(m,x,y,center=false){
+  const link=peers[n].get(m);
+  const title=word(m),lines=wrapWords(title,center?11:13);
+  const bw=center?215:293, bh=center?104:53;
+  pointList[m]={x,y,j:group(m),n:m};
+  const mode=center?' chosen':rels[link][3]==='设计'?' plan':'';
+  let card='<g class="tag local'+mode+'" role="button" tabindex="0" data-id="'+m+'" aria-label="'+esc(id(m)+' '+title)+'" transform="translate('+x+' '+y+')"><rect x="'+(-bw/2)+'" y="'+(-bh/2)+'" width="'+bw+'" height="'+bh+'" rx="'+(center?15:10)+'"/>';
+  if(center){
+   const fs=Math.min(21,Math.floor(188/Math.max(...lines.map(s=>s.length))));
+   card+=lines.map((text,i)=>'<text font-weight="600" text-anchor="middle" font-size="'+fs+'" y="'+(-11+(i-(lines.length-1)/2)*24)+'">'+esc(text)+'</text>').join('');
+   card+='<text font-size="14" opacity=".88" text-anchor="middle" y="28">'+id(m)+'　'+adj.length+' 条关联</text>';
+  }else{
+   const [a,b,k,src]=rels[link],orientation=k==='同义'?'↔':a===n?'→':'←';
+   card+='<circle cx="-131" r="4" fill="'+colors[group(m)]+'"/>';
+   let size=Math.min(16,Math.floor(194/Math.max(...lines.map(t=>t.length))));
+   card+=lines.map((text,i)=>'<text font-size="'+size+'" x="-119" y="'+((i-(lines.length-1)/2)*19)+'">'+esc(text)+'</text>').join('');
+   card+='<text class="relation" x="132" font-size="13" text-anchor="end">'+orientation+' '+k+'</text>';
+  }
+  cards.push(card+'</g>');
+ }
+ for(const side of [-1,1]){
+  const list=side<0?left:right;
+  list.forEach((m,i)=>{
+   const y=rp(cy+(i-(list.length-1)/2)*Math.min(88,(H-30)/list.length)),x=side<0?160:W-160;
+   const x1=cx+side*107,x2=x-side*146,link=peers[n].get(m);
+   const ys=rp(cy+(i-(list.length-1)/2)*Math.min(14,74/list.length));
+   const mid=(x1+x2)*.5;
+   edges.push(pathMarkup(link,'M'+x1+' '+ys+' C'+mid+' '+ys+' '+mid+' '+y+' '+x2+' '+y,.73,1.8));
+   box(m,x,y);
+  });
+ }
+ box(n,cx,cy,true);
+ return {W,H,nodes:pointList,markup:'<g class="wires">'+edges.join('')+'</g><g class="high"></g><g dominant-baseline="central">'+cards.join('')+'</g>'};
+}
+
+function updateCamera(){
+ const c=cam();
+ c.k=clamp(c.k,.6,8);
+ const maxX=Math.max(0,viewW*c.k*.5-width*.11);
+ const maxY=Math.max(0,viewH*c.k*.5-height*.11);
+ c.x=clamp(c.x,-maxX,maxX);c.y=clamp(c.y,-maxY,maxY);
+ const k=base*c.k,x=width/2+c.x-viewW*c.k/2,y=height/2+c.y-viewH*c.k/2;
+ world.setAttribute('transform','translate('+rp(x)+' '+rp(y)+') scale('+k+')');
+ E('scale').value=Math.round(c.k*100)+'%';
+ E('less').disabled=c.k<=.6001;
+ E('more').disabled=c.k>=7.999;
+}
+function resetCamera(){Object.assign(cam(),{k:1,x:0,y:0});updateCamera()}
+function zoomAt(k,x=width/2,y=height/2,dx=0,dy=0){
+ const c=cam(),next=clamp(k,.6,8),a=next/c.k;
+ c.x=(1-a)*(x-width/2)+a*c.x+dx;
+ c.y=(1-a)*(y-height/2)+a*c.y+dy;
+ c.k=next;updateCamera();dismissTip();
+}
+function locateTerm(n,larger=false,force=false){
+ if(!diagram||!diagram.nodes[n])return;
+ const p=diagram.nodes[n],c=cam();
+ const xx=(p.x-diagram.W/2+(p.u||0)*55)*base;
+ const yy=(p.y-diagram.H/2+(p.v||0)*55)*base;
+ const pad=Math.min(170,Math.min(width,height)*.19)*Math.min(1,c.k*base);
+ if(!force&&Math.abs(xx*c.k+c.x)<width*.5-pad&&Math.abs(yy*c.k+c.y)<height*.5-pad)return;
+ c.k=larger?Math.min(8,Math.max(c.k,1.18/base,1.65)):c.k;
+ c.x=-xx*c.k;c.y=-yy*c.k;updateCamera();
+}
+function jumpGroup(j){
+ if(mode!=='all')setMode('all');
+ let xy=order[j-1].map(n=>diagram.nodes[n]);
+ const pts=xy.flatMap(p=>[{x:p.x,y:p.y},{x:p.x+150*p.u,y:p.y+150*p.v}]);
+ const [x0,x1,y0,y1]=[Math.min(...pts.map(p=>p.x)),Math.max(...pts.map(p=>p.x)),Math.min(...pts.map(p=>p.y)),Math.max(...pts.map(p=>p.y))];
+ let c=cam();
+ c.k=clamp(Math.min(width/(x1-x0+130),height/(y1-y0+130))/base,1,4);
+ c.x=(diagram.W-x0-x1)*base*c.k/2;c.y=(diagram.H-y0-y1)*base*c.k/2;
+ updateCamera();if(slim())showSide(false);
+}
+function updateMode(){
+ E('local').disabled=!current;
+ E('local').setAttribute('aria-pressed',String(mode==='local'));
+ E('all').setAttribute('aria-pressed',String(mode==='all'));
+ E('focus').disabled=!current;
+ const related=current&&mode==='local'?Array.from(peers[current].values()):rels.map((_,i)=>i);
+ const o=related.filter(i=>rels[i][3]==='原著').length;
+ E('legend').innerHTML='<span class="lineKey">原著 '+o+'</span><span class="lineKey des">设计 '+(related.length-o)+'</span>'+(mode==='local'?'<span>→ 从中心词出发　← 指向中心词</span>':'');
+ E('help').textContent=mode==='local'?'点相邻词继续查看':(current?'滚轮缩放　拖动平移　点空白取消选中':'滚轮缩放　拖动平移　点击术语看详情');
+}
+function renderGraph(rebuild=false){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ if(!w||!h||(!rebuild&&width===w&&height===h))return;
+ dismissTip();
+ const ox=width||w,oy=height||h;
+ const keep=diagram&&mode==='all'&&cam().k>1.02&&current?diagram.nodes[current]:null;
+ const atPoint=keep?[(keep.x-diagram.W/2)*base*cam().k+cam().x,(keep.y-diagram.H/2)*base*cam().k+cam().y]:null;
+ width=w;height=h;
+ if(!rebuild){cam().x*=w/ox;cam().y*=h/oy}
+ diagram=mode==='all'?shapeMap(w,h):shapeLocal(current);
+ base=Math.min((width-12)/diagram.W,(height-10)/diagram.H);
+ viewW=diagram.W*base;viewH=diagram.H*base;
+ world.innerHTML=diagram.markup;
+ svg.setAttribute('aria-label',mode==='all'?'全部 143 个术语':word(current)+'及其直接关联');
+ tags={};lines={};
+ world.querySelectorAll('[data-id]').forEach(el=>{tags[el.dataset.id]=el});
+ world.querySelectorAll('[data-line]').forEach(el=>{lines[el.dataset.line]=el});
+ heat=world.querySelector('.high');wire=world.querySelector('.wires');
+ if(!rebuild&&atPoint&&Math.abs(atPoint[0])<ox*.46&&Math.abs(atPoint[1])<oy*.46){
+  const p=diagram.nodes[current];
+  cam().x=atPoint[0]*w/ox-(p.x-diagram.W/2)*base*cam().k;
+  cam().y=atPoint[1]*h/oy-(p.y-diagram.H/2)*base*cam().k;
+ }
+ updateCamera();updateMode();emphasize();
+}
+function emphasize(over=0){
+ if(!wire)return;
+ const n=current||over,one=current&&over&&peers[current].has(over)?over:0;
+ const neighbors=n?peers[n]:null,only=mode==='local';
+ wire.setAttribute('opacity',only?(one?.2:1):!n?1:(one?.055:.11));
+ let linesAbove='';
+ if(n&&(!only||one)){
+  for(const [m,i] of neighbors){
+   if(one&&m!==one)continue;
+   if(!lines[i])continue;
+   const path=lines[i].getAttribute('d');
+   linesAbove+=pathMarkup(i,path,one?1:.88,one?3.35:2.05);
+  }
+ }
+ heat.innerHTML=linesAbove;
+ for(const key of Object.keys(tags)){
+  const el=tags[key],m=+key,isPeer=!!neighbors?.has(m),hot=m===one;
+  if(!only){
+   el.classList.toggle('chosen',m===n);
+   el.classList.toggle('near',isPeer&&(!one||hot));
+   el.classList.toggle('plan',isPeer&&rels[neighbors.get(m)][3]==='设计');
+   el.classList.toggle('away',!!n&&m!==n&&(!isPeer||!!one&&!hot));
+  }
+  el.classList.toggle('inspect',hot);
+  el.setAttribute('aria-pressed',String(m===current));
+ }
+}
+function setMode(nextMode){
+ if(mode===nextMode||(!current&&nextMode==='local'))return;
+ mode=nextMode;temporary=0;fly=0;
+ if(mode==='local')Object.assign(cam(),{x:0,y:0,k:1});
+ if(slim())showSide(false);
+ renderGraph(true);
+}
+function showSide(visible){
+ E('main').classList.toggle('closed',!visible);E('sideOn').hidden=visible;
+ if(visible)fitSidebar();
+}
+function select(n,source='graph'){
+ if(n&&(!Number.isInteger(n)||!terms[n]))return;
+ const previous=current;
+ if(!n&&mode==='local')mode='all';
+ if(n&&n!==previous&&source!=='history'){
+  historyIds=historyIds.slice(0,at+1);
+  if(historyIds.at(-1)!==n)historyIds.push(n);
+  historyIds=historyIds.slice(-60);at=historyIds.length-1;
+ }
+ current=n;detail=n?parts(n).flat()[0]:0;temporary=0;fly=0;
+ dismissTip();
+ if(n||!slim())showSide(true);
+ if(mode==='local'||!n){
+  if(mode==='local')Object.assign(cam(),{k:1,x:0,y:0});
+  renderGraph(true);
+ }else{
+  renderGraph();updateMode();emphasize();
+  if(source==='search')locateTerm(n,true,true);
+  else if(source!=='graph')locateTerm(n);
+ }
+ renderPanel();
+}
+function announce(s){
+ const t=E('toast');clearTimeout(announce.timer);t.textContent=s;t.hidden=false;
+ announce.timer=setTimeout(()=>{t.hidden=true},3500);
+}
+function dismissTip(){E('tip').hidden=true}
+function toolTip(e,n){
+ if(!n||busy||e.pointerType==='touch')return;
+ const p=E('tip'),box=stage.getBoundingClientRect();
+ let copy=names[group(n)]+'　·　'+peers[n].size+' 条关联';
+ if(current&&peers[current].has(n)){
+  const [a,b,k,origin]=rels[peers[current].get(n)];
+  copy=origin+' · '+k+'　'+short(a)+(k==='同义'?' ↔ ':' → ')+short(b);
+ }
+ const content=esc(id(n)+'　'+word(n))+'<small>'+esc(copy)+'</small>';
+ if(p.innerHTML!==content)p.innerHTML=content;
+ p.hidden=false;
+ let x=e.clientX-box.left+16,y=e.clientY-box.top+15;
+ if(x+p.offsetWidth>width-7)x-=p.offsetWidth+32;
+ if(y+p.offsetHeight>height-7)y-=p.offsetHeight+31;
+ p.style.left=clamp(x,7,width-p.offsetWidth-7)+'px';p.style.top=clamp(y,7,height-p.offsetHeight-7)+'px';
+}
+
+function linkChip(n,m,style){
+ const [a,b,k,orig,w]=rels[peers[n].get(m)];
+ const top=style==='answers'?'<small>'+ask[m]+'</small>':'';
+ return '<button class="chip '+(style==='idea'?'idea':style==='normal'?'':'primary')+'" data-peer="'+m+'" aria-label="查看与'+esc(word(m))+'的关系" title="'+esc(word(m))+'" aria-pressed="'+(m===detail)+'">'+top+esc(short(m))+'</button>';
+}
+function renderPanel(){
+ card.dataset.size='0';
+ E('relBox').hidden=!current;
+ E('previous').disabled=current?at<1:at<0;
+ E('next').disabled=at>=historyIds.length-1;
+ E('bead').style.background=current?colors[group(current)]:'#136858';
+ if(!current){
+  E('topic').textContent='主题索引';
+  E('intro').innerHTML='<h2>11 个主题</h2><p style="margin-top:7px">点击主题放大这组术语，点击图上的词查看它的分项与直接关联。</p>';
+  E('segments').innerHTML='<div id="themes">'+names.slice(1).map((word,k)=>'<button data-group="'+(k+1)+'"><b>'+String(k+1).padStart(2,'0')+'</b><span class="dot" style="background:'+colors[k+1]+'"></span>'+word+'<span class="count">'+order[k].length+'</span>'+icon('next')+'</button>').join('')+'</div><div class="hint">实线表示原著直接论述的关系。虚线表示本稿建议一起查阅的内容。图中使用短名，选中后显示完整原名。</div>';
+ }else{
+  const n=current;
+  const [a,b,c]=parts(n);
+  E('topic').textContent=String(group(n)).padStart(2,'0')+'　'+names[group(n)];
+  E('intro').innerHTML='<h2 class="'+(word(n).length>10?'long':'')+'">'+esc(word(n))+'</h2>'+
+   '<div class="meta"><span class="code">'+id(n)+'</span><span>'+terms[n][4]+'</span><span>'+peers[n].size+' 条关联</span><button class="linkish" data-act="book">'+icon('book')+'词条出处</button></div>'+
+   '<p>'+esc(terms[n][1])+'</p>';
+  function cluster(sub,arr,type){
+   if(!arr.length)return '';
+   const primary=type==='primary',idea=type==='idea',cl=primary&&n===27?'answers':type;
+   return '<section class="pack"><h3><span class="lineKey '+(idea?'des':'')+'">'+esc(sub)+'</span><b>'+arr.length+'</b>'+(primary?'<span class="muted">原著</span>':'')+'</h3><div class="'+(cl==='answers'?'answers':'chips')+'">'+arr.map(m=>linkChip(n,m,cl)).join('')+'</div></section>';
+  }
+  E('segments').innerHTML=cluster(pairs[n]||'分项',a,'primary')+cluster(a.length?'其他原著关联':'原著关联',b,'normal')+cluster('设计关联',c,'idea');
+  renderRelation();
+ }
+ panel.scrollTop=0;
+ fitSidebar();
+}
+function fitSidebar(){
+ if(card.clientHeight===0||!current)return;
+ for(let s=0;s<=3;s++){
+  card.dataset.size=s;
+  if(panel.scrollHeight<=panel.clientHeight+1&&E('relBox').scrollHeight<=E('relBox').clientHeight+1)break;
+ }
+}
+function renderRelation(){
+ if(!current||!detail)return;
+ const [a,b,k,src,w]=rels[peers[current].get(detail)],design=src==='设计';
+ const box=E('relBox');
+ box.classList.toggle('design',design);
+ box.innerHTML='<div class="type"><span class="lineKey '+(design?'des':'')+'">'+src+' · '+k+'</span><button class="linkish" data-act="evidence">'+icon('book')+(design?'查两端出处':'查出处')+'</button></div>'+
+  '<div class="pair">'+esc(short(a))+(k==='同义'?' ↔ ':' → ')+esc(short(b))+'</div><p>'+esc(w)+'</p>'+
+  '<button class="destination" data-act="go" title="'+esc(word(detail))+'"><span>转到「'+esc(word(detail))+'」</span>'+icon('arrow')+'</button>';
+ box.scrollTop=0;
+}
+function openSource(kind){
+ if(!current)return;
+ const n=current;
+ let title,html;
+ if(kind==='book'){
+  title=word(n);
+  const frame=notes[n]||[],lines=frame.filter(v=>typeof v==='string');
+  html='<h3>'+id(n)+'　'+terms[n][4]+' · '+names[group(n)]+'</h3><p>'+esc(terms[n][1])+'</p><p>'+esc(loc[n])+'</p>';
+  if(lines.length)html+='<h3>内容展开</h3>'+lines.map(row=>'<p>'+esc(row)+'</p>').join('')+'<span class="source">书稿 '+frame.filter(n=>typeof n==='number').map(v=>'L'+v).join('、')+'</span>';
+ }else{
+  const [a,b,k,origin,w,where]=rels[peers[n].get(detail)];
+  title=word(a)+(k==='同义'?' ↔ ':' → ')+word(b);
+  html='<h3>'+origin+' · '+k+'　'+id(a)+(k==='同义'?' ↔ ':' → ')+id(b)+'</h3><p>'+esc(w)+'</p>';
+  if(origin==='设计')html+='<p>这条关联是评审建议。下列为两个术语的出处。</p>';
+  const refs=where.match(/L[0-9]+/g);
+  let chapter='';
+  html+=where.split('、').map((s,i)=>{
+   const match=s.match(/^(.+) L/);if(match)chapter=match[1];
+   return '<span class="source">'+esc(chapter)+'　'+refs[i]+'</span><p>'+esc(quotes[Number(refs[i].slice(1))])+'</p>';
+  }).join('');
+ }
+ E('readTitle').textContent=title;
+ E('readBody').innerHTML=html+'<span class="source">冯卫东《升级定位》2020 年版 · 行号依本地书稿</span>';
+ E('read').showModal();E('readBody').scrollTop=0;
+}
+E('readClose').onclick=()=>E('read').close();
+E('read').addEventListener('click',e=>{
+ if(e.target!==E('read'))return;
+ const b=E('read').getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)E('read').close();
+});
+card.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.peer){
+  detail=Number(b.dataset.peer);
+  E('segments').querySelectorAll('[data-peer]').forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
+  renderRelation();fitSidebar();temporary=temporary===detail?0:detail;emphasize(temporary);return;
+ }
+ if(b.dataset.group){jumpGroup(Number(b.dataset.group));return}
+ if(b.dataset.act==='go')select(detail,'detail');
+ if(b.dataset.act==='evidence'||b.dataset.act==='book')openSource(b.dataset.act);
+});
+E('segments').addEventListener('pointerover',e=>{
+ const b=e.target.closest('[data-peer]');if(e.pointerType!=='touch'&&b)emphasize(+b.dataset.peer);
+});
+E('segments').addEventListener('pointerleave',()=>emphasize(temporary));
+E('previous').onclick=()=>{if(current)at--;if(at>=0)select(historyIds[at],'history')};
+E('next').onclick=()=>{if(at<historyIds.length-1)select(historyIds[++at],'history')};
+E('sideOn').onclick=()=>showSide(true);E('hideRight').onclick=()=>showSide(false);
+E('focus').onclick=()=>{if(current)locateTerm(current,true,true)};
+E('fit').onclick=()=>{resetCamera();temporary=0;emphasize()};
+E('more').onclick=()=>zoomAt(cam().k*1.25);
+E('less').onclick=()=>zoomAt(cam().k/1.25);
+E('all').onclick=()=>{if(mode==='all'){temporary=0;emphasize();resetCamera()}else setMode('all')};
+E('local').onclick=()=>setMode('local');
+
+const pointers=new Map();
+let touched=0,mayClick=false,startPoint=null;
+function localPoint(e){const b=stage.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}}
+const length=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+const middle=(p,q)=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2});
+function targetId(e){return Number(e.target.closest('[data-id]')?.dataset.id||0)}
+stage.addEventListener('pointerdown',e=>{
+ if(e.button!==0&&e.pointerType!=='touch')return;
+ const p=localPoint(e);
+ if(!pointers.size){mayClick=true;startPoint=p;touched=targetId(e)}
+ else mayClick=false;
+ pointers.set(e.pointerId,p);busy=true;fly=0;dismissTip();
+ if(stage.setPointerCapture)stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove',e=>{
+ const p=localPoint(e);
+ if(!pointers.has(e.pointerId)){
+  if(pointers.size||e.pointerType==='touch')return;
+  const n=targetId(e);
+  if(fly!==n){fly=n;emphasize(n||temporary)}
+  if(n)toolTip(e,n);else dismissTip();
+  return;
+ }
+ const before=pointers.get(e.pointerId);
+ if(pointers.size===1){
+  if(mayClick&&length(startPoint,p)<4)return;
+  mayClick=false;
+  const c=cam();c.x+=p.x-before.x;c.y+=p.y-before.y;
+  updateCamera();
+ }else if(pointers.size===2){
+  const other=Array.from(pointers.entries()).find(([id])=>id!==e.pointerId)[1];
+  const m=middle(other,before),n=middle(other,p);
+  zoomAt(cam().k*length(other,p)/Math.max(1,length(other,before)),m.x,m.y,n.x-m.x,n.y-m.y);
+ }
+ stage.classList.add('panning');
+ pointers.set(e.pointerId,p);
+});
+function finish(e,ok){
+ if(!pointers.has(e.pointerId))return;
+ pointers.delete(e.pointerId);
+ if(pointers.size){mayClick=false;return}
+ busy=false;stage.classList.remove('panning');
+ if(ok&&mayClick&&length(localPoint(e),startPoint)<5){
+  if(touched)select(touched,'graph');
+  else if(mode==='all'){select(0,'graph')}
+  else {temporary=0;emphasize()}
+ }else emphasize(temporary);
+ mayClick=false;
+}
+stage.addEventListener('pointerup',e=>finish(e,true));
+stage.addEventListener('pointercancel',e=>finish(e,false));
+stage.addEventListener('lostpointercapture',e=>finish(e,false));
+stage.addEventListener('pointerleave',()=>{if(!busy){dismissTip();fly=0;emphasize(temporary)}});
+stage.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const p=localPoint(e);
+ const delta=clamp(e.deltaY*(e.deltaMode===1?15:e.deltaMode===2?height:1),-250,250);
+ zoomAt(cam().k*Math.exp(-delta*(e.ctrlKey?.009:.0019)),p.x,p.y);
+},{passive:false});
+let safariZoom=1;
+stage.addEventListener('gesturestart',e=>{e.preventDefault();safariZoom=cam().k},{passive:false});
+stage.addEventListener('gesturechange',e=>{
+ e.preventDefault();if(pointers.size>1)return;
+ const p=localPoint(e);
+ zoomAt(safariZoom*e.scale,Number.isFinite(p.x)?p.x:width/2,Number.isFinite(p.y)?p.y:height/2);
+},{passive:false});
+svg.addEventListener('focusin',e=>{const n=targetId(e);if(n&&!busy){locateTerm(n);emphasize(n)}});
+svg.addEventListener('focusout',()=>emphasize(temporary));
+svg.addEventListener('keydown',e=>{
+ const n=targetId(e);if(n&&(e.key===' '||e.key==='Enter')){e.preventDefault();select(n,'graph')}
+});
+const search=E('search'),results=E('results');
+let matches=[],cursor=0;
+const norm=v=>String(v).toLowerCase().replace(/[\s（）/、]/g,'');
+function endSearch(){
+ results.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');
+}
+function chooseSearch(n){
+ if(!n)return;
+ endSearch();search.value='';search.blur();
+ if(mode==='local'){mode='all';renderGraph(true)}
+ select(n,'search');
+}
+function showResults(){
+ const q=norm(search.value);
+ if(!q){endSearch();return}
+ const exact=Number(q.replace(/^g/,''));
+ matches=allIds.filter(n=>n===exact||norm(word(n)).includes(q)||norm(short(n)).includes(q)||id(n).includes(q)||norm(names[group(n)]).includes(q));
+ const rank=n=>n===exact||norm(word(n))===q?0:norm(word(n)).startsWith(q)?1:norm(word(n)).includes(q)?2:3;
+ matches.sort((a,b)=>rank(a)-rank(b)||a-b);cursor=0;
+ results.innerHTML=matches.map((n,i)=>'<button id="r-'+n+'" role="option" aria-selected="'+(i===0)+'" data-jump="'+n+'"><span class="code">'+id(n)+'</span><span>'+esc(word(n))+'<small>'+names[group(n)]+' · '+peers[n].size+' 条关联</small></span></button>').join('')||'<div class="no">没有找到相符的术语</div>';
+ results.hidden=false;results.scrollTop=0;search.setAttribute('aria-expanded','true');
+ if(matches.length)search.setAttribute('aria-activedescendant','r-'+matches[0]);
+}
+search.addEventListener('input',showResults);search.addEventListener('focus',showResults);
+results.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)chooseSearch(+b.dataset.jump)});
+document.addEventListener('pointerdown',e=>{if(!E('finder').contains(e.target))endSearch()});
+E('finder').addEventListener('focusout',e=>{if(e.relatedTarget&&!E('finder').contains(e.relatedTarget))endSearch()});
+search.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){endSearch();search.blur();e.stopPropagation();return}
+ if(results.hidden||!matches.length)return;
+ if(e.key==='Enter'){e.preventDefault();chooseSearch(matches[cursor]);return}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault();cursor=(cursor+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;
+  results.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',String(i===cursor)));
+  const item=E('r-'+matches[cursor]);search.setAttribute('aria-activedescendant',item.id);item.scrollIntoView({block:'nearest'});
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(E('read').open||e.target===search||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+ if(e.key==='Escape'&&E('app').classList.contains('immersive')){E('app').classList.remove('immersive');updateFull();return}
+ if(e.key==='/'&&!E('app').classList.contains('immersive')){e.preventDefault();search.focus();search.select();return}
+ if(e.key==='Escape'){if(!results.hidden)endSearch();else if(mode==='local')setMode('all');else if(slim())showSide(false);else if(current)select(0);return}
+ if(e.key==='+'||e.key==='='){e.preventDefault();zoomAt(cam().k*1.25)}
+ if(e.key==='-'){e.preventDefault();zoomAt(cam().k/1.25)}
+ if(e.key==='0'){e.preventDefault();resetCamera()}
+ if(stage.contains(e.target)&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();const c=cam();c.x+=e.key==='ArrowRight'?-45:e.key==='ArrowLeft'?45:0;
+  c.y+=e.key==='ArrowDown'?-45:e.key==='ArrowUp'?45:0;updateCamera();
+ }
+});
+const root=document.documentElement,full=E('full');
+function inFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function updateFull(){
+ const fallback=E('app').classList.contains('immersive'),f=inFull()||fallback;full.innerHTML=icon(f?'small':'fullscreen')+'<span>'+(fallback?'退出沉浸':f?'退出全屏':'全屏')+'</span>';
+ full.title=fallback?'退出沉浸':f?'退出全屏':'进入全屏';full.setAttribute('aria-label',full.title);
+}
+full.addEventListener('click',async()=>{
+ try{
+  if(E('app').classList.contains('immersive')){E('app').classList.remove('immersive');updateFull();return}
+  if(inFull())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+  updateFull();
+ }catch{E('app').classList.add('immersive');updateFull();announce('查看器未开放系统全屏，已收起顶栏。按退出键还原。')}
+});
+document.addEventListener('fullscreenchange',updateFull);document.addEventListener('webkitfullscreenchange',updateFull);
+const preset=Number(location.hash.replace(/^#g/,''));
+if(terms[preset]){current=preset;historyIds=[preset];at=0}
+if(slim()&&!preset)showSide(false);
+detail=current?parts(current).flat()[0]:0;
+renderGraph(true);renderPanel();
+let frame;
+function relayout(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{renderGraph();fitSidebar();E('hideRight').innerHTML=icon(slim()?'close':'side')})}
+new ResizeObserver(relayout).observe(stage);
+window.addEventListener('resize',relayout);
+document.fonts?.ready.then(relayout);
+</script>
+</body>
+</html>
